@@ -1078,7 +1078,8 @@ body.is-home .app-shell { padding: 0; gap: 0; }
                 <rect x="15" y="13" width="26" height="6" rx="3" fill="#e0f2fe" fill-opacity="0.88" stroke="#93c5fd" stroke-width="1.5" />
                 <rect x="7" y="21" width="42" height="50" rx="15" fill="rgba(224,242,254,0.28)" stroke="#ffffff" stroke-opacity="0.82" stroke-width="2.5" />
                 <g clip-path="url(#lp-clip-1)">
-                  <rect id="load-potion-fill-1" class="load-potion-liquid" x="7" y="25" width="42" height="45" fill="url(#lp-liq-1)" style="transform: scaleY(0.15);" />
+                  <path id="load-potion-fill-1" class="load-potion-liquid" fill="url(#lp-liq-1)" d="M 7 63 Q 28 61 49 63 L 49 72 L 7 72 Z" />
+                  <path id="load-potion-rim-1" fill="none" stroke="rgba(255,255,255,0.68)" stroke-width="1.6" stroke-linecap="round" d="M 9 63 Q 28 61 47 63" />
                 </g>
                 <rect x="13" y="27" width="5" height="29" rx="2.5" fill="#ffffff" fill-opacity="0.58" />
                 <circle cx="38" cy="34" r="2.6" fill="#ffffff" fill-opacity="0.65" />
@@ -1099,7 +1100,8 @@ body.is-home .app-shell { padding: 0; gap: 0; }
                 <rect x="15" y="13" width="26" height="6" rx="3" fill="#ffedd5" fill-opacity="0.88" stroke="#fdba74" stroke-width="1.5" />
                 <rect x="7" y="21" width="42" height="50" rx="15" fill="rgba(255,237,213,0.28)" stroke="#ffffff" stroke-opacity="0.82" stroke-width="2.5" />
                 <g clip-path="url(#lp-clip-2)">
-                  <rect id="load-potion-fill-2" class="load-potion-liquid" x="7" y="25" width="42" height="45" fill="url(#lp-liq-2)" style="transform: scaleY(0.10);" />
+                  <path id="load-potion-fill-2" class="load-potion-liquid" fill="url(#lp-liq-2)" d="M 7 65 Q 28 63 49 65 L 49 72 L 7 72 Z" />
+                  <path id="load-potion-rim-2" fill="none" stroke="rgba(255,255,255,0.68)" stroke-width="1.6" stroke-linecap="round" d="M 9 65 Q 28 63 47 65" />
                 </g>
                 <rect x="13" y="27" width="5" height="29" rx="2.5" fill="#ffffff" fill-opacity="0.58" />
                 <circle cx="38" cy="34" r="2.6" fill="#ffffff" fill-opacity="0.65" />
@@ -1120,7 +1122,8 @@ body.is-home .app-shell { padding: 0; gap: 0; }
                 <rect x="15" y="13" width="26" height="6" rx="3" fill="#ffe4e6" fill-opacity="0.88" stroke="#fda4af" stroke-width="1.5" />
                 <rect x="7" y="21" width="42" height="50" rx="15" fill="rgba(255,228,230,0.28)" stroke="#ffffff" stroke-opacity="0.82" stroke-width="2.5" />
                 <g clip-path="url(#lp-clip-3)">
-                  <rect id="load-potion-fill-3" class="load-potion-liquid" x="7" y="25" width="42" height="45" fill="url(#lp-liq-3)" style="transform: scaleY(0.05);" />
+                  <path id="load-potion-fill-3" class="load-potion-liquid" fill="url(#lp-liq-3)" d="M 7 67 Q 28 65 49 67 L 49 72 L 7 72 Z" />
+                  <path id="load-potion-rim-3" fill="none" stroke="rgba(255,255,255,0.68)" stroke-width="1.6" stroke-linecap="round" d="M 9 67 Q 28 65 47 67" />
                 </g>
                 <rect x="13" y="27" width="5" height="29" rx="2.5" fill="#ffffff" fill-opacity="0.58" />
                 <circle cx="38" cy="34" r="2.6" fill="#ffffff" fill-opacity="0.65" />
@@ -1566,9 +1569,9 @@ body.is-home .app-shell { padding: 0; gap: 0; }
         <div id="level-select-pager" class="level-select-pager">
           <div id="level-tier-jumps" class="level-tier-jumps" role="group" aria-label="Jump to difficulty tier">
             <button class="tier-btn" type="button" data-jump-page="0">Easy 1&ndash;10</button>
-            <button class="tier-btn" type="button" data-jump-page="1">Medium 11&ndash;30</button>
-            <button class="tier-btn" type="button" data-jump-page="3">Hard 31&ndash;60</button>
-            <button class="tier-btn" type="button" data-jump-page="6">Expert 61+</button>
+            <button class="tier-btn" type="button" data-jump-page="1">Med 11&ndash;19</button>
+            <button class="tier-btn" type="button" data-jump-page="2">3M / 1H (20+)</button>
+            <button class="tier-btn" type="button" data-jump-page="6">Level 61+</button>
           </div>
           <div class="level-page-controls">
             <button id="level-page-prev-btn" class="icon-btn" type="button" aria-label="Previous 10 levels">&lsaquo;</button>
@@ -4117,7 +4120,7 @@ function generateSolvableLevel(optionsOrColors, maybeRng = Math.random) {
 }
 /* =======================================================================
    7A-2. UNLIMITED PROGRESSIVE CAMPAIGN LEVELS (1..INFINITE)
-         Levels 1-10: Easy | 11-30: Medium | 31-60: Hard | 61+: Expert / Very Hard
+         Levels 1-10: Easy | 11-19: Medium | 20+: Repeating 3 Medium -> 1 Hard cycle
    ======================================================================= */
 const CAMPAIGN_LEVEL_CACHE = new Map();
 function getCampaignLevelSpec(levelIndex) {
@@ -4147,9 +4150,9 @@ function getCampaignLevelSpec(levelIndex) {
       skillBias: -0.25 + t * 0.35
     };
   }
-  if (levelNumber <= 30) {
-    const t = (levelNumber - 11) / 19;
-    const numColors = levelNumber <= 16 ? 5 : levelNumber <= 24 ? 6 : 7;
+  if (levelNumber <= 19) {
+    const t = (levelNumber - 11) / 8;
+    const numColors = levelNumber <= 15 ? 5 : 6;
     return {
       levelNumber,
       diffKey: "MEDIUM",
@@ -4157,51 +4160,40 @@ function getCampaignLevelSpec(levelIndex) {
       numColors,
       emptyTubes: 2,
       totalTubes: numColors + 2,
-      skillBias: -0.2 + t * 0.45
+      skillBias: -0.2 + t * 0.25
     };
   }
-  if (levelNumber <= 60) {
-    const t = (levelNumber - 31) / 29;
-    if (levelNumber >= 57) {
-      const tightColors = levelNumber % 2 === 1 ? 6 : 7;
-      return {
-        levelNumber,
-        diffKey: "HARD",
-        difficulty: "Hard",
-        numColors: tightColors,
-        emptyTubes: 1,
-        totalTubes: tightColors + 1,
-        skillBias: 0.25
-      };
-    }
-    const numColors = levelNumber <= 40 ? 7 : levelNumber <= 50 ? 8 : 9;
+  // From Level 20 onward: repeating 4-level rhythm — 3 Medium levels, then 1 Hard level
+  const offset = levelNumber - 20;
+  const cyclePos = offset % 4; // 0,1,2 = Medium; 3 = Hard
+  const cycleIndex = Math.floor(offset / 4);
+  if (cyclePos === 3) {
+    // Hard spike after every 3 Medium levels (Levels 23, 27, 31, 35, ...)
+    const isTightBuffer = cycleIndex >= 5 && cycleIndex % 3 === 2;
+    const numColors = isTightBuffer
+      ? Math.min(7, 6 + (cycleIndex % 2))
+      : Math.min(10, 7 + Math.floor(cycleIndex / 4));
+    const emptyTubes = isTightBuffer ? 1 : 2;
     return {
       levelNumber,
       diffKey: "HARD",
       difficulty: "Hard",
       numColors,
-      emptyTubes: 2,
-      totalTubes: numColors + 2,
-      skillBias: -0.05 + t * 0.4
+      emptyTubes,
+      totalTubes: numColors + emptyTubes,
+      skillBias: Math.min(0.48, 0.18 + cycleIndex * 0.025)
     };
   }
-  const over = levelNumber - 61;
-  const isVeryHard = levelNumber >= 91;
-  const difficulty = isVeryHard ? "Very Hard" : "Expert";
-  // Alternate between wide 9-10 color boards and tight 1-empty-tube precision stages
-  const isTightBuffer = levelNumber >= 64 && levelNumber % 4 === 0;
-  const numColors = isTightBuffer
-    ? Math.min(8, 6 + (over % 3))
-    : Math.min(10, 8 + Math.floor(over / 8));
-  const emptyTubes = isTightBuffer ? 1 : 2;
+  // Medium levels inside each 4-level cycle (20-22, 24-26, 28-30, ...)
+  const numColors = levelNumber <= 26 ? 6 : levelNumber <= 42 ? 7 : 8;
   return {
     levelNumber,
-    diffKey: "EXPERT",
-    difficulty,
+    diffKey: "MEDIUM",
+    difficulty: "Medium",
     numColors,
-    emptyTubes,
-    totalTubes: numColors + emptyTubes,
-    skillBias: Math.min(0.55, 0.15 + over * 0.008)
+    emptyTubes: 2,
+    totalTubes: numColors + 2,
+    skillBias: Math.min(0.26, 0.02 + cycleIndex * 0.02 + cyclePos * 0.03)
   };
 }
 function getCampaignLevelTitle(levelNumber, diffKey) {
@@ -4237,7 +4229,7 @@ function getCampaignLevel(levelIndex) {
     CAMPAIGN_LEVEL_CACHE.set(idx, entry);
     return entry;
   }
-  const rng = createSeededRNG(`water-sort-campaign-v2:L${spec.levelNumber}`);
+  const rng = createSeededRNG(`water-sort-campaign-v3:L${spec.levelNumber}:${spec.diffKey}`);
   const adaptiveNudge = idx >= 5 ? Math.max(-0.2, Math.min(0.25, (adaptiveProfile.skill || 0) * 0.16)) : 0;
   const generated = generateSolvableLevel({
     difficulty: spec.diffKey,
@@ -4569,6 +4561,9 @@ const dom = {
   loadPotionFill1: document.getElementById("load-potion-fill-1"),
   loadPotionFill2: document.getElementById("load-potion-fill-2"),
   loadPotionFill3: document.getElementById("load-potion-fill-3"),
+  loadPotionRim1: document.getElementById("load-potion-rim-1"),
+  loadPotionRim2: document.getElementById("load-potion-rim-2"),
+  loadPotionRim3: document.getElementById("load-potion-rim-3"),
   hudFooter: document.getElementById("hud-footer"),
   homeNavBtn: document.getElementById("home-nav-btn"),
   homeScreen: document.getElementById("home-screen"),
@@ -4876,14 +4871,15 @@ function configurePourStreamColor(colorKey) {
   dom.pourStreamGlint.setAttribute("stroke", "rgba(255, 255, 255, 0.56)");
   dom.pourStreamSplash.setAttribute("fill", shade.highlight);
 }
+const _streamLeft = new Array(11);
+const _streamRight = new Array(11);
+const _streamGlint = new Array(11);
 function renderPourStreamRibbon(x1, y1, x2, y2, rTop, rBot, ripplePhase, showSplash, splashScale = 1) {
   dom.pourStreamSvg.classList.remove("is-hidden");
-  const ctrlX = x1 + (x2 - x1) * 0.24;
-  const ctrlY = y1 + (y2 - y1) * 0.52;
-  const steps = 6;
-  const leftPts = [];
-  const rightPts = [];
-  const glintPts = [];
+  // True gravity-bent parabola: exits lip sideways, bends smoothly downward into bottle
+  const ctrlX = x1 + (x2 - x1) * 0.62;
+  const ctrlY = y1 + (y2 - y1) * 0.14;
+  const steps = 10;
   for (let i = 0; i <= steps; i++) {
     const t = i / steps;
     const inv = 1 - t;
@@ -4896,27 +4892,28 @@ function renderPourStreamRibbon(x1, y1, x2, y2, rTop, rBot, ripplePhase, showSpl
     ty /= len;
     const nx = -ty;
     const ny = tx;
-    const ripple = Math.sin(t * 8.5 - ripplePhase) * 0.42;
-    const flare = t > 0.85 ? ((t - 0.85) / 0.15) * 1.9 * splashScale : 0;
-    const r = Math.max(1.2, rTop * inv + rBot * t + ripple + flare);
-    leftPts.push(`${(px + nx * r).toFixed(1)},${(py + ny * r).toFixed(1)}`);
-    rightPts.push(`${(px - nx * r).toFixed(1)},${(py - ny * r).toFixed(1)}`);
-    glintPts.push(`${(px + nx * r * 0.36).toFixed(1)},${(py + ny * r * 0.36).toFixed(1)}`);
+    // Organic gravity necking (slightly narrower mid-fall, soft flare at impact crown)
+    const neckPinch = 1 - Math.sin(t * Math.PI) * 0.18;
+    const ripple = Math.sin(t * 10.5 - ripplePhase * 1.15) * (0.34 + 0.18 * t);
+    const flare = t > 0.82 ? Math.pow((t - 0.82) / 0.18, 1.6) * 2.4 * splashScale : 0;
+    const r = Math.max(1.1, (rTop * inv + rBot * t) * neckPinch + ripple + flare);
+    _streamLeft[i] = `${(px + nx * r).toFixed(1)},${(py + ny * r).toFixed(1)}`;
+    _streamRight[steps - i] = `${(px - nx * r).toFixed(1)},${(py - ny * r).toFixed(1)}`;
+    _streamGlint[i] = `${(px + nx * r * 0.34).toFixed(1)},${(py + ny * r * 0.34).toFixed(1)}`;
   }
-  rightPts.reverse();
-  const bodyD = `M ${leftPts.join(" L ")} L ${rightPts.join(" L ")} Z`;
-  const glintD = `M ${glintPts.join(" L ")}`;
+  const bodyD = `M ${_streamLeft.join(" L ")} L ${_streamRight.join(" L ")} Z`;
+  const glintD = `M ${_streamGlint.join(" L ")}`;
   dom.pourStreamBody.setAttribute("d", bodyD);
   dom.pourStreamGlint.setAttribute("d", glintD);
-  dom.pourStreamGlint.setAttribute("stroke-width", Math.max(1.2, rBot * 0.68).toFixed(2));
+  dom.pourStreamGlint.setAttribute("stroke-width", Math.max(1.1, rBot * 0.72).toFixed(2));
   if (showSplash && splashScale > 0.05) {
-    const rx = (7.2 + Math.sin(ripplePhase * 1.35) * 1.6) * splashScale;
-    const ry = 2.6 * splashScale;
+    const rx = (7.8 + Math.sin(ripplePhase * 1.6) * 1.9) * splashScale;
+    const ry = (2.8 + Math.cos(ripplePhase * 1.3) * 0.5) * splashScale;
     dom.pourStreamSplash.setAttribute("cx", x2.toFixed(1));
     dom.pourStreamSplash.setAttribute("cy", y2.toFixed(1));
     dom.pourStreamSplash.setAttribute("rx", rx.toFixed(1));
     dom.pourStreamSplash.setAttribute("ry", ry.toFixed(1));
-    dom.pourStreamSplash.setAttribute("opacity", (0.62 * Math.min(1, splashScale)).toFixed(2));
+    dom.pourStreamSplash.setAttribute("opacity", (0.68 * Math.min(1, splashScale)).toFixed(2));
   } else {
     dom.pourStreamSplash.setAttribute("opacity", "0");
   }
@@ -4945,17 +4942,44 @@ function clearIntroHandles() {
     state.loadingRafId = null;
   }
 }
-function setLoadingVisualProgress(pctRaw) {
+function setLoadingPotionWave(fillEl, rimEl, levelFrac, phase, sloshAmp) {
+  if (!fillEl) return;
+  const f = Math.max(0.06, Math.min(0.95, levelFrac));
+  const topY = 68 - f * 43;
+  const a = sloshAmp;
+  const yL = topY + Math.sin(phase) * a;
+  const yC1 = topY + Math.sin(phase + 1.6) * a * 1.15;
+  const yC2 = topY + Math.sin(phase + 3.2) * a * 1.05;
+  const yR = topY + Math.sin(phase + 4.4) * a * 0.9;
+  fillEl.setAttribute(
+    "d",
+    `M 7 ${yL.toFixed(1)} C 18 ${yC1.toFixed(1)}, 34 ${yC2.toFixed(1)}, 49 ${yR.toFixed(1)} L 49 72 L 7 72 Z`
+  );
+  if (rimEl) {
+    rimEl.setAttribute(
+      "d",
+      `M 9 ${yL.toFixed(1)} C 18 ${yC1.toFixed(1)}, 34 ${yC2.toFixed(1)}, 47 ${yR.toFixed(1)}`
+    );
+  }
+}
+function setLoadingVisualProgress(pctRaw, phase = 0) {
   const pct = Math.max(0, Math.min(100, pctRaw));
   if (dom.loadingPct) dom.loadingPct.textContent = `${Math.round(pct)}%`;
   if (dom.loadingBarFill) dom.loadingBarFill.style.width = `${pct.toFixed(1)}%`;
-  // Sequential staggered fill across the 3 glossy potion bottles
-  const f1 = Math.max(0.10, Math.min(0.95, 0.10 + (pct / 42) * 0.85));
-  const f2 = Math.max(0.08, Math.min(0.95, 0.08 + (Math.max(0, pct - 24) / 48) * 0.87));
-  const f3 = Math.max(0.06, Math.min(0.95, 0.06 + (Math.max(0, pct - 50) / 50) * 0.89));
-  if (dom.loadPotionFill1) dom.loadPotionFill1.style.transform = `scaleY(${f1.toFixed(3)})`;
-  if (dom.loadPotionFill2) dom.loadPotionFill2.style.transform = `scaleY(${f2.toFixed(3)})`;
-  if (dom.loadPotionFill3) dom.loadPotionFill3.style.transform = `scaleY(${f3.toFixed(3)})`;
+  // Organic staggered hand-poured fill across the 3 potion bottles with sloshing meniscus
+  const easeS = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+  const p1 = easeS(Math.min(1, pct / 44));
+  const p2 = easeS(Math.min(1, Math.max(0, pct - 22) / 48));
+  const p3 = easeS(Math.min(1, Math.max(0, pct - 48) / 52));
+  const f1 = 0.12 + p1 * 0.82;
+  const f2 = 0.09 + p2 * 0.85;
+  const f3 = 0.07 + p3 * 0.87;
+  const amp1 = p1 > 0 && p1 < 0.99 ? 2.6 : 0.7;
+  const amp2 = p2 > 0 && p2 < 0.99 ? 2.8 : 0.7;
+  const amp3 = p3 > 0 && p3 < 0.99 ? 2.6 : 0.7;
+  setLoadingPotionWave(dom.loadPotionFill1, dom.loadPotionRim1, f1, phase, amp1);
+  setLoadingPotionWave(dom.loadPotionFill2, dom.loadPotionRim2, f2, phase * 1.12 + 1.8, amp2);
+  setLoadingPotionWave(dom.loadPotionFill3, dom.loadPotionRim3, f3, phase * 0.96 + 3.4, amp3);
 }
 function finishLoadingSequence() {
   if (state.splashPhase === "DONE") return;
@@ -5009,11 +5033,11 @@ function startLoadingSequence() {
     if (state.splashPhase !== "LOADING") return;
     const elapsed = Math.max(0, now - startAt);
     const t = Math.min(1, elapsed / durationMs);
-    // Smooth playful ease with tiny natural pause near 50% and crisp finish to 100%
+    // Smooth playful ease with gentle organic breathing cadence to 100%
     const eased = t < 0.5
-      ? 2 * t * t * 0.92 + t * 0.08
-      : 1 - Math.pow(1 - t, 2.3) * 0.96;
-    setLoadingVisualProgress(Math.min(100, eased * 100));
+      ? 2 * t * t * 0.90 + t * 0.10
+      : 1 - Math.pow(1 - t, 2.35) * 0.96;
+    setLoadingVisualProgress(Math.min(100, eased * 100), elapsed * 0.0085);
     if (t < 1) {
       state.loadingRafId = window.requestAnimationFrame(tick);
     } else {
@@ -5650,8 +5674,8 @@ function renderLevelSelect() {
     const jumpPage = Number(jb.dataset.jumpPage);
     let isActiveTier = false;
     if (jumpPage === 0) isActiveTier = page === 0;
-    else if (jumpPage === 1) isActiveTier = page >= 1 && page <= 2;
-    else if (jumpPage === 3) isActiveTier = page >= 3 && page <= 5;
+    else if (jumpPage === 1) isActiveTier = page === 1;
+    else if (jumpPage === 2) isActiveTier = page >= 2 && page <= 5;
     else if (jumpPage === 6) isActiveTier = page >= 6;
     jb.classList.toggle("is-active", isActiveTier);
     jb.setAttribute("aria-pressed", isActiveTier ? "true" : "false");
@@ -6245,10 +6269,10 @@ function executePour(fromIndex, toIndex) {
 
   const startAngle = getTiltForUnits(srcStartCount);
   const endAngle = getTiltForUnits(srcRemainCount);
-  // Crisp arcade-grade pour timing (~2x faster, still fluid & readable)
-  const approachMs = 95;
-  const pourMs = 125 + count * 38;
-  const returnMs = 90;
+  // Natural human-wrist pour cadence: responsive & brisk while feeling genuinely liquid
+  const approachMs = 120;
+  const pourMs = 170 + count * 52;
+  const returnMs = 120;
 
   const computeLipTransform = (deg) => {
     const rad = (deg * Math.PI) / 180;
@@ -6278,6 +6302,18 @@ function executePour(fromIndex, toIndex) {
 
   const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
   const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  // Organic human pour curve: gentle start tip -> steady smooth flow -> soft last-drop taper
+  const easeHumanPour = (x) => {
+    const t = Math.max(0, Math.min(1, x));
+    const base = t < 0.35
+      ? 0.5 * Math.pow(t / 0.35, 2.1) * 0.52
+      : t < 0.80
+        ? 0.26 + ((t - 0.35) / 0.45) * 0.62
+        : 0.88 + (1 - Math.pow(1 - (t - 0.80) / 0.20, 2.2)) * 0.12;
+    // Tiny rhythmic glug surge on multi-unit pours for authentic liquid feel
+    const glug = count > 1 ? Math.sin(t * Math.PI * (count * 1.4)) * 0.012 * Math.sin(t * Math.PI) : 0;
+    return Math.max(0, Math.min(1, base + glug));
+  };
 
   let rafId = 0;
   let cancelled = false;
@@ -6357,27 +6393,35 @@ function executePour(fromIndex, toIndex) {
         SoundFX.pour(count);
       }
       const p = Math.max(0, Math.min(1, (elapsed - approachMs) / pourMs));
-      if (p >= 0.45) animHandle.canQueue = true;
-      const pFill = easeInOutCubic(p);
-      const curSrcUnits = srcStartCount - count * pFill;
-      const curDestUnits = destStartCount + count * pFill;
-      const deg = dir * (startAngle + (endAngle - startAngle) * pFill);
+      if (p >= 0.48) animHandle.canQueue = true;
+      // Source drains first; destination rises slightly behind (realistic gravity fall lag!)
+      const pSrc = easeHumanPour(p);
+      const destLagP = Math.max(0, (p - 0.085) / 0.915);
+      const pDest = easeHumanPour(destLagP);
+      const curSrcUnits = srcStartCount - count * pSrc;
+      const curDestUnits = destStartCount + count * pDest;
+      // Subtle human wrist wobble & dip while guiding the pour
+      const wristRock = Math.sin(p * Math.PI) * 1.6 + Math.sin(p * Math.PI * 2.5) * 0.55;
+      const deg = dir * (startAngle + (endAngle - startAngle) * pSrc + wristRock);
       const tf = computeLipTransform(deg);
-      sourceBtn.style.transform = `translate3d(${tf.tx.toFixed(1)}px, ${tf.ty.toFixed(1)}px, 0) rotate(${deg.toFixed(2)}deg)`;
+      const dipY = Math.sin(p * Math.PI) * 2.2;
+      sourceBtn.style.transform = `translate3d(${tf.tx.toFixed(1)}px, ${(tf.ty + dipY).toFixed(1)}px, 0) rotate(${deg.toFixed(2)}deg)`;
 
-      const wavePhase = elapsed * 0.032;
-      renderTubeSvgState(sourceRec, srcDisplayTube, deg, curSrcUnits, wavePhase, 1.6 * Math.sin(p * Math.PI), curSrcUnits > 0.03);
-      const destAmp = 3.4 * Math.sin(Math.min(1, p * 1.15) * Math.PI * 0.85) + 1.2;
-      renderTubeSvgState(destRec, destDisplayTube, 0, curDestUnits, wavePhase * 1.15, destAmp, false);
+      const wavePhase = elapsed * 0.030;
+      const srcSlosh = (1.5 + Math.sin(p * Math.PI * 2) * 0.45) * Math.sin(p * Math.PI);
+      renderTubeSvgState(sourceRec, srcDisplayTube, deg, curSrcUnits, wavePhase, srcSlosh, curSrcUnits > 0.03);
+      const destAmp = (3.8 * Math.sin(Math.min(1, destLagP * 1.12) * Math.PI * 0.88) + 1.1) * (destLagP > 0 ? 1 : 0.25);
+      renderTubeSvgState(destRec, destDisplayTube, 0, curDestUnits, wavePhase * 1.18, destAmp, false);
 
       const liveLipX = baseCenterX + tf.tx + tf.rx;
-      const liveLipY = baseCenterY + tf.ty + tf.ry;
+      const liveLipY = baseCenterY + tf.ty + dipY + tf.ry;
       const destSurfSvgY = 314 - curDestUnits * 60;
       const destSurfScreenY = Math.max(dRect.top + 10, dRect.top + (destSurfSvgY / 320) * dRect.height);
-      const taperEnd = p > 0.86 ? Math.max(0.25, 1 - (p - 0.86) / 0.14) : 1;
-      renderPourStreamRibbon(liveLipX, liveLipY, destCenterX, destSurfScreenY, rTop * (0.45 + 0.55 * taperEnd), rBot, wavePhase, true, taperEnd);
+      const flowOpen = p < 0.10 ? 0.55 + (p / 0.10) * 0.45 : 1;
+      const taperEnd = p > 0.84 ? Math.max(0.22, 1 - (p - 0.84) / 0.16) : 1;
+      renderPourStreamRibbon(liveLipX, liveLipY, destCenterX, destSurfScreenY, rTop * flowOpen * (0.42 + 0.58 * taperEnd), rBot * flowOpen, wavePhase, destLagP > 0.02, taperEnd);
 
-      if (now - lastBubbleAt > 92 && p < 0.86) {
+      if (now - lastBubbleAt > 86 && p < 0.84 && destLagP > 0.02) {
         lastBubbleAt = now;
         const palColor = getActivePalette()[colorKey] || getActivePalette().blue;
         ParticlesFX.spawnPourParticles(destCenterX, destSurfScreenY, palColor.solid, palColor.highlight);
@@ -6398,12 +6442,13 @@ function executePour(fromIndex, toIndex) {
       const deg = dir * endAngle * (1 - p);
       const retStart = computeLipTransform(dir * endAngle);
       const tx = retStart.tx * (1 - p);
-      const ty = retStart.ty * (1 - p);
+      const ty = retStart.ty * (1 - p) - Math.sin(p * Math.PI) * 5;
       sourceBtn.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${deg.toFixed(2)}deg)`;
-      renderTubeSvgState(sourceRec, srcDisplayTube, deg, srcRemainCount, t * 3.5, 1.3 * (1 - t), false);
+      renderTubeSvgState(sourceRec, srcDisplayTube, deg, srcRemainCount, t * 4.2, 1.8 * (1 - t) * Math.cos(t * 2.4), false);
       const destSurfSvgY = 314 - destEndCount * 60;
       const destSurfScreenY = Math.max(dRect.top + 10, dRect.top + (destSurfSvgY / 320) * dRect.height);
-      renderTubeSvgState(destRec, destDisplayTube, 0, destEndCount, elapsed * 0.026, 3.2 * (1 - t * 0.7), false);
+      const settleSlosh = 3.8 * Math.pow(1 - t * 0.72, 1.2) * (0.65 + 0.35 * Math.cos(t * Math.PI * 1.5));
+      renderTubeSvgState(destRec, destDisplayTube, 0, destEndCount, elapsed * 0.026, settleSlosh, false);
 
       // Tail of falling stream detaches smoothly down into the destination liquid
       if (t < 0.5) {
