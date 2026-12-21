@@ -17,10 +17,93 @@ body { font-family: var(--font-sans); background: var(--bg-body); background-col
 /* Softly blurred castle courtyard backdrop so non-play screens feel continuous with Home */
 html[data-theme="classic"] body:not(.is-home):not(.is-play)::before { content: ""; position: fixed; inset: -24px; z-index: 0; pointer-events: none; background-image: url('/src/assets/images/home_alchemist_hero_1797868481143.jpg'); background-size: cover; background-position: center 36%; filter: blur(18px) saturate(1.12) brightness(0.68); opacity: 0.36; transform: scale(1.06); }
 html[data-theme="classic"] body:not(.is-home):not(.is-play)::after { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(16, 62, 168, 0.56) 0%, rgba(12, 38, 120, 0.64) 48%, rgba(8, 22, 82, 0.80) 100%); }
-/* Midnight royal-navy alchemy stage with faint embossed bottle watermarks for active gameplay (GPU-lean) */
-html[data-theme="classic"] body.is-play { background: radial-gradient(ellipse 88% 58% at 50% 42%, #0a247a 0%, #051657 44%, #020b38 78%, #010624 100%) !important; background-color: #020b38 !important; background-attachment: scroll !important; }
-html[data-theme="classic"] body.is-play::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.055; transform: translateZ(0); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='160' viewBox='0 0 120 160' fill='none' stroke='%2393c5fd' stroke-width='2.2'%3E%3Cg transform='translate(18 18) rotate(-14 22 48)'%3E%3Crect x='14' y='0' width='16' height='7' rx='3'/%3E%3Cpath d='M16 7 L16 18 Q4 24 4 38 L4 80 Q4 94 22 94 Q40 94 40 80 L40 38 Q40 24 28 18 L28 7'/%3E%3C/g%3E%3Cg transform='translate(72 82) rotate(18 18 36)'%3E%3Crect x='11' y='0' width='14' height='6' rx='2.5'/%3E%3Cpath d='M13 6 L13 15 Q3 20 3 32 L3 60 Q3 72 18 72 Q33 72 33 60 L33 32 Q33 20 23 15 L23 6'/%3E%3C/g%3E%3C/svg%3E"); background-size: 150px 200px; }
-html[data-theme="classic"] body.is-play::after { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(circle at 50% 48%, rgba(56, 130, 246, 0.10) 0%, transparent 56%), radial-gradient(ellipse 100% 36% at 50% 100%, rgba(1, 5, 24, 0.64) 0%, transparent 100%); }
+/* Playful colorful alchemy stage for active gameplay (GPU-only transform/opacity, zero blur filters) */
+html[data-theme="classic"] body.is-play { background: radial-gradient(ellipse 90% 56% at 50% 34%, #2563eb 0%, #1d3fa8 34%, #31207c 68%, #1e1654 100%) !important; background-color: #1e1654 !important; background-attachment: scroll !important; }
+html[data-theme="classic"] body.is-play::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.09; transform: translateZ(0); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='160' viewBox='0 0 120 160' fill='none' stroke='%23bae6fd' stroke-width='2.2'%3E%3Cg transform='translate(18 18) rotate(-14 22 48)'%3E%3Crect x='14' y='0' width='16' height='7' rx='3'/%3E%3Cpath d='M16 7 L16 18 Q4 24 4 38 L4 80 Q4 94 22 94 Q40 94 40 80 L40 38 Q40 24 28 18 L28 7'/%3E%3C/g%3E%3Cg transform='translate(72 82) rotate(18 18 36)'%3E%3Crect x='11' y='0' width='14' height='6' rx='2.5'/%3E%3Cpath d='M13 6 L13 15 Q3 20 3 32 L3 60 Q3 72 18 72 Q33 72 33 60 L33 32 Q33 20 23 15 L23 6'/%3E%3C/g%3E%3C/svg%3E"); background-size: 150px 200px; }
+html[data-theme="classic"] body.is-play::after { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(circle at 50% 48%, rgba(12, 24, 78, 0.24) 0%, transparent 56%), radial-gradient(ellipse 100% 34% at 50% 100%, rgba(14, 10, 48, 0.48) 0%, transparent 100%); }
+/* Dedicated playful animated background layer shown only during gameplay */
+.play-bg-stage { display: none; position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; contain: strict; }
+body.is-play .play-bg-stage { display: block; }
+body.is-away .play-bg-stage *, body.is-away .play-bg-stage::before { animation-play-state: paused !important; }
+/* Soft colorful radial aurora clouds (no filter: blur for mobile 60-120fps) */
+.play-aurora { position: absolute; border-radius: 50%; will-change: transform, opacity; pointer-events: none; }
+.play-aurora--cyan { width: 68vmax; height: 54vmax; left: -20vmax; top: -18vmax; background: radial-gradient(circle at 46% 48%, rgba(56, 189, 248, 0.44) 0%, rgba(14, 165, 233, 0.16) 42%, transparent 72%); animation: playAuroraDriftA 18s ease-in-out infinite alternate; }
+.play-aurora--pink { width: 64vmax; height: 52vmax; right: -18vmax; top: 8vmax; background: radial-gradient(circle at 52% 48%, rgba(244, 114, 182, 0.36) 0%, rgba(192, 132, 252, 0.18) 44%, transparent 72%); animation: playAuroraDriftB 21s ease-in-out -4s infinite alternate; }
+.play-aurora--mint { width: 58vmax; height: 42vmax; left: 8vmax; bottom: -14vmax; background: radial-gradient(circle at 50% 50%, rgba(52, 211, 153, 0.30) 0%, rgba(34, 211, 238, 0.14) 44%, transparent 72%); animation: playAuroraDriftC 19s ease-in-out -7s infinite alternate; }
+.play-aurora--gold { width: 52vmax; height: 38vmax; left: 26vmax; top: -14vmax; background: radial-gradient(circle at 50% 55%, rgba(253, 224, 71, 0.24) 0%, rgba(251, 146, 60, 0.10) 42%, transparent 70%); animation: playAuroraDriftB 16s ease-in-out -2s infinite alternate; }
+/* Gentle diagonal sunlit ribbons across upper sky */
+.play-rays { position: absolute; inset: -16% -12% 18% -12%; opacity: 0.46; background: repeating-linear-gradient(112deg, transparent 0%, transparent 11%, rgba(255, 255, 255, 0.08) 14%, rgba(186, 230, 253, 0.11) 17%, transparent 21%, transparent 32%); will-change: transform, opacity; animation: playRaysSway 14s ease-in-out infinite alternate; }
+/* Rising playful glass potion bubbles with crisp crescent shine */
+.play-bubbles { position: absolute; inset: 0; overflow: hidden; }
+.play-bubble { position: absolute; bottom: -70px; left: var(--bx, 10%); width: var(--bs, 26px); height: var(--bs, 26px); border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.42); background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.14) 24%, var(--bc, rgba(56, 189, 248, 0.22)) 68%, rgba(255, 255, 255, 0.06) 100%); opacity: 0; will-change: transform, opacity; animation: playBubbleRise var(--bt, 12s) linear var(--bd, 0s) infinite; }
+.play-bubble::after { content: ""; position: absolute; top: 18%; left: 20%; width: 28%; height: 22%; border-radius: 50%; background: rgba(255, 255, 255, 0.78); transform: rotate(-28deg); }
+/* Cheerful floating candy-pastel geometric dots & sparkles on left/right edges */
+.play-sparkle { position: absolute; left: var(--sx, 12%); top: var(--sy, 22%); width: var(--ss, 16px); height: var(--ss, 16px); color: var(--sc, #fef08a); opacity: 0; will-change: transform, opacity; animation: playSparklePop var(--st, 3.8s) ease-in-out var(--sd, 0s) infinite; }
+.play-sparkle svg { display: block; width: 100%; height: 100%; }
+/* Subtle floating mini potion charm silhouettes framing the board edges */
+.play-charm { position: absolute; left: var(--cx, 6%); top: var(--cy, 38%); width: var(--cs, 42px); height: auto; opacity: 0.20; will-change: transform; animation: playCharmBob var(--ct, 7s) ease-in-out var(--cd, 0s) infinite alternate; }
+/* Playful layered horizon hills framing the booster tray at the bottom */
+.play-horizon { position: absolute; left: -6%; right: -6%; bottom: -2px; height: 20vh; min-height: 118px; max-height: 196px; pointer-events: none; }
+.play-hill { position: absolute; left: 0; bottom: 0; width: 108%; height: 100%; will-change: transform; }
+.play-hill--back { opacity: 0.56; animation: playHillDriftA 18s ease-in-out infinite alternate; }
+.play-hill--mid { opacity: 0.72; animation: playHillDriftB 15s ease-in-out -5s infinite alternate; }
+.play-hill--front { opacity: 0.92; animation: playHillDriftA 22s ease-in-out -9s infinite alternate; }
+/* Soft glowing center halo behind bottles so colored liquids stay ultra-crisp */
+.play-stage-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 76% 42% at 50% 52%, rgba(16, 26, 86, 0.34) 0%, transparent 72%); pointer-events: none; }
+/* Theme harmonization tweaks for alternate unlockable themes */
+html[data-theme="ocean"] .play-aurora--pink { background: radial-gradient(circle at 52% 48%, rgba(45, 212, 191, 0.34) 0%, rgba(14, 165, 233, 0.16) 44%, transparent 72%); }
+html[data-theme="ocean"] .play-aurora--gold { background: radial-gradient(circle at 50% 55%, rgba(103, 232, 249, 0.26) 0%, rgba(56, 189, 248, 0.10) 42%, transparent 70%); }
+html[data-theme="sunset"] .play-aurora--cyan { background: radial-gradient(circle at 46% 48%, rgba(251, 146, 60, 0.38) 0%, rgba(244, 63, 94, 0.16) 44%, transparent 72%); }
+html[data-theme="sunset"] .play-aurora--mint { background: radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.26) 0%, rgba(251, 113, 133, 0.16) 44%, transparent 72%); }
+html[data-theme="neon"] .play-aurora--cyan { background: radial-gradient(circle at 46% 48%, rgba(34, 211, 238, 0.34) 0%, rgba(168, 85, 247, 0.18) 44%, transparent 72%); }
+html[data-theme="neon"] .play-aurora--mint { background: radial-gradient(circle at 50% 50%, rgba(0, 255, 163, 0.24) 0%, rgba(236, 72, 153, 0.14) 44%, transparent 72%); }
+html[data-theme="classic"] body.is-play .board-sub-meta { color: rgba(224, 242, 254, 0.86); text-shadow: 0 1px 4px rgba(10, 14, 48, 0.55); }
+html[data-theme="classic"] body.is-play .status-banner { color: rgba(224, 242, 254, 0.82); text-shadow: 0 1px 4px rgba(10, 14, 48, 0.65); }
+@keyframes playAuroraDriftA {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.78; }
+  100% { transform: translate3d(6vmax, 4vmax, 0) scale(1.12); opacity: 0.96; }
+}
+@keyframes playAuroraDriftB {
+  0% { transform: translate3d(0, 0, 0) scale(1.04); opacity: 0.72; }
+  100% { transform: translate3d(-6vmax, 5vmax, 0) scale(0.95); opacity: 0.94; }
+}
+@keyframes playAuroraDriftC {
+  0% { transform: translate3d(0, 0, 0) scale(0.96); opacity: 0.68; }
+  100% { transform: translate3d(5vmax, -3vmax, 0) scale(1.1); opacity: 0.90; }
+}
+@keyframes playRaysSway {
+  0% { transform: translate3d(-3%, 0, 0) scale(1); opacity: 0.34; }
+  100% { transform: translate3d(3%, 0, 0) scale(1.05); opacity: 0.54; }
+}
+@keyframes playBubbleRise {
+  0% { transform: translate3d(0, 0, 0) scale(0.72); opacity: 0; }
+  8% { opacity: 0.68; }
+  50% { transform: translate3d(var(--bx-sway, 16px), -56vh, 0) scale(1); opacity: 0.58; }
+  88% { opacity: 0.42; }
+  100% { transform: translate3d(calc(var(--bx-sway, 16px) * -0.7), -114vh, 0) scale(1.08); opacity: 0; }
+}
+@keyframes playSparklePop {
+  0%, 100% { transform: scale(0.35) rotate(-18deg); opacity: 0; }
+  45% { transform: scale(1.08) rotate(12deg); opacity: 0.92; }
+  70% { transform: scale(0.8) rotate(24deg); opacity: 0.48; }
+}
+@keyframes playCharmBob {
+  0% { transform: translate3d(0, 0, 0) rotate(var(--cr, -12deg)); }
+  100% { transform: translate3d(6px, -16px, 0) rotate(calc(var(--cr, -12deg) + 12deg)); }
+}
+@keyframes playHillDriftA {
+  0% { transform: translate3d(-2%, 0, 0); }
+  100% { transform: translate3d(2%, 0, 0); }
+}
+@keyframes playHillDriftB {
+  0% { transform: translate3d(2%, 2px, 0); }
+  100% { transform: translate3d(-2%, -2px, 0); }
+}
+@media (max-width: 600px) {
+  .play-charm { display: none; }
+  .play-bubble--extra { display: none; }
+  .play-horizon { height: 18vh; min-height: 98px; }
+}
 /* Royal-navy alchemy stage for Settings matching Home & Play */
 html[data-theme="classic"] body.is-settings { background: radial-gradient(ellipse 92% 52% at 50% -6%, #1f6feb 0%, #0e3a9e 42%, #071e68 76%, #030f3e 100%) !important; background-color: #071e68 !important; background-attachment: scroll !important; }
 html[data-theme="classic"] body.is-settings::before { opacity: 0.22; filter: blur(14px) saturate(1.1); }
@@ -926,6 +1009,8 @@ body.is-home .app-shell { padding: 0; gap: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
 .ambient-bg { display: none !important; }
+.play-aurora, .play-rays, .play-bubbles, .play-sparkle, .play-charm, .play-hill { animation: none !important; }
+.play-bubble { display: none !important; }
 *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 </style>
@@ -939,6 +1024,88 @@ body.is-home .app-shell { padding: 0; gap: 0; }
     <span class="ambient-orb ambient-orb--4"></span>
     <span class="ambient-orb ambient-orb--5"></span>
     <span class="ambient-orb ambient-orb--6"></span>
+  </div>
+
+  <!-- Playful colorful animated backdrop shown exclusively on the active gameplay screen -->
+  <div class="play-bg-stage" aria-hidden="true">
+    <span class="play-aurora play-aurora--cyan"></span>
+    <span class="play-aurora play-aurora--pink"></span>
+    <span class="play-aurora play-aurora--mint"></span>
+    <span class="play-aurora play-aurora--gold"></span>
+    <span class="play-rays"></span>
+    <span class="play-stage-vignette"></span>
+
+    <!-- Rising colorful translucent potion bubbles -->
+    <div class="play-bubbles">
+      <span class="play-bubble" style="--bx:7%;--bs:24px;--bc:rgba(56,189,248,0.34);--bt:11.5s;--bd:-1.5s;--bx-sway:18px;"></span>
+      <span class="play-bubble" style="--bx:16%;--bs:15px;--bc:rgba(253,224,71,0.36);--bt:9.5s;--bd:-5.2s;--bx-sway:-14px;"></span>
+      <span class="play-bubble play-bubble--extra" style="--bx:25%;--bs:32px;--bc:rgba(244,114,182,0.28);--bt:14s;--bd:-8.1s;--bx-sway:22px;"></span>
+      <span class="play-bubble" style="--bx:37%;--bs:18px;--bc:rgba(52,211,153,0.34);--bt:10.8s;--bd:-3.4s;--bx-sway:-16px;"></span>
+      <span class="play-bubble play-bubble--extra" style="--bx:49%;--bs:22px;--bc:rgba(192,132,252,0.30);--bt:13.2s;--bd:-6.8s;--bx-sway:14px;"></span>
+      <span class="play-bubble" style="--bx:63%;--bs:28px;--bc:rgba(56,189,248,0.32);--bt:12.6s;--bd:-2.0s;--bx-sway:-20px;"></span>
+      <span class="play-bubble play-bubble--extra" style="--bx:73%;--bs:14px;--bc:rgba(251,146,60,0.36);--bt:8.9s;--bd:-4.6s;--bx-sway:12px;"></span>
+      <span class="play-bubble" style="--bx:82%;--bs:26px;--bc:rgba(244,114,182,0.32);--bt:11.9s;--bd:-7.5s;--bx-sway:-18px;"></span>
+      <span class="play-bubble" style="--bx:91%;--bs:19px;--bc:rgba(134,239,172,0.34);--bt:10.2s;--bd:-0.8s;--bx-sway:15px;"></span>
+      <span class="play-bubble play-bubble--extra" style="--bx:55%;--bs:13px;--bc:rgba(254,240,138,0.38);--bt:9.2s;--bd:-6.1s;--bx-sway:-12px;"></span>
+    </div>
+
+    <!-- Cheerful floating mini flask charms framing wide screens -->
+    <svg class="play-charm" style="--cx:4.5%;--cy:28%;--cs:46px;--cr:-14deg;--ct:6.8s;--cd:-1s;" viewBox="0 0 48 64" fill="none">
+      <rect x="17" y="4" width="14" height="8" rx="3" fill="#fde68a" opacity="0.9"/>
+      <path d="M19 12V20L8 44C6 50 10 58 17 58H31C38 58 42 50 40 44L29 20V12" fill="rgba(56,189,248,0.52)" stroke="rgba(255,255,255,0.72)" stroke-width="2.4"/>
+      <path d="M11 40H37L38 45C39 49 36 54 31 54H17C12 54 9 49 10 45L11 40Z" fill="#f472b6" opacity="0.85"/>
+    </svg>
+    <svg class="play-charm" style="--cx:90%;--cy:32%;--cs:44px;--cr:15deg;--ct:7.6s;--cd:-3.2s;" viewBox="0 0 48 64" fill="none">
+      <rect x="17" y="4" width="14" height="8" rx="3" fill="#fbcfe8" opacity="0.9"/>
+      <path d="M19 12V22C11 26 8 34 8 42C8 52 15 58 24 58C33 58 40 52 40 42C40 34 37 26 29 22V12" fill="rgba(192,132,252,0.48)" stroke="rgba(255,255,255,0.72)" stroke-width="2.4"/>
+      <path d="M12 42C12 50 17 54 24 54C31 54 36 50 36 42H12Z" fill="#34d399" opacity="0.86"/>
+    </svg>
+    <svg class="play-charm" style="--cx:8%;--cy:64%;--cs:34px;--cr:10deg;--ct:6.1s;--cd:-2.2s;" viewBox="0 0 48 64" fill="none">
+      <circle cx="24" cy="38" r="16" fill="rgba(253,224,71,0.45)" stroke="rgba(255,255,255,0.68)" stroke-width="2.4"/>
+      <rect x="19" y="10" width="10" height="12" rx="3" fill="rgba(255,255,255,0.5)"/>
+      <path d="M12 40C12 47 17 51 24 51C31 51 36 47 36 40H12Z" fill="#38bdf8" opacity="0.85"/>
+    </svg>
+
+    <!-- Twinkling pastel four-point sparkles -->
+    <span class="play-sparkle" style="--sx:11%;--sy:16%;--ss:18px;--sc:#fef08a;--st:3.6s;--sd:-0.4s;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.9 9.1L23 12L14.9 14.9L12 23L9.1 14.9L1 12L9.1 9.1L12 1Z"/></svg></span>
+    <span class="play-sparkle" style="--sx:86%;--sy:19%;--ss:16px;--sc:#f9a8d4;--st:4.1s;--sd:-1.8s;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.9 9.1L23 12L14.9 14.9L12 23L9.1 14.9L1 12L9.1 9.1L12 1Z"/></svg></span>
+    <span class="play-sparkle" style="--sx:28%;--sy:13%;--ss:13px;--sc:#6ee7b7;--st:3.2s;--sd:-2.6s;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.9 9.1L23 12L14.9 14.9L12 23L9.1 14.9L1 12L9.1 9.1L12 1Z"/></svg></span>
+    <span class="play-sparkle" style="--sx:72%;--sy:14%;--ss:15px;--sc:#bae6fd;--st:3.9s;--sd:-1.1s;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.9 9.1L23 12L14.9 14.9L12 23L9.1 14.9L1 12L9.1 9.1L12 1Z"/></svg></span>
+    <span class="play-sparkle" style="--sx:17%;--sy:56%;--ss:14px;--sc:#c4b5fd;--st:4.4s;--sd:-2.0s;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.9 9.1L23 12L14.9 14.9L12 23L9.1 14.9L1 12L9.1 9.1L12 1Z"/></svg></span>
+    <span class="play-sparkle" style="--sx:84%;--sy:59%;--ss:17px;--sc:#fde68a;--st:3.5s;--sd:-0.9s;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.9 9.1L23 12L14.9 14.9L12 23L9.1 14.9L1 12L9.1 9.1L12 1Z"/></svg></span>
+
+    <!-- Playful scalloped colorful horizon hills framing the bottom boosters -->
+    <div class="play-horizon">
+      <svg class="play-hill play-hill--back" viewBox="0 0 1200 180" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="play-hill-g1" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+            <stop offset="50%" stop-color="#a855f7" stop-opacity="0.36"/>
+            <stop offset="100%" stop-color="#f472b6" stop-opacity="0.34"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 90 C180 28 360 124 580 72 C790 22 980 112 1200 58 V180 H0 Z" fill="url(#play-hill-g1)"/>
+      </svg>
+      <svg class="play-hill play-hill--mid" viewBox="0 0 1200 180" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="play-hill-g2" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#22c55e" stop-opacity="0.26"/>
+            <stop offset="48%" stop-color="#3b82f6" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#ec4899" stop-opacity="0.28"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 112 C210 62 420 144 640 94 C860 44 1030 128 1200 92 V180 H0 Z" fill="url(#play-hill-g2)"/>
+      </svg>
+      <svg class="play-hill play-hill--front" viewBox="0 0 1200 180" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="play-hill-g3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#312e81" stop-opacity="0.62"/>
+            <stop offset="100%" stop-color="#0f1747" stop-opacity="0.92"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 132 C190 96 380 156 600 118 C820 82 1010 152 1200 124 V180 H0 Z" fill="url(#play-hill-g3)"/>
+      </svg>
+    </div>
   </div>
 
   <!-- Shared non-hidden SVG gradient defs for bottle liquids -->
@@ -3931,7 +4098,7 @@ function countMeaningfulOpenings(tubes) {
   }
   return count;
 }
-function evaluateBoardFairness(tubes, numColors, profile, skillBias = 0, emptyTubes = 2) {
+function evaluateBoardFairness(tubes, numColors, profile, skillBias = 0, emptyTubes = 2, hardnessScale = 0) {
   let segments = 0;
   let bottomLockedSingles = 0;
   const topGroups = Object.create(null);
@@ -3958,30 +4125,132 @@ function evaluateBoardFairness(tubes, numColors, profile, skillBias = 0, emptyTu
     if (topGroups[key] >= 2) topMatches++;
   }
   if (profile.key === "EASY" && topMatches === 0 && openings < 4) return null;
-  const probe = probeSolvability(tubes, profile.maxSolveNodes, 12);
+  const h = Math.max(0, Math.min(1.5, hardnessScale || 0));
+  const scaledMaxNodes = Math.round(profile.maxSolveNodes * (1 + h * (profile.key === "EASY" ? 0.15 : 0.75)));
+  const probe = probeSolvability(tubes, scaledMaxNodes, profile.key === "EASY" ? 12 : 16);
   if (!probe.solvable) return null;
-  // Filter out unfairly backtracking-heavy layouts on Easy/Medium
-  const backtrackRatio = probe.nodesVisited / profile.maxSolveNodes;
-  if (profile.key === "EASY" && backtrackRatio > 0.35) return null;
-  if (profile.key === "MEDIUM" && backtrackRatio > 0.65) return null;
+  // Filter out unfairly backtracking-heavy layouts on Easy and low Medium; relax as level climbs
+  const backtrackRatio = probe.nodesVisited / scaledMaxNodes;
+  if (profile.key === "EASY" && backtrackRatio > 0.35 + h * 0.2) return null;
+  if (profile.key === "MEDIUM" && backtrackRatio > Math.min(0.95, 0.65 + h * 0.25)) return null;
+  const effectiveMaxSeg = Math.min(4.0, profile.maxSegRatio + (profile.key === "EASY" ? h * 0.18 : h * 0.38));
+  const effectiveMinSeg = Math.min(effectiveMaxSeg, profile.minSegRatio + (profile.key === "EASY" ? h * 0.15 : h * 0.42));
   const desiredSegRatio = Math.max(
-    profile.minSegRatio,
-    Math.min(profile.maxSegRatio, profile.targetSegRatio + skillBias * 0.24)
+    effectiveMinSeg,
+    Math.min(effectiveMaxSeg, profile.targetSegRatio + skillBias * 0.26 + h * 0.36)
   );
-  const segPenalty = Math.abs(segRatio - desiredSegRatio) * 28;
+  const segPenalty = Math.abs(segRatio - desiredSegRatio) * 30;
   const outOfRangePenalty =
-    segRatio < profile.minSegRatio
-      ? (profile.minSegRatio - segRatio) * 45
-      : segRatio > profile.maxSegRatio
-        ? (segRatio - profile.maxSegRatio) * 45
+    segRatio < effectiveMinSeg
+      ? (effectiveMinSeg - segRatio) * 48
+      : segRatio > effectiveMaxSeg
+        ? (segRatio - effectiveMaxSeg) * 48
         : 0;
-  const smoothSolveBonus = probe.nodesVisited <= profile.idealNodesMax ? 14 : -((probe.nodesVisited - profile.idealNodesMax) * 0.03);
-  const openingBonus = Math.min(openings, 6) * 2.5 + Math.min(topMatches, 2) * 5;
-  const frustrationPenalty = profile.key === "EASY" ? bottomLockedSingles * 4 : 0;
-  return 100 - segPenalty - outOfRangePenalty - frustrationPenalty + openingBonus + smoothSolveBonus;
+  let depthScore = 0;
+  if (profile.key === "EASY" || h < 0.2) {
+    depthScore = probe.nodesVisited <= profile.idealNodesMax
+      ? 14
+      : -((probe.nodesVisited - profile.idealNodesMax) * 0.03);
+  } else {
+    // Reward deeper, more strategic solution paths as levels rise
+    const targetNodes = Math.min(scaledMaxNodes * 0.55, profile.idealNodesMax * (1 + h * 2.1));
+    const normDist = Math.abs(probe.nodesVisited - targetNodes) / Math.max(80, targetNodes);
+    depthScore = 18 - normDist * 16;
+    if (probe.nodesVisited < 35 + h * 90) {
+      depthScore -= (profile.key === "HARD" ? 26 : 16) * Math.min(1, h + 0.35);
+    }
+  }
+  const openingBonus = profile.key === "EASY"
+    ? Math.min(openings, 6) * 2.5 + Math.min(topMatches, 2) * 5
+    : profile.key === "MEDIUM"
+      ? (h < 0.45
+          ? Math.min(openings, 5) * (1.8 - h * 2.4) + Math.min(topMatches, 2) * (3.5 - h * 6)
+          : Math.max(0, 6 - openings) * (1.6 * h) - topMatches * (2.2 * h))
+      : Math.max(0, 5 - openings) * (2.4 + h * 2.2) - topMatches * (3.0 + h * 3.0);
+  const buryBonus = profile.key === "EASY"
+    ? -bottomLockedSingles * Math.max(1.5, 4 - h * 3)
+    : bottomLockedSingles * (profile.key === "HARD" ? 3.8 + h * 3.4 : 1.4 + h * 2.8);
+  return 100 - segPenalty - outOfRangePenalty + buryBonus + openingBonus + depthScore;
 }
-function scrambleCandidateBoard(chosenColors, profile, skillBias, rng, emptyTubes = 2) {
+function scrambleCandidateBoard(chosenColors, profile, skillBias, rng, emptyTubes = 2, hardnessScale = 0) {
   const numColors = chosenColors.length;
+  const h = Math.max(0, Math.min(1.5, hardnessScale || 0));
+  // On Medium (beyond warmup), Hard, and Expert, directly permute liquid units and
+  // progressively break adjacent same-color pairs so high levels truly reach 3.4-4.0 seg/tube.
+  if (profile.key !== "EASY" && (profile.key !== "MEDIUM" || h >= 0.20)) {
+    const units = [];
+    for (let i = 0; i < numColors; i++) {
+      const c = chosenColors[i];
+      units.push(c, c, c, c);
+    }
+    const shuffled = shuffleArray(units, rng);
+    const tubes = [];
+    for (let i = 0; i < numColors; i++) {
+      tubes.push(shuffled.slice(i * TUBE_CAPACITY, (i + 1) * TUBE_CAPACITY));
+    }
+    const breakProb = profile.key === "MEDIUM"
+      ? Math.min(0.95, 0.35 + h * 0.52)
+      : Math.min(0.99, 0.62 + h * 0.32);
+    const breakPasses = profile.key === "MEDIUM" ? 2 + Math.round(h * 3) : 4 + Math.round(h * 4);
+    for (let pass = 0; pass < breakPasses; pass++) {
+      let swapped = false;
+      for (let i = 0; i < numColors; i++) {
+        const ti = tubes[i];
+        for (let k = 1; k < TUBE_CAPACITY; k++) {
+          if (ti[k] === ti[k - 1] && rng() < breakProb) {
+            const c = ti[k];
+            // Find another tube position that avoids creating a new adjacent match
+            const startJ = Math.floor(rng() * numColors);
+            for (let off = 1; off < numColors; off++) {
+              const j = (startJ + off) % numColors;
+              if (j === i) continue;
+              const tj = tubes[j];
+              const m = (pass + k + off) % TUBE_CAPACITY;
+              const d = tj[m];
+              if (d === c) continue;
+              const iOk = (k === 0 || ti[k - 1] !== d) && (k === TUBE_CAPACITY - 1 || ti[k + 1] !== d);
+              const jOk = (m === 0 || tj[m - 1] !== c) && (m === TUBE_CAPACITY - 1 || tj[m + 1] !== c);
+              if (iOk && jOk) {
+                ti[k] = d;
+                tj[m] = c;
+                swapped = true;
+                break;
+              }
+            }
+          }
+        }
+      }
+      if (!swapped) break;
+    }
+    // On high hardness, reduce trivial same-color top matches by swapping tops with bottoms
+    const topBreakProb = profile.key === "HARD" || profile.key === "EXPERT"
+      ? Math.min(0.9, 0.35 + h * 0.42)
+      : Math.max(0, (h - 0.35) * 0.65);
+    if (topBreakProb > 0.05) {
+      const topSeen = Object.create(null);
+      for (let i = 0; i < numColors; i++) {
+        const ti = tubes[i];
+        const topC = ti[TUBE_CAPACITY - 1];
+        if (topSeen[topC] && rng() < topBreakProb) {
+          for (let j = 0; j < numColors; j++) {
+            const m = j === i ? 0 : Math.floor(rng() * (TUBE_CAPACITY - 1));
+            const cand = tubes[j][m];
+            if (cand === topC || cand === ti[TUBE_CAPACITY - 2]) continue;
+            if (topSeen[cand]) continue;
+            const okJ = (m === 0 || tubes[j][m - 1] !== topC) && (m === TUBE_CAPACITY - 1 || tubes[j][m + 1] !== topC);
+            if (okJ) {
+              tubes[j][m] = topC;
+              ti[TUBE_CAPACITY - 1] = cand;
+              break;
+            }
+          }
+        }
+        topSeen[ti[TUBE_CAPACITY - 1]] = true;
+      }
+    }
+    for (let e = 0; e < emptyTubes; e++) tubes.push([]);
+    return tubes;
+  }
   const tubes = [];
   for (let i = 0; i < numColors; i++) {
     const c = chosenColors[i];
@@ -3990,9 +4259,11 @@ function scrambleCandidateBoard(chosenColors, profile, skillBias, rng, emptyTube
   for (let e = 0; e < emptyTubes; e++) {
     tubes.push([]);
   }
-  const stepAdjust = Math.round(skillBias * 14);
+  const stepAdjust = Math.round(skillBias * 26 + h * 48);
   const scrambleSteps = Math.max(28, profile.scrambleBase + numColors * profile.scramblePerColor + stepAdjust);
-  const maxChunk = profile.key === "EASY" ? 3 : profile.key === "MEDIUM" ? 2 : (profile.key === "HARD" && rng() < 0.3) ? 2 : 1;
+  const maxChunk = profile.key === "EASY"
+    ? (h > 0.55 ? 2 : 3)
+    : 2;
   for (let s = 0; s < scrambleSteps; s++) {
     const candidates = [];
     for (let i = 0; i < tubes.length; i++) {
@@ -4050,7 +4321,7 @@ function scrambleCandidateBoard(chosenColors, profile, skillBias, rng, emptyTube
 }
 /**
  * Generates a controlled, fair, guaranteed-solvable Water Sort level.
- * Accepts either `(numColors, rng)` or `({ difficulty, difficultyLabel, numColors, emptyTubes, skillBias, rng })`.
+ * Accepts either `(numColors, rng)` or `({ difficulty, difficultyLabel, numColors, emptyTubes, skillBias, hardnessScale, rng })`.
  */
 function generateSolvableLevel(optionsOrColors, maybeRng = Math.random) {
   const opts = typeof optionsOrColors === "object" && optionsOrColors !== null
@@ -4066,26 +4337,30 @@ function generateSolvableLevel(optionsOrColors, maybeRng = Math.random) {
     ? opts.numColors
     : Math.floor((profile.minColors + profile.maxColors) / 2);
   const clampedColors = Math.max(3, Math.min(COLOR_KEYS.length, requestedColors));
-  const skillBias = typeof opts.skillBias === "number" ? Math.max(-0.5, Math.min(0.6, opts.skillBias)) : 0;
+  const skillBias = typeof opts.skillBias === "number" ? Math.max(-0.5, Math.min(1.4, opts.skillBias)) : 0;
+  const hardnessScale = typeof opts.hardnessScale === "number" ? Math.max(0, Math.min(1.5, opts.hardnessScale)) : 0;
   const chosenColors = shuffleArray(COLOR_KEYS, rng).slice(0, clampedColors);
-  const deadline = performance.now() + 42;
+  const maxAttempts = hardnessScale >= 0.45 ? 24 : 18;
+  const budgetMs = hardnessScale >= 0.45 ? 62 : 42;
+  const deadline = performance.now() + budgetMs;
+  const scaledSolveNodes = Math.round(profile.maxSolveNodes * (1 + hardnessScale * 0.65));
   let bestBoard = null;
   let bestScore = -Infinity;
   let backupBoard = null;
-  for (let attempt = 0; attempt < 18; attempt++) {
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
     if (attempt >= 3 && performance.now() > deadline) break;
-    const tubes = scrambleCandidateBoard(chosenColors, profile, skillBias, rng, emptyTubes);
+    const tubes = scrambleCandidateBoard(chosenColors, profile, skillBias, rng, emptyTubes, hardnessScale);
     const emptyCount = tubes.filter((t) => t.length === 0).length;
     const anyAlreadySolved = tubes.some((t) => isTubeComplete(t));
     if (emptyCount !== emptyTubes || anyAlreadySolved) continue;
-    if (!backupBoard && isSolvableDFS(tubes, profile.maxSolveNodes, 12)) {
+    if (!backupBoard && isSolvableDFS(tubes, scaledSolveNodes, 14)) {
       backupBoard = tubes;
     }
-    const score = evaluateBoardFairness(tubes, clampedColors, profile, skillBias, emptyTubes);
+    const score = evaluateBoardFairness(tubes, clampedColors, profile, skillBias, emptyTubes, hardnessScale);
     if (score !== null && score > bestScore) {
       bestScore = score;
       bestBoard = tubes;
-      if (score >= 95 && attempt >= 2) break;
+      if (score >= 104 && attempt >= 4) break;
     }
   }
   const winningBoard = bestBoard || backupBoard;
@@ -4121,6 +4396,7 @@ function generateSolvableLevel(optionsOrColors, maybeRng = Math.random) {
 /* =======================================================================
    7A-2. UNLIMITED PROGRESSIVE CAMPAIGN LEVELS (1..INFINITE)
          Levels 1-10: Easy | 11-19: Medium | 20+: Repeating 3 Medium -> 1 Hard cycle
+         Difficulty intensifies continuously with every higher level.
    ======================================================================= */
 const CAMPAIGN_LEVEL_CACHE = new Map();
 function getCampaignLevelSpec(levelIndex) {
@@ -4134,7 +4410,8 @@ function getCampaignLevelSpec(levelIndex) {
         numColors: 2,
         emptyTubes: 1,
         totalTubes: 3,
-        skillBias: -0.45
+        skillBias: -0.45,
+        hardnessScale: 0
       };
     }
     const numColors = levelNumber <= 4 ? 3 : levelNumber <= 7 ? 4 : 5;
@@ -4147,12 +4424,13 @@ function getCampaignLevelSpec(levelIndex) {
       numColors,
       emptyTubes,
       totalTubes: numColors + emptyTubes,
-      skillBias: -0.25 + t * 0.35
+      skillBias: -0.25 + t * 0.45,
+      hardnessScale: t * 0.25
     };
   }
   if (levelNumber <= 19) {
     const t = (levelNumber - 11) / 8;
-    const numColors = levelNumber <= 15 ? 5 : 6;
+    const numColors = levelNumber <= 14 ? 5 : 6;
     return {
       levelNumber,
       diffKey: "MEDIUM",
@@ -4160,19 +4438,23 @@ function getCampaignLevelSpec(levelIndex) {
       numColors,
       emptyTubes: 2,
       totalTubes: numColors + 2,
-      skillBias: -0.2 + t * 0.25
+      skillBias: -0.15 + t * 0.45,
+      hardnessScale: 0.14 + t * 0.24
     };
   }
   // From Level 20 onward: repeating 4-level rhythm — 3 Medium levels, then 1 Hard level
+  // Both Medium and Hard continuously escalate in color count, scramble depth, fragmentation, and tighter buffers.
   const offset = levelNumber - 20;
   const cyclePos = offset % 4; // 0,1,2 = Medium; 3 = Hard
   const cycleIndex = Math.floor(offset / 4);
+  // Smooth unending curve: steps cleanly above L19 and keeps climbing past L100+
+  const progression = Math.min(1.45, 0.42 + Math.log1p(offset * 0.08) * 0.42);
   if (cyclePos === 3) {
     // Hard spike after every 3 Medium levels (Levels 23, 27, 31, 35, ...)
-    const isTightBuffer = cycleIndex >= 5 && cycleIndex % 3 === 2;
+    const isTightBuffer = cycleIndex >= 3 && cycleIndex % 2 === 1;
     const numColors = isTightBuffer
-      ? Math.min(7, 6 + (cycleIndex % 2))
-      : Math.min(10, 7 + Math.floor(cycleIndex / 4));
+      ? Math.min(8, 6 + Math.floor((cycleIndex - 1) / 4))
+      : Math.min(10, 7 + Math.floor(cycleIndex / 2));
     const emptyTubes = isTightBuffer ? 1 : 2;
     return {
       levelNumber,
@@ -4181,19 +4463,25 @@ function getCampaignLevelSpec(levelIndex) {
       numColors,
       emptyTubes,
       totalTubes: numColors + emptyTubes,
-      skillBias: Math.min(0.48, 0.18 + cycleIndex * 0.025)
+      skillBias: Math.min(1.38, 0.38 + progression * 0.60 + cycleIndex * 0.02),
+      hardnessScale: Math.min(1.5, progression + 0.18 + (isTightBuffer ? 0.12 : 0))
     };
   }
   // Medium levels inside each 4-level cycle (20-22, 24-26, 28-30, ...)
-  const numColors = levelNumber <= 26 ? 6 : levelNumber <= 42 ? 7 : 8;
+  const medTightBuffer = cycleIndex >= 8 && cyclePos === 2 && cycleIndex % 3 === 2;
+  const numColors = medTightBuffer
+    ? Math.min(7, 6 + (cycleIndex >= 14 ? 1 : 0))
+    : Math.min(10, 6 + Math.floor((cycleIndex + (cyclePos === 2 ? 1 : 0)) / 2));
+  const emptyTubes = medTightBuffer ? 1 : 2;
   return {
     levelNumber,
     diffKey: "MEDIUM",
     difficulty: "Medium",
     numColors,
-    emptyTubes: 2,
-    totalTubes: numColors + 2,
-    skillBias: Math.min(0.26, 0.02 + cycleIndex * 0.02 + cyclePos * 0.03)
+    emptyTubes,
+    totalTubes: numColors + emptyTubes,
+    skillBias: Math.min(1.2, 0.18 + progression * 0.50 + cyclePos * 0.08),
+    hardnessScale: Math.min(1.36, progression + cyclePos * 0.055 + (medTightBuffer ? 0.08 : 0))
   };
 }
 function getCampaignLevelTitle(levelNumber, diffKey) {
@@ -4229,7 +4517,7 @@ function getCampaignLevel(levelIndex) {
     CAMPAIGN_LEVEL_CACHE.set(idx, entry);
     return entry;
   }
-  const rng = createSeededRNG(`water-sort-campaign-v3:L${spec.levelNumber}:${spec.diffKey}`);
+  const rng = createSeededRNG(`water-sort-campaign-v4:L${spec.levelNumber}:${spec.diffKey}`);
   const adaptiveNudge = idx >= 5 ? Math.max(-0.2, Math.min(0.25, (adaptiveProfile.skill || 0) * 0.16)) : 0;
   const generated = generateSolvableLevel({
     difficulty: spec.diffKey,
@@ -4237,6 +4525,7 @@ function getCampaignLevel(levelIndex) {
     numColors: spec.numColors,
     emptyTubes: spec.emptyTubes,
     skillBias: spec.skillBias + adaptiveNudge,
+    hardnessScale: spec.hardnessScale || 0,
     rng
   });
   const entry = {
