@@ -104,10 +104,94 @@ html[data-theme="classic"] body.is-play .status-banner { color: rgba(224, 242, 2
   .play-bubble--extra { display: none; }
   .play-horizon { height: 18vh; min-height: 98px; }
 }
-/* Royal-navy alchemy stage for Settings matching Home & Play */
-html[data-theme="classic"] body.is-settings { background: radial-gradient(ellipse 92% 52% at 50% -6%, #1f6feb 0%, #0e3a9e 42%, #071e68 76%, #030f3e 100%) !important; background-color: #071e68 !important; background-attachment: scroll !important; }
-html[data-theme="classic"] body.is-settings::before { opacity: 0.22; filter: blur(14px) saturate(1.1); }
-html[data-theme="classic"] body.is-settings .ambient-bg { display: none; }
+/* Royal-navy alchemy stage for all menu screens (Settings, Level Select, Achievements) matching Home & Play */
+html[data-theme="classic"] body.is-settings,
+html[data-theme="classic"] body.is-menu { background: radial-gradient(ellipse 92% 52% at 50% -6%, #1f6feb 0%, #0e3a9e 42%, #071e68 76%, #030f3e 100%) !important; background-color: #071e68 !important; background-attachment: scroll !important; }
+html[data-theme="classic"] body.is-settings::before,
+html[data-theme="classic"] body.is-menu::before { opacity: 0.22; filter: blur(14px) saturate(1.1); }
+html[data-theme="classic"] body.is-settings .ambient-bg,
+html[data-theme="classic"] body.is-menu .ambient-bg { display: none; }
+/* Cohesive Royal-Blue & Gold 3D Styling for Level Select, Achievements, Rewards, Themes, Fail & Sheets */
+.level-select-screen { position: relative; z-index: 2; width: 100%; max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; padding: 6px 0 32px; }
+.level-select-toolbar { position: relative; overflow: hidden; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px 14px; border-radius: 20px; background: linear-gradient(180deg, rgba(26, 86, 198, 0.94) 0%, rgba(12, 42, 118, 0.96) 56%, rgba(8, 28, 86, 0.97) 100%); border: 2px solid rgba(125, 211, 252, 0.50); box-shadow: inset 0 2px 0 rgba(208, 238, 255, 0.34), inset 0 -3px 0 rgba(4, 14, 52, 0.50), 0 5px 0 rgba(5, 22, 74, 0.82), 0 14px 28px -8px rgba(2, 8, 36, 0.62); }
+.level-select-toolbar .action-btn { width: 100%; justify-content: center; border-radius: 14px; min-height: 44px; padding: 8px 10px; font-size: 0.8125rem; }
+.level-select-pager { background: linear-gradient(180deg, rgba(24, 78, 184, 0.94) 0%, rgba(11, 38, 108, 0.96) 100%) !important; border: 2px solid rgba(125, 211, 252, 0.46) !important; box-shadow: inset 0 2px 0 rgba(208, 238, 255, 0.28), 0 4px 0 rgba(5, 22, 74, 0.76), 0 12px 24px -8px rgba(2, 8, 36, 0.54) !important; border-radius: 18px !important; }
+.level-select-screen .tier-btn { border-radius: 11px; color: #dbeafe; font-weight: 800; padding: 6px 12px; }
+.level-select-screen .tier-btn.is-active { background: linear-gradient(180deg, #fde047 0%, #f59e0b 60%, #d97706 100%); border-color: #fffbeb; color: #451a03; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.62), 0 2.5px 0 #92400e; }
+.level-page-label { font-weight: 900; color: #fef08a; font-variant-numeric: tabular-nums; text-shadow: 0 1.5px 2px rgba(4, 18, 66, 0.65); }
+.level-select-screen .level-card-btn { border-radius: 18px; background: linear-gradient(180deg, rgba(26, 86, 198, 0.90) 0%, rgba(11, 38, 108, 0.96) 100%); border: 2px solid rgba(125, 211, 252, 0.42); box-shadow: inset 0 2px 0 rgba(208, 238, 255, 0.26), inset 0 -3px 0 rgba(4, 14, 52, 0.48), 0 4px 0 rgba(5, 22, 74, 0.78), 0 10px 20px -8px rgba(2, 8, 36, 0.52); }
+.level-select-screen .level-card-btn.is-current { border-color: #fde047; background: linear-gradient(180deg, rgba(38, 118, 236, 0.96) 0%, rgba(16, 56, 152, 0.98) 100%); box-shadow: inset 0 2px 0 rgba(254, 240, 138, 0.45), 0 0 0 2px rgba(253, 224, 71, 0.48), 0 5px 0 #92400e, 0 14px 26px -6px rgba(250, 204, 21, 0.36); }
+.level-select-screen .level-card-btn.is-completed { border-color: rgba(74, 222, 128, 0.68); background: linear-gradient(180deg, rgba(22, 92, 156, 0.92) 0%, rgba(12, 52, 92, 0.96) 100%); box-shadow: inset 0 2px 0 rgba(187, 247, 208, 0.32), 0 4px 0 #14532d, 0 10px 20px -8px rgba(2, 8, 36, 0.52); }
+.level-select-screen .level-card-btn.is-locked { opacity: 0.58; background: linear-gradient(180deg, rgba(15, 34, 82, 0.74) 0%, rgba(8, 20, 56, 0.84) 100%); border-style: dashed; border-color: rgba(147, 197, 253, 0.28); }
+.level-select-screen .level-card-num { color: #fef08a; text-shadow: 0 1.5px 2px rgba(4, 18, 66, 0.68); }
+.level-select-screen #reset-progress-btn { border-color: rgba(253, 164, 175, 0.65); background: linear-gradient(180deg, #fb7185 0%, #e11d48 62%, #9f1239 100%); color: #ffffff; text-shadow: 0 1.5px 0 rgba(76, 5, 25, 0.65); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), 0 3.5px 0 #881337; }
+/* Achievements Screen Royal-Blue & Gold 3D Redesign */
+.achievements-screen { position: relative; z-index: 2; width: 100%; max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; padding: 6px 0 32px; }
+.achievements-screen .achievements-overview { position: relative; overflow: hidden; padding: 18px 20px; border-radius: 22px; background: linear-gradient(180deg, rgba(26, 86, 198, 0.94) 0%, rgba(12, 42, 118, 0.96) 56%, rgba(8, 28, 86, 0.97) 100%); border: 2px solid rgba(125, 211, 252, 0.52); box-shadow: inset 0 2px 0 rgba(208, 238, 255, 0.34), inset 0 -3px 0 rgba(4, 14, 52, 0.50), 0 5px 0 rgba(5, 22, 74, 0.82), 0 14px 28px -8px rgba(2, 8, 36, 0.62); }
+.achievements-screen .achievements-overview-row strong { color: #fef08a; }
+.achievements-screen .achievements-progress-track { height: 12px; background: rgba(4, 16, 56, 0.68); border: 1.5px solid rgba(125, 211, 252, 0.34); box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45); }
+.achievements-screen .achievements-progress-fill { background: linear-gradient(90deg, #43ec18 0%, #a3e635 45%, #fde047 100%); box-shadow: 0 0 12px rgba(253, 224, 71, 0.45); }
+.achievements-screen .achievement-card { border-radius: 20px; background: linear-gradient(180deg, rgba(22, 72, 174, 0.90) 0%, rgba(10, 34, 96, 0.95) 100%); border: 2px solid rgba(125, 211, 252, 0.36); box-shadow: inset 0 2px 0 rgba(208, 238, 255, 0.22), 0 4px 0 rgba(5, 22, 74, 0.76), 0 12px 22px -8px rgba(2, 8, 36, 0.54); opacity: 0.82; }
+.achievements-screen .achievement-card.is-unlocked { opacity: 1; border-color: #fde047; background: linear-gradient(180deg, rgba(36, 108, 226, 0.94) 0%, rgba(16, 54, 146, 0.97) 100%); box-shadow: inset 0 2px 0 rgba(254, 240, 138, 0.38), 0 0 0 1.5px rgba(253, 224, 71, 0.42), 0 5px 0 #92400e, 0 14px 26px -6px rgba(251, 191, 36, 0.32); }
+.achievements-screen .achievement-emblem { width: 46px; height: 46px; border-radius: 14px; background: rgba(4, 18, 66, 0.56); border: 2px solid rgba(147, 212, 255, 0.32); color: #93c5fd; }
+.achievements-screen .achievement-card.is-unlocked .achievement-emblem { background: linear-gradient(180deg, #fef08a 0%, #f59e0b 100%); border-color: #fffbeb; color: #78350f; box-shadow: 0 3px 0 #92400e, 0 0 18px rgba(251, 191, 36, 0.55); }
+.achievements-screen .achievement-title { color: #ffffff; font-weight: 800; }
+.achievements-screen .achievement-bar { height: 7px; background: rgba(4, 16, 56, 0.62); border: 1px solid rgba(125, 211, 252, 0.24); }
+.achievements-screen .achievement-bar-fill { background: linear-gradient(90deg, #38bdf8 0%, #fde047 100%); }
+/* Royal-Blue & Gold 3D Modal Architecture (Rewards, Themes, Fail) */
+.game-modal-card { position: relative; overflow-x: hidden; overflow-y: auto; max-height: calc(100dvh - 36px); padding: 20px 20px 22px !important; border-radius: 26px !important; background: linear-gradient(180deg, #1d5ed8 0%, #0f3b9f 48%, #08236e 100%) !important; border: 3px solid #fde047 !important; box-shadow: inset 0 2.5px 0 rgba(255, 255, 255, 0.42), inset 0 -4px 0 rgba(4, 14, 52, 0.52), 0 0 0 3px rgba(124, 66, 0, 0.85), 0 10px 0 rgba(5, 22, 74, 0.88), 0 32px 68px rgba(2, 6, 28, 0.78) !important; }
+.game-modal-card::before { content: ""; position: absolute; left: 16px; right: 16px; top: 4px; height: 28px; border-radius: 14px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0) 100%); pointer-events: none; }
+.game-modal-header { position: relative; z-index: 1; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px; margin-bottom: 10px; }
+.game-modal-header-spacer { width: 44px; height: 44px; }
+.game-modal-badge { position: relative; justify-self: center; display: inline-flex; align-items: center; justify-content: center; min-width: 170px; min-height: 44px; padding: 6px 24px 8px; border-radius: 14px; background: linear-gradient(180deg, #2b75f2 0%, #1248bc 56%, #092c84 100%); border: 2.5px solid #80cbff; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.42), inset 0 -3px 0 rgba(2, 14, 58, 0.54), 0 4px 0 rgba(4, 18, 62, 0.82); }
+.game-modal-badge .modal-title { margin: 0 !important; font-size: 1.24rem !important; font-weight: 900 !important; color: #ffffff !important; text-shadow: 0 2.5px 0 rgba(4, 18, 66, 0.86); white-space: nowrap; }
+.game-modal-subtitle { position: relative; z-index: 1; text-align: center; font-size: 0.84rem; font-weight: 600; color: #dbeafe; margin-bottom: 14px !important; line-height: 1.4; }
+/* Rewards Modal Royal-Blue & Gold Polish */
+#daily-rewards-modal .rewards-hero-bar { position: relative; z-index: 1; background: rgba(4, 18, 66, 0.58); border: 2px solid rgba(253, 224, 71, 0.44); box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.38); border-radius: 16px; }
+#daily-rewards-modal .rewards-bank-stats strong { color: #fef08a; }
+#daily-rewards-modal .reward-day-card { border-radius: 18px; background: linear-gradient(180deg, rgba(28, 92, 208, 0.90) 0%, rgba(12, 42, 118, 0.96) 100%); border: 2px solid rgba(125, 211, 252, 0.40); box-shadow: inset 0 2px 0 rgba(208, 238, 255, 0.24), 0 4px 0 rgba(5, 22, 74, 0.78); }
+#daily-rewards-modal .reward-day-card--milestone { border-color: rgba(253, 224, 71, 0.72); background: linear-gradient(135deg, rgba(251, 191, 36, 0.28) 0%, rgba(30, 88, 206, 0.94) 58%, rgba(12, 42, 118, 0.98) 100%); box-shadow: inset 0 2px 0 rgba(254, 240, 138, 0.38), 0 4px 0 #92400e; }
+#daily-rewards-modal .reward-day-card.is-today { opacity: 1; border-color: #fde047; background: linear-gradient(180deg, rgba(52, 130, 246, 0.98) 0%, rgba(20, 68, 174, 0.98) 100%); box-shadow: inset 0 2px 0 rgba(254, 240, 138, 0.56), 0 0 0 2px rgba(253, 224, 71, 0.55), 0 5px 0 #92400e, 0 12px 24px -4px rgba(251, 191, 36, 0.48); cursor: pointer; }
+#daily-rewards-modal .reward-day-card.is-claimed { opacity: 0.76; border-color: rgba(74, 222, 128, 0.62); background: linear-gradient(180deg, rgba(20, 92, 92, 0.88) 0%, rgba(10, 48, 66, 0.94) 100%); }
+#daily-rewards-modal .reward-day-icon { background: rgba(4, 18, 66, 0.52); border: 1.5px solid rgba(147, 212, 255, 0.38); color: #fef08a; }
+#daily-rewards-modal .reward-day-card.is-today .reward-day-icon { background: linear-gradient(180deg, #fef08a 0%, #f59e0b 100%); border-color: #fffbeb; color: #78350f; box-shadow: 0 3px 0 #92400e; }
+#daily-rewards-modal .reward-day-card.is-claimed .reward-day-icon { background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%); border-color: #bbf7d0; color: #ffffff; }
+#daily-rewards-modal .reward-claim-banner { background: linear-gradient(180deg, rgba(34, 197, 94, 0.28) 0%, rgba(21, 128, 61, 0.34) 100%); border: 2px solid #86efac; color: #ecfdf5; }
+#daily-rewards-modal .modal-actions .action-btn--primary { min-width: 220px; min-height: 48px; font-size: 1rem; border-radius: 16px; }
+/* Theme Modal Cards */
+#theme-modal .theme-card-btn { border-radius: 18px; background: linear-gradient(180deg, rgba(22, 72, 174, 0.90) 0%, rgba(10, 34, 96, 0.96) 100%); border: 2px solid rgba(147, 212, 255, 0.40); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.24), 0 4px 0 rgba(4, 18, 66, 0.78); }
+#theme-modal .theme-card-btn.is-active { border-color: #fde047; background: linear-gradient(180deg, rgba(38, 118, 232, 0.98) 0%, rgba(16, 58, 152, 0.98) 100%); box-shadow: inset 0 2px 0 rgba(254, 240, 138, 0.42), 0 0 0 2px rgba(253, 224, 71, 0.55), 0 5px 0 #92400e; }
+/* Fail Modal Polish */
+#fail-modal .fail-emblem { width: 66px; height: 66px; border-radius: 20px; background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%); border: 2.5px solid #fecdd3; color: #ffffff; box-shadow: 0 4px 0 #881337, 0 0 24px rgba(244, 63, 94, 0.48); }
+#fail-modal .win-stats-row { background: rgba(4, 18, 66, 0.56); border: 2px solid rgba(125, 211, 252, 0.36); border-radius: 16px; padding: 12px; margin-bottom: 18px; }
+#fail-modal .modal-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
+#fail-modal .modal-actions .action-btn { width: 100%; min-height: 46px; border-radius: 14px; font-size: 0.92rem; }
+/* Home Slide-Up Sheets Royal-Blue & Gold Polish */
+.home-sheet { border: 2.5px solid #fde047 !important; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.34), 0 -10px 36px rgba(4, 12, 46, 0.68) !important; border-radius: 24px !important; }
+.home-sheet-close { width: 36px !important; height: 36px !important; border: 2px solid #9be0ff !important; background: linear-gradient(180deg, #52b6ff 0%, #1d6ee8 100%) !important; color: #ffffff !important; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.52), 0 3px 0 #0a347e !important; font-size: 1.2rem !important; line-height: 1 !important; }
+.home-sheet-tubes-wrap { background: rgba(4, 18, 66, 0.48) !important; border: 1.5px solid rgba(125, 211, 252, 0.34) !important; border-radius: 16px !important; }
+.home-sheet .home-card-btn,
+.home-sheet .challenge-mode-btn { border: 2px solid rgba(147, 212, 255, 0.44); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.28), 0 4px 0 rgba(4, 18, 66, 0.72); border-radius: 16px; }
+.home-sheet .home-card-btn--daily { border-color: #fef08a; background: linear-gradient(180deg, #fde047 0%, #f59e0b 62%, #d97706 100%); color: #451a03; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.62), 0 4px 0 #92400e; }
+.home-sheet .home-card-btn--daily .home-card-top,
+.home-sheet .home-card-btn--daily .home-card-sub { color: #451a03; }
+.home-sheet .home-card-btn--reward { border-color: #fbcfe8; background: linear-gradient(180deg, #f472b6 0%, #db2777 62%, #9d174d 100%); color: #ffffff; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.42), 0 4px 0 #831843; }
+.home-sheet .home-card-btn--reward .home-card-top,
+.home-sheet .home-card-btn--reward .home-card-sub { color: #ffffff; }
+@media (max-width: 600px) {
+  .level-select-toolbar { grid-template-columns: repeat(2, 1fr); padding: 10px; }
+  .level-select-toolbar #reset-progress-btn { grid-column: span 2; }
+  .game-modal-card { padding: 16px 14px 18px !important; border-radius: 22px !important; }
+  .game-modal-header { grid-template-columns: 40px 1fr 40px; }
+  .game-modal-header-spacer { width: 40px; height: 40px; }
+  .game-modal-badge { min-width: 140px; min-height: 40px; padding: 5px 16px 7px; }
+  .game-modal-badge .modal-title { font-size: 1.08rem !important; }
+  .game-modal-header .settings-back-btn { width: 40px; height: 40px; }
+  .achievements-screen .achievements-overview { padding: 14px 14px; }
+  .achievements-screen .achievement-card { padding: 14px; gap: 12px; }
+  #fail-modal .modal-actions { grid-template-columns: 1fr; }
+  .home-sheet-tubes-wrap { flex-wrap: wrap; }
+}
 /* Pause/hide heavy blurred ambient bokeh orbs during active play for silky 60-120fps pouring */
 body.is-play .ambient-bg { display: none !important; }
 body.is-play .app-shell { max-width: 980px; width: 100%; height: 100vh; height: 100dvh; padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); gap: 0; overflow: hidden; }
@@ -1625,6 +1709,11 @@ body.is-home .app-shell { padding: 0; gap: 0; }
         <div id="board-top-strip" class="board-top-area">
           <div class="board-play-header">
             <div class="board-header-left">
+              <button id="board-back-btn" class="board-gear-btn" type="button" aria-label="Back" title="Back">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
               <span id="challenge-pill" class="challenge-pill is-hidden" aria-live="off">
                 <span id="challenge-pill-text">0:45</span>
               </span>
@@ -1718,20 +1807,31 @@ body.is-home .app-shell { padding: 0; gap: 0; }
         </div>
       </section>
 
-      <!-- Level Select Screen -->
+      <!-- Level Select Screen (Royal-Blue & Gold 3D Redesign) -->
       <section id="level-select-screen" class="level-select-screen screen-panel is-hidden" aria-label="Level select">
-        <div class="level-select-bar">
-          <div class="level-select-title-group">
-            <h2 class="level-select-heading">Select Level</h2>
-            <p id="progress-summary" class="level-select-summary">0 completed &middot; Highest: Level 1</p>
+        <div class="settings-header">
+          <button id="levels-back-btn" class="settings-back-btn" type="button" aria-label="Back" title="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <div class="settings-title-group">
+            <div class="settings-heading-badge">
+              <h2 class="settings-heading">Select Level</h2>
+            </div>
+            <p id="progress-summary" class="settings-subheading">0 completed &middot; Highest: Level 1</p>
           </div>
-          <div class="level-select-actions">
-            <button id="levels-back-btn" class="action-btn" type="button">&larr; Back</button>
-            <button id="select-daily-btn" class="action-btn action-btn--daily" type="button">Today&apos;s Daily</button>
-            <button id="select-endless-btn" class="action-btn action-btn--primary" type="button">Play Endless Mode</button>
-            <button id="levels-settings-btn" class="action-btn" type="button">Settings</button>
-            <button id="reset-progress-btn" class="action-btn" type="button">Reset Progress</button>
-          </div>
+          <button id="levels-settings-btn" class="board-gear-btn" type="button" aria-label="Settings" title="Settings">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="2.2" />
+              <path d="M19.4 13a7.9 7.9 0 0 0 0-2l2-1.5a.5.5 0 0 0 .1-.6l-1.9-3.3a.5.5 0 0 0-.6-.2l-2.4 1a7.4 7.4 0 0 0-1.7-1l-.4-2.5a.5.5 0 0 0-.5-.4h-3.8a.5.5 0 0 0-.5.4l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1a.5.5 0 0 0-.6.2L2.5 8.9a.5.5 0 0 0 .1.6l2 1.5a7.9 7.9 0 0 0 0 2l-2 1.5a.5.5 0 0 0-.1.6l1.9 3.3c.1.2.4.3.6.2l2.4-1c.5.4 1.1.7 1.7 1l.4 2.5c0 .2.2.4.5.4h3.8c.3 0 .5-.2.5-.4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1c.2.1.5 0 .6-.2l1.9-3.3a.5.5 0 0 0-.1-.6l-2-1.5Z" />
+            </svg>
+          </button>
+        </div>
+        <div class="level-select-toolbar">
+          <button id="select-daily-btn" class="action-btn action-btn--daily" type="button">Today&apos;s Daily</button>
+          <button id="select-endless-btn" class="action-btn action-btn--primary" type="button">Endless Mode</button>
+          <button id="reset-progress-btn" class="action-btn" type="button">Reset Progress</button>
         </div>
         <div id="level-select-pager" class="level-select-pager">
           <div id="level-tier-jumps" class="level-tier-jumps" role="group" aria-label="Jump to difficulty tier">
@@ -1895,14 +1995,21 @@ body.is-home .app-shell { padding: 0; gap: 0; }
         </div>
       </section>
 
-      <!-- Achievements Screen -->
+      <!-- Achievements Screen (Royal-Blue & Gold 3D Redesign) -->
       <section id="achievements-screen" class="achievements-screen screen-panel is-hidden" aria-label="Achievements">
         <div class="settings-header">
+          <button id="achievements-back-btn" class="settings-back-btn" type="button" aria-label="Back" title="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
           <div class="settings-title-group">
-            <h2 class="settings-heading">Achievements</h2>
+            <div class="settings-heading-badge">
+              <h2 class="settings-heading">Achievements</h2>
+            </div>
             <p id="achievements-subtitle" class="settings-subheading">Earn trophies for milestones, clean solves, streaks, and mastery.</p>
           </div>
-          <button id="achievements-back-btn" class="action-btn" type="button">&larr; Back</button>
+          <span class="settings-header-spacer" aria-hidden="true"></span>
         </div>
 
         <div class="achievements-overview">
@@ -1946,16 +2053,21 @@ body.is-home .app-shell { padding: 0; gap: 0; }
     </div>
   </div>
 
-  <!-- Daily Login Rewards Modal -->
+  <!-- Daily Login Rewards Modal (Royal-Blue & Gold 3D Redesign) -->
   <div id="daily-rewards-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="daily-rewards-title">
-    <div class="modal-card modal-card--wide">
-      <div class="modal-header-row">
-        <div>
-          <h2 id="daily-rewards-title" class="modal-title">Daily Login Rewards</h2>
-          <p id="daily-rewards-subtitle" class="modal-subtitle">Log in daily to grow your streak and unlock bonus hints, star-safe undos, and cosmetic themes.</p>
+    <div class="modal-card modal-card--wide game-modal-card">
+      <div class="game-modal-header">
+        <button id="daily-rewards-close-btn" class="settings-back-btn" type="button" aria-label="Back" title="Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <div class="game-modal-badge">
+          <h2 id="daily-rewards-title" class="modal-title">Daily Rewards</h2>
         </div>
-        <button id="daily-rewards-close-btn" class="action-btn" type="button">Done</button>
+        <span class="game-modal-header-spacer" aria-hidden="true"></span>
       </div>
+      <p id="daily-rewards-subtitle" class="modal-subtitle game-modal-subtitle">Log in daily to grow your streak and unlock bonus hints, star-safe undos, and cosmetic themes.</p>
       <div class="rewards-hero-bar">
         <span class="rewards-streak-stat">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1975,16 +2087,21 @@ body.is-home .app-shell { padding: 0; gap: 0; }
     </div>
   </div>
 
-  <!-- Theme Selector Modal -->
+  <!-- Theme Selector Modal (Royal-Blue & Gold 3D Redesign) -->
   <div id="theme-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="theme-modal-title">
-    <div class="modal-card modal-card--wide">
-      <div class="modal-header-row">
-        <div>
+    <div class="modal-card modal-card--wide game-modal-card">
+      <div class="game-modal-header">
+        <button id="theme-close-btn" class="settings-back-btn" type="button" aria-label="Back" title="Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <div class="game-modal-badge">
           <h2 id="theme-modal-title" class="modal-title">Choose Theme</h2>
-          <p class="modal-subtitle">Changes backdrop, glass finish, and liquid colors.</p>
         </div>
-        <button id="theme-close-btn" class="action-btn" type="button">Done</button>
+        <span class="game-modal-header-spacer" aria-hidden="true"></span>
       </div>
+      <p class="modal-subtitle game-modal-subtitle">Changes backdrop, glass finish, and liquid colors.</p>
       <div id="theme-grid" class="theme-grid" role="group" aria-label="Visual themes"></div>
     </div>
   </div>
@@ -2159,9 +2276,9 @@ body.is-home .app-shell { padding: 0; gap: 0; }
     </div>
   </div>
 
-  <!-- Challenge Fail Modal (Time Attack & Limited Moves) -->
+  <!-- Challenge Fail Modal (Royal-Blue & Gold 3D Redesign) -->
   <div id="fail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="fail-title">
-    <div class="modal-card">
+    <div class="modal-card game-modal-card">
       <div class="fail-emblem" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="10" />
@@ -2169,8 +2286,10 @@ body.is-home .app-shell { padding: 0; gap: 0; }
           <line x1="12" y1="16" x2="12.01" y2="16" />
         </svg>
       </div>
-      <h2 id="fail-title" class="modal-title">Challenge Failed</h2>
-      <p id="fail-subtitle" class="modal-subtitle">Time ran out before all tubes were sorted.</p>
+      <div class="game-modal-badge" style="margin:0 auto 10px;">
+        <h2 id="fail-title" class="modal-title">Challenge Failed</h2>
+      </div>
+      <p id="fail-subtitle" class="modal-subtitle game-modal-subtitle">Time ran out before all tubes were sorted.</p>
       <div class="win-stats-row win-stats-row--single" aria-label="Attempt summary">
         <div class="win-stat-cell">
           <span id="fail-stat-tubes" class="win-stat-value">0 / 4</span>
@@ -4775,6 +4894,7 @@ const state = {
   achievementsBackView: "HOME",
   settingsBackView: "HOME",
   levelsBackView: "HOME",
+  playBackView: "HOME",
   splashPhase: "STUDIO", // "STUDIO" | "LOADING" | "DONE"
   splashDismissed: false,
   openHomeSheet: null,   // "modes" | "daily" | null
@@ -4932,6 +5052,7 @@ const dom = {
   boardTopStrip: document.getElementById("board-top-strip"),
   challengePill: document.getElementById("challenge-pill"),
   challengePillText: document.getElementById("challenge-pill-text"),
+  boardBackBtn: document.getElementById("board-back-btn"),
   boardSettingsBtn: document.getElementById("board-settings-btn"),
   endlessTierBar: document.getElementById("endless-tier-bar"),
   levelSelectScreen: document.getElementById("level-select-screen"),
@@ -5903,11 +6024,15 @@ function setView(viewName) {
     hidePourStream();
     hideComboToast();
   }
+  if (viewName === "PLAY" && prevView && prevView !== "PLAY" && prevView !== "SPLASH" && prevView !== "SETTINGS") {
+    state.playBackView = prevView;
+  }
   const isHome = viewName === "HOME";
   const isPlay = viewName === "PLAY";
   const isSelect = viewName === "LEVEL_SELECT";
   const isSettings = viewName === "SETTINGS";
   const isAchievements = viewName === "ACHIEVEMENTS";
+  const isMenu = isSelect || isSettings || isAchievements;
   const showFooter = isPlay || isSelect;
   dom.hudFooter.classList.toggle("is-hidden", !showFooter);
   dom.homeScreen.classList.toggle("is-hidden", !isHome);
@@ -5919,6 +6044,7 @@ function setView(viewName) {
   document.body.classList.toggle("is-home", isHome);
   document.body.classList.toggle("is-play", isPlay);
   document.body.classList.toggle("is-settings", isSettings);
+  document.body.classList.toggle("is-menu", isMenu);
   if (isPlay && state.mode === "TIME_ATTACK" && !state.isWon && !state.isFailed) {
     state.timeAttackLastTickAt = performance.now();
   }
@@ -7389,6 +7515,7 @@ function updateControlsDisabled() {
   const totalHints = state.hintsRemaining + (retention.bonusHints || 0);
   const bonusUndos = retention.bonusUndos || 0;
   dom.homeNavBtn.disabled = state.isBusy;
+  if (dom.boardBackBtn) dom.boardBackBtn.disabled = state.isBusy;
   dom.boardSettingsBtn.disabled = state.isBusy;
   dom.undoBtn.disabled = notPlay || state.history.length === 0 || state.isBusy || state.isFailed;
   dom.undoBtn.title = state.mode === "ZEN"
@@ -7999,6 +8126,13 @@ if (dom.homeSheetBackdrop) {
     setHomeSheet(null);
   });
 }
+if (dom.boardBackBtn) {
+  dom.boardBackBtn.addEventListener("click", () => {
+    if (state.isBusy) return;
+    SoundFX.click();
+    setView(state.playBackView || "HOME");
+  });
+}
 dom.boardSettingsBtn.addEventListener("click", () => {
   if (state.isBusy) return;
   SoundFX.click();
@@ -8495,6 +8629,10 @@ window.addEventListener("keydown", (event) => {
       state.selectedIndex = null;
       SoundFX.deselect();
       render();
+      return;
+    }
+    if (state.view === "PLAY" && !state.isBusy) {
+      setView(state.playBackView || "HOME");
       return;
     }
   }
