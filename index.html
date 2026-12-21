@@ -197,7 +197,7 @@ body.is-play .ambient-bg { display: none !important; }
 body.is-play .app-shell { max-width: 980px; width: 100%; height: 100vh; height: 100dvh; padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); gap: 0; overflow: hidden; }
 body.is-play .main-stage { height: 100%; justify-content: stretch; min-height: 0; }
 body.is-play .hud-footer { display: none !important; }
-.is-hidden { display: none !important; }
+.is-hidden { display: none !important; visibility: hidden !important; pointer-events: none !important; }
 @keyframes screenEnter {
 from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.986); }
 to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
@@ -490,8 +490,8 @@ body.is-away .ambient-orb { animation-play-state: paused; }
 /* 7. FOOTER RULES SUMMARY */
 .hud-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; padding: 10px 16px; border-radius: 16px; background: var(--bg-surface); border: 1px solid var(--border-subtle); box-shadow: var(--card-highlight-top); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-size: 0.78125rem; color: var(--text-secondary); }
 /* 8. MODALS (ELEGANT VICTORY MODAL & THEME SELECTOR) */
-.modal-backdrop { position: fixed; inset: 0; background: var(--modal-backdrop); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 50; opacity: 0; pointer-events: none; transition: opacity 260ms ease; }
-.modal-backdrop.is-open { opacity: 1; pointer-events: auto; }
+.modal-backdrop { position: fixed; inset: 0; background: var(--modal-backdrop); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 50; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 260ms ease, visibility 260ms ease; overscroll-behavior: contain; }
+.modal-backdrop.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
 .modal-card { width: 100%; max-width: 440px; background: var(--bg-glass-card), var(--bg-surface); backdrop-filter: blur(22px) saturate(145%); -webkit-backdrop-filter: blur(22px) saturate(145%); border: 2px solid var(--border-strong); border-radius: 28px; padding: 30px 26px 26px; text-align: center; box-shadow: var(--card-highlight-top), 0 32px 68px -12px rgba(8, 12, 42, 0.74), 0 0 42px -12px var(--accent-glow); transform: translate3d(0, 18px, 0) scale(0.94); transition: transform 340ms var(--ease-out-expo); }
 .modal-card--wide { max-width: 576px; text-align: left; }
 .modal-backdrop.is-open .modal-card { transform: translate3d(0, 0, 0) scale(1); }
@@ -1097,6 +1097,190 @@ body.is-home .app-shell { padding: 0; gap: 0; }
 .play-bubble { display: none !important; }
 *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* =======================================================================
+   COMMERCIAL POLISH: BRANDING, SHOP, LEADERBOARD, ACCOUNT, REWARDED ADS,
+   TUBE DESIGNS, STAGE BACKGROUNDS, DAILY EXCITEMENT & MOBILE TOUCH
+   ======================================================================= */
+/* Guarantee zero overlap between non-active views and modals */
+.screen-panel.is-hidden,
+.home-sheet.is-hidden,
+.home-sheet-backdrop.is-hidden,
+.splash-screen.is-hidden,
+.loading-screen.is-hidden { display: none !important; visibility: hidden !important; pointer-events: none !important; }
+.screen-panel:not(.is-hidden) { overscroll-behavior: contain; }
+.modal-card { max-height: min(88dvh, 760px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* Noodle Games Crest Pill on Home & Settings */
+.ng-brand-pill { position: absolute; top: max(66px, calc(env(safe-area-inset-top) + 60px)); left: 50%; transform: translateX(-50%); z-index: 10; display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 7px; border-radius: 999px; background: linear-gradient(180deg, rgba(16, 38, 98, 0.72) 0%, rgba(12, 24, 64, 0.78) 100%); border: 1.5px solid rgba(253, 224, 71, 0.48); box-shadow: 0 6px 18px rgba(4, 12, 36, 0.38); color: #fef9c3; font-size: 0.68rem; font-weight: 900; letter-spacing: 0.09em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
+.ng-brand-pill svg { width: 18px; height: 18px; flex-shrink: 0; }
+.home-mini-meta { top: max(96px, calc(env(safe-area-inset-top) + 90px)); }
+.ng-settings-credit { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 4px; padding: 10px 14px; border-radius: 14px; background: rgba(12, 32, 86, 0.54); border: 1px solid rgba(147, 212, 255, 0.24); color: #dbeafe; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; }
+.ng-settings-credit svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+/* Currency Pills (Coins ★ + Gems 💎) */
+.home-hud-pills { gap: 10px; }
+.hud-cream-pill--coins { padding-right: 12px; cursor: pointer; }
+.hud-cream-pill--gems { padding-right: 12px; cursor: pointer; background: linear-gradient(180deg, #faf5ff 0%, #e9d5ff 100%); color: #4c1d95; border-color: #ffffff; }
+.hud-cream-pill--coins:active, .hud-cream-pill--gems:active { transform: translate3d(0, 1.5px, 0) scale(0.96); }
+.home-avatar-dot { position: absolute; right: 2px; bottom: 2px; width: 11px; height: 11px; border-radius: 50%; border: 2px solid #ffffff; background: #94a3b8; }
+.home-avatar-dot.is-online { background: #22c55e; box-shadow: 0 0 8px rgba(34, 197, 94, 0.9); }
+
+/* Mobile >= 44px touch targets */
+.dock-tab { min-height: 54px; }
+.settings-back-btn, .home-avatar-btn, .home-gear-btn { min-width: 44px; min-height: 44px; }
+.action-btn { min-height: 44px; }
+
+/* Premium Liquid Polish: inner specular + rising micro-bubbles + sealed cork shimmer */
+.tube-btn { overflow: hidden; }
+.tube-btn::before { z-index: 5; }
+.tube-liquid-stack::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3; background-image: radial-gradient(circle at 26% 78%, rgba(255,255,255,0.44) 0 1.4px, transparent 2px), radial-gradient(circle at 68% 62%, rgba(255,255,255,0.34) 0 1.1px, transparent 1.8px), radial-gradient(circle at 46% 36%, rgba(255,255,255,0.30) 0 1.3px, transparent 1.9px), radial-gradient(circle at 72% 24%, rgba(255,255,255,0.28) 0 1px, transparent 1.6px); background-size: 100% 100%; animation: tubeMicroBubbles 6.5s linear infinite; opacity: 0.58; }
+@keyframes tubeMicroBubbles {
+  0% { transform: translate3d(0, 6px, 0); opacity: 0.25; }
+  45% { opacity: 0.65; }
+  100% { transform: translate3d(0, -14px, 0); opacity: 0.15; }
+}
+.tube-slot.is-complete .tube-btn::after { content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none; background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.34) 48%, transparent 72%); transform: translate3d(-120%, 0, 0); animation: sealedGlassShimmer 3.8s ease-in-out infinite; }
+@keyframes sealedGlassShimmer {
+  0%, 62% { transform: translate3d(-120%, 0, 0); opacity: 0; }
+  76% { opacity: 1; }
+  100% { transform: translate3d(130%, 0, 0); opacity: 0; }
+}
+body.is-away .tube-liquid-stack::after, body.is-away .tube-slot.is-complete .tube-btn::after { animation-play-state: paused !important; }
+
+/* 4 Cosmetic Tube Designs applied live to gameplay bottles */
+body[data-tube-design="gold"] .tube-btn { border: 2.5px solid #fcd34d !important; box-shadow: inset 0 -10px 18px rgba(48, 26, 2, 0.38), inset 4px 0 12px rgba(254, 240, 138, 0.34), 0 0 0 1.5px rgba(180, 83, 9, 0.62), 0 18px 34px -8px rgba(12, 16, 52, 0.58); }
+body[data-tube-design="gold"] .tube-rim { border-color: #fef08a !important; background: linear-gradient(180deg, rgba(254, 240, 138, 0.85) 0%, rgba(217, 119, 6, 0.65) 100%) !important; }
+body[data-tube-design="crystal"] .tube-btn { border-radius: 10px 10px 18px 18px !important; border: 2px solid rgba(186, 230, 253, 0.88) !important; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.22), inset 8px 0 16px rgba(186, 230, 253, 0.28), inset -8px 0 14px rgba(56, 189, 248, 0.20), 0 18px 34px -8px rgba(8, 24, 62, 0.62); }
+body[data-tube-design="crystal"] .tube-rim { border-radius: 6px !important; }
+body[data-tube-design="neon"] .tube-btn { border: 2px solid #22d3ee !important; box-shadow: inset 0 0 14px rgba(34, 211, 238, 0.28), 0 0 14px rgba(34, 211, 238, 0.42), 0 0 24px rgba(232, 121, 249, 0.24), 0 18px 34px -8px rgba(0, 0, 0, 0.72); }
+body[data-tube-design="neon"] .tube-rim { border-color: #f0abfc !important; box-shadow: 0 0 12px rgba(232, 121, 249, 0.56); }
+
+/* 4 Cosmetic Stage Backgrounds applied live to .play-bg-stage */
+body.is-play[data-stage-bg="twilight"] { background: radial-gradient(ellipse 90% 56% at 50% 24%, #312e81 0%, #1e1b4b 44%, #0f172a 78%, #020617 100%) !important; }
+body[data-stage-bg="twilight"] .play-aurora--cyan { background: radial-gradient(circle, rgba(129, 140, 248, 0.42) 0%, transparent 72%); }
+body[data-stage-bg="twilight"] .play-aurora--pink { background: radial-gradient(circle, rgba(232, 121, 249, 0.34) 0%, transparent 72%); }
+body[data-stage-bg="twilight"] .play-aurora--mint { background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, transparent 72%); }
+
+body.is-play[data-stage-bg="forest"] { background: radial-gradient(ellipse 90% 56% at 50% 28%, #047857 0%, #065f46 38%, #064e3b 70%, #022c22 100%) !important; }
+body[data-stage-bg="forest"] .play-aurora--cyan { background: radial-gradient(circle, rgba(52, 211, 153, 0.42) 0%, transparent 72%); }
+body[data-stage-bg="forest"] .play-aurora--pink { background: radial-gradient(circle, rgba(163, 230, 53, 0.30) 0%, transparent 72%); }
+body[data-stage-bg="forest"] .play-aurora--gold { background: radial-gradient(circle, rgba(253, 224, 71, 0.26) 0%, transparent 72%); }
+
+body.is-play[data-stage-bg="candy"] { background: radial-gradient(ellipse 90% 56% at 50% 26%, #ec4899 0%, #a855f7 44%, #6366f1 78%, #312e81 100%) !important; }
+body[data-stage-bg="candy"] .play-aurora--cyan { background: radial-gradient(circle, rgba(251, 207, 232, 0.46) 0%, transparent 72%); }
+body[data-stage-bg="candy"] .play-aurora--mint { background: radial-gradient(circle, rgba(125, 211, 252, 0.36) 0%, transparent 72%); }
+body[data-stage-bg="candy"] .play-aurora--gold { background: radial-gradient(circle, rgba(253, 224, 71, 0.32) 0%, transparent 72%); }
+
+/* =======================================================================
+   SHOP SCREEN (Matches attached screenshot in Royal-Blue & Gold 3D theme)
+   ======================================================================= */
+.shop-screen, .leaderboard-screen { width: 100%; max-width: 780px; margin: 0 auto; padding: 14px 16px 36px; display: flex; flex-direction: column; gap: 16px; position: relative; z-index: 2; }
+.shop-topbar { display: grid; grid-template-columns: 44px auto 1fr; align-items: center; gap: 10px; }
+.shop-currencies { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: nowrap; }
+.currency-chip { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 4px 11px; border-radius: 999px; font-weight: 900; font-size: 0.86rem; font-variant-numeric: tabular-nums; border: 2px solid rgba(255, 255, 255, 0.72); box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), 0 4px 12px rgba(4, 14, 42, 0.38); white-space: nowrap; }
+.currency-chip--coins { background: linear-gradient(180deg, #fffbeb 0%, #fde68a 100%); color: #78350f; }
+.currency-chip--gems { background: linear-gradient(180deg, #f5f3ff 0%, #ddd6fe 100%); color: #4c1d95; }
+
+.shop-hero-card { padding: 16px 18px; border-radius: 22px; background: linear-gradient(160deg, rgba(16, 66, 152, 0.88) 0%, rgba(15, 34, 96, 0.92) 100%); border: 2px solid rgba(253, 224, 71, 0.62); box-shadow: inset 0 2px 0 rgba(208, 238, 255, 0.36), 0 14px 32px rgba(4, 12, 40, 0.52); display: flex; flex-direction: column; gap: 12px; }
+.shop-hero-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.shop-hero-name { font-size: 1.24rem; font-weight: 900; color: #fef08a; letter-spacing: -0.01em; }
+.shop-hero-badge { padding: 4px 12px; border-radius: 999px; background: linear-gradient(180deg, #22c55e 0%, #15803d 100%); border: 1.5px solid #bbf7d0; color: #ffffff; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.03em; }
+.shop-hero-swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.shop-hero-swatch { aspect-ratio: 1.25; border-radius: 12px; border: 2px solid rgba(255, 255, 255, 0.52); box-shadow: inset 0 4px 8px rgba(255, 255, 255, 0.34), 0 6px 12px rgba(0, 0, 0, 0.28); }
+
+.shop-section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px; }
+.shop-section-title { font-size: 1.05rem; font-weight: 900; color: #ffffff; text-shadow: 0 2px 6px rgba(6, 18, 52, 0.65); }
+.shop-section-count { font-size: 0.80rem; font-weight: 800; color: #bfdbfe; font-variant-numeric: tabular-nums; }
+
+.shop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.shop-item-card { padding: 13px 12px; border-radius: 18px; background: linear-gradient(180deg, rgba(24, 66, 152, 0.86) 0%, rgba(12, 34, 92, 0.90) 100%); border: 2px solid rgba(147, 212, 255, 0.30); box-shadow: inset 0 2px 0 rgba(208, 238, 255, 0.24), 0 10px 24px rgba(4, 14, 44, 0.42); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.shop-item-card.is-equipped { border-color: #4ade80; box-shadow: inset 0 2px 0 rgba(187, 247, 208, 0.36), 0 0 0 1.5px rgba(74, 222, 128, 0.45), 0 12px 26px rgba(4, 24, 44, 0.48); }
+.shop-item-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+.shop-item-name { font-size: 0.92rem; font-weight: 900; color: #f8fbff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shop-item-tier { font-size: 0.72rem; font-weight: 800; color: #c4b5fd; flex-shrink: 0; }
+.shop-dots-row { display: flex; align-items: center; gap: 5px; overflow: hidden; }
+.shop-color-dot { width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; border: 1.5px solid rgba(255, 255, 255, 0.45); box-shadow: inset 0 3px 5px rgba(255, 255, 255, 0.35), 0 3px 6px rgba(0, 0, 0, 0.30); }
+.shop-preview-bar { height: 34px; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1.5px solid rgba(255, 255, 255, 0.28); padding: 0 10px; font-size: 0.72rem; font-weight: 800; color: #ffffff; }
+.shop-mini-vial { width: 14px; height: 24px; border-radius: 3px 3px 7px 7px; border: 2px solid #ffffff; background: rgba(255,255,255,0.20); }
+.shop-mini-vial--gold { border-color: #fde047; }
+.shop-mini-vial--crystal { border-radius: 2px 2px 5px 5px; border-color: #bae6fd; }
+.shop-mini-vial--neon { border-color: #22d3ee; box-shadow: 0 0 8px #22d3ee; }
+
+.shop-action-btn { width: 100%; min-height: 44px; padding: 8px 10px; border-radius: 13px; border: 2px solid rgba(255, 255, 255, 0.42); font-family: inherit; font-weight: 900; font-size: 0.84rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: transform 140ms var(--ease-out-expo), filter 140ms ease; }
+.shop-action-btn:active:not(:disabled) { transform: scale(0.95); }
+.shop-action-btn--buy-coins { background: linear-gradient(180deg, #facc15 0%, #eab308 100%); color: #3b1e00; border-color: #fef08a; box-shadow: 0 4px 0 #a16207; }
+.shop-action-btn--buy-gems { background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%); color: #ffffff; border-color: #e9d5ff; box-shadow: 0 4px 0 #4c1d95; }
+.shop-action-btn--equip { background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); color: #ffffff; border-color: #bae6fd; box-shadow: 0 4px 0 #075985; }
+.shop-action-btn--equipped { background: linear-gradient(180deg, #22c55e 0%, #15803d 100%); color: #ffffff; border-color: #bbf7d0; cursor: default; }
+.shop-action-btn--ad { background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%); color: #ffffff; border-color: #fed7aa; box-shadow: 0 4px 0 #9a3412; }
+.shop-action-btn:disabled { opacity: 0.56; cursor: not-allowed; }
+.shop-ad-card { padding: 14px 16px; border-radius: 18px; background: linear-gradient(135deg, rgba(124, 45, 18, 0.72) 0%, rgba(168, 85, 247, 0.42) 100%); border: 2px solid rgba(253, 186, 116, 0.65); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.shop-ad-info { display: flex; flex-direction: column; gap: 3px; min-width: 180px; flex: 1; }
+.shop-ad-info strong { color: #fef08a; font-size: 0.96rem; }
+.shop-ad-info span { color: #ffedd5; font-size: 0.78rem; }
+
+/* =======================================================================
+   GLOBAL LEADERBOARD SCREEN
+   ======================================================================= */
+.lb-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 5px; border-radius: 16px; background: rgba(10, 26, 72, 0.78); border: 1.5px solid rgba(147, 212, 255, 0.30); }
+.lb-tab-btn { min-height: 44px; border: none; border-radius: 12px; background: transparent; color: #bfdbfe; font-family: inherit; font-weight: 800; font-size: 0.80rem; cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+.lb-tab-btn.is-active { background: linear-gradient(180deg, #38bdf8 0%, #1d4ed8 100%); color: #ffffff; box-shadow: inset 0 2px 0 rgba(255,255,255,0.42), 0 4px 12px rgba(8, 28, 78, 0.45); }
+.lb-list { display: flex; flex-direction: column; gap: 8px; }
+.lb-row { display: grid; grid-template-columns: 40px 40px 1fr auto; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 16px; background: linear-gradient(180deg, rgba(24, 66, 152, 0.84) 0%, rgba(12, 34, 92, 0.88) 100%); border: 1.5px solid rgba(147, 212, 255, 0.28); }
+.lb-row.is-me { border-color: #fde047; background: linear-gradient(180deg, rgba(37, 99, 235, 0.92) 0%, rgba(29, 78, 216, 0.94) 100%); }
+.lb-row--rank1 { border-color: #facc15; box-shadow: 0 0 18px rgba(250, 204, 21, 0.25); }
+.lb-row--rank2 { border-color: #e2e8f0; }
+.lb-row--rank3 { border-color: #fb923c; }
+.lb-rank { font-size: 1rem; font-weight: 900; color: #fef08a; text-align: center; font-variant-numeric: tabular-nums; }
+.lb-avatar { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: rgba(56, 189, 248, 0.22); border: 1.5px solid rgba(186, 230, 253, 0.55); font-size: 1.2rem; }
+.lb-player { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.lb-name { font-size: 0.92rem; font-weight: 900; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lb-sub { font-size: 0.72rem; color: #bfdbfe; font-weight: 700; }
+.lb-score { font-size: 0.98rem; font-weight: 900; color: #fde047; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.lb-empty { padding: 28px 18px; border-radius: 18px; text-align: center; background: rgba(14, 38, 98, 0.72); border: 1.5px dashed rgba(147, 212, 255, 0.38); color: #dbeafe; font-size: 0.88rem; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+/* =======================================================================
+   ACCOUNT MODAL & REWARDED AD PREVIEW MODAL
+   ======================================================================= */
+.account-profile-box { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: rgba(12, 34, 92, 0.74); border: 1.5px solid rgba(147, 212, 255, 0.34); margin-bottom: 12px; }
+.account-avatar-lg { width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); border: 2px solid #bae6fd; font-size: 1.65rem; flex-shrink: 0; }
+.account-meta { min-width: 0; display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.account-meta strong { font-size: 1rem; color: #ffffff; }
+.account-meta span { font-size: 0.76rem; color: #bfdbfe; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-input-row { display: flex; gap: 8px; margin-bottom: 12px; }
+.account-input { flex: 1; min-width: 0; min-height: 44px; border-radius: 12px; border: 2px solid rgba(147, 212, 255, 0.42); background: rgba(8, 22, 64, 0.78); color: #ffffff; padding: 0 12px; font-family: inherit; font-weight: 700; font-size: 0.90rem; }
+.account-avatar-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; margin-bottom: 14px; }
+.avatar-pick-btn { min-height: 44px; border-radius: 12px; border: 2px solid rgba(147, 212, 255, 0.30); background: rgba(16, 42, 108, 0.65); font-size: 1.25rem; cursor: pointer; }
+.avatar-pick-btn.is-selected { border-color: #fde047; background: rgba(250, 204, 21, 0.22); }
+.account-stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+.account-stat-tile { padding: 10px 12px; border-radius: 14px; background: rgba(10, 28, 82, 0.72); border: 1px solid rgba(147, 212, 255, 0.24); display: flex; flex-direction: column; gap: 2px; }
+.account-stat-tile span { font-size: 0.70rem; color: #93c5fd; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.account-stat-tile strong { font-size: 1.05rem; color: #fef08a; font-variant-numeric: tabular-nums; }
+.account-google-btn { width: 100%; min-height: 46px; border-radius: 14px; border: 2px solid #ffffff; background: #ffffff; color: #1e293b; font-family: inherit; font-weight: 800; font-size: 0.90rem; display: inline-flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.32); }
+
+/* Rewarded Ad Preview Modal */
+.ad-stage-box { position: relative; overflow: hidden; padding: 22px 16px; border-radius: 18px; background: linear-gradient(145deg, #1e1b4b 0%, #312e81 52%, #0e7490 100%); border: 2px solid rgba(253, 224, 71, 0.56); text-align: center; margin: 12px 0; }
+.ad-countdown-num { font-size: 2.6rem; font-weight: 900; color: #fde047; line-height: 1; text-shadow: 0 4px 14px rgba(0, 0, 0, 0.5); font-variant-numeric: tabular-nums; }
+.ad-progress-track { width: 100%; height: 10px; border-radius: 999px; background: rgba(255,255,255,0.18); overflow: hidden; margin-top: 14px; }
+.ad-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8 0%, #facc15 55%, #4ade80 100%); transition: width 120ms linear; }
+.ad-note { font-size: 0.72rem; color: #bfdbfe; margin-top: 8px; }
+
+/* Excitement upgrades on Daily Login Rewards */
+.reward-day-card.is-today { position: relative; overflow: hidden; border-color: #fde047 !important; box-shadow: 0 0 22px rgba(253, 224, 71, 0.55), inset 0 2px 0 rgba(255,255,255,0.55) !important; animation: todayRewardPulse 2.1s ease-in-out infinite; }
+.reward-day-card.is-today::before { content: ""; position: absolute; inset: -30%; background: conic-gradient(from 0deg, transparent 0deg, rgba(253, 224, 71, 0.18) 20deg, transparent 40deg, rgba(253, 224, 71, 0.18) 60deg, transparent 80deg); animation: rewardSunSpin 10s linear infinite; pointer-events: none; }
+.reward-day-card--milestone:not(.is-claimed) { border-color: #f59e0b !important; animation: milestoneChestGlow 2.4s ease-in-out infinite; }
+@keyframes todayRewardPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+@keyframes rewardSunSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes milestoneChestGlow { 0%, 100% { box-shadow: 0 0 14px rgba(251, 191, 36, 0.35); } 50% { box-shadow: 0 0 28px rgba(251, 191, 36, 0.75); } }
+.win-ad-double-btn { width: 100%; min-height: 44px; margin-top: 8px; border-radius: 14px; border: 2px solid #fed7aa; background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%); color: #ffffff; font-family: inherit; font-weight: 900; font-size: 0.84rem; cursor: pointer; box-shadow: 0 4px 0 #9a3412; }
+.win-ad-double-btn:disabled { opacity: 0.55; cursor: default; }
+@media (max-width: 520px) {
+  .shop-screen, .leaderboard-screen { padding: 10px 10px 30px; }
+  .shop-hero-swatches { gap: 5px; }
+  .shop-color-dot { width: 18px; height: 18px; }
+  .currency-chip { font-size: 0.78rem; padding: 4px 9px; }
+}
 </style>
 </head>
 <body>
@@ -1421,9 +1605,9 @@ body.is-home .app-shell { padding: 0; gap: 0; }
             </div>
             <div class="fantasy-floor-veil" aria-hidden="true"></div>
 
-            <!-- Top Game HUD Bar (real live Stars, Streak, Avatar & Settings) -->
+            <!-- Top Game HUD Bar (Avatar/Account, Coins ★, Gems 💎 & Settings) -->
             <header class="home-top-hud">
-              <button id="home-avatar-btn" class="home-avatar-btn" type="button" aria-label="Player profile and settings" title="Profile &amp; Settings">
+              <button id="home-avatar-btn" class="home-avatar-btn" type="button" aria-label="Player account and cloud sync" title="Account &amp; Sync">
                 <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <defs>
                     <linearGradient id="av-bg" x1="0" y1="0" x2="0" y2="1">
@@ -1436,16 +1620,16 @@ body.is-home .app-shell { padding: 0; gap: 0; }
                   <path d="M17 31 C15 17 22 10 32 10 C42 10 49 17 47 31 C49 38 45 43 41 44 L23 44 C19 43 15 38 17 31 Z" fill="#ec4899" />
                   <ellipse cx="32" cy="31" rx="12" ry="13" fill="#fed7aa" />
                   <path d="M19 25 C24 18 40 18 45 25 C43 15 21 15 19 25 Z" fill="#f43f5e" />
-                  <!-- Fun heart-tinted wizard glasses -->
                   <path d="M20 27 L30 27 C30 33 27 36 25 36 C22 36 20 33 20 27 Z" fill="#581c87" stroke="#c084fc" stroke-width="2" />
                   <path d="M34 27 L44 27 C44 33 42 36 39 36 C37 36 34 33 34 27 Z" fill="#581c87" stroke="#c084fc" stroke-width="2" />
                   <line x1="30" y1="29" x2="34" y2="29" stroke="#c084fc" stroke-width="2" />
                   <path d="M28 38 Q32 42 36 38" stroke="#be123c" stroke-width="2" stroke-linecap="round" fill="none" />
                 </svg>
+                <span id="home-avatar-dot" class="home-avatar-dot" aria-hidden="true"></span>
               </button>
 
               <div class="home-hud-pills">
-                <button id="home-stars-pill" class="hud-cream-pill hud-cream-pill--stars" type="button" title="Stars earned — tap for Daily Rewards">
+                <button id="home-coins-pill" class="hud-cream-pill hud-cream-pill--coins" type="button" title="Coins — tap to open Shop">
                   <span class="hud-pill-icon" aria-hidden="true">
                     <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
                       <defs>
@@ -1459,26 +1643,29 @@ body.is-home .app-shell { padding: 0; gap: 0; }
                       <polygon points="20,9 23.2,15.6 30.5,16.6 25.2,21.7 26.5,29 20,25.5 13.5,29 14.8,21.7 9.5,16.6 16.8,15.6" fill="#fef9c3" stroke="#92400e" stroke-width="1.2" stroke-linejoin="round" />
                     </svg>
                   </span>
-                  <span id="home-stars-value">0</span>
-                  <span class="hud-pill-plus" aria-hidden="true">+</span>
+                  <span id="home-coins-value">0</span>
                 </button>
 
-                <div class="hud-cream-pill" title="Daily login streak">
+                <button id="home-gems-pill" class="hud-cream-pill hud-cream-pill--gems" type="button" title="Gems — tap to open Shop">
                   <span class="hud-pill-icon" aria-hidden="true">
                     <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
                       <defs>
-                        <linearGradient id="hud-heart-g" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stop-color="#fb7185" />
-                          <stop offset="55%" stop-color="#ef4444" />
-                          <stop offset="100%" stop-color="#991b1b" />
+                        <linearGradient id="hud-gem-g" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#e9d5ff" />
+                          <stop offset="48%" stop-color="#a855f7" />
+                          <stop offset="100%" stop-color="#6b21a8" />
                         </linearGradient>
                       </defs>
-                      <path d="M20 35 C20 35 5 25 5 14.5 C5 9.2 9.2 5.5 14 5.5 C16.9 5.5 19 7.1 20 8.8 C21 7.1 23.1 5.5 26 5.5 C30.8 5.5 35 9.2 35 14.5 C35 25 20 35 20 35 Z" fill="url(#hud-heart-g)" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round" />
-                      <ellipse cx="13.5" cy="12.5" rx="3.4" ry="2" transform="rotate(-28 13.5 12.5)" fill="#ffffff" fill-opacity="0.65" />
+                      <polygon points="20,4 34,15 20,36 6,15" fill="url(#hud-gem-g)" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round" />
+                      <polygon points="20,7 28,15 20,20 12,15" fill="rgba(255,255,255,0.48)" />
                     </svg>
                   </span>
-                  <span id="home-streak-value">1 Day</span>
-                </div>
+                  <span id="home-gems-value">0</span>
+                </button>
+
+                <button id="home-stars-pill" class="hud-cream-pill hud-cream-pill--stars" type="button" title="Stars earned — tap for Daily Rewards" style="display:none;">
+                  <span id="home-stars-value">0</span>
+                </button>
               </div>
 
               <button id="home-settings-btn" class="home-gear-btn" type="button" aria-label="Settings and Menu" title="Settings &amp; Menu">
@@ -1489,13 +1676,27 @@ body.is-home .app-shell { padding: 0; gap: 0; }
               </button>
             </header>
 
-            <!-- Compact translucent status strip in upper sky -->
+            <!-- Recognizable Noodle Games Crest -->
+            <div class="ng-brand-pill" aria-label="Noodle Games">
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <g transform="rotate(38 18 18)">
+                  <rect x="14.5" y="18" width="7" height="14" rx="3" fill="#93c5fd" stroke="#1e3a8a" stroke-width="1.6"/>
+                  <path d="M11 6v10a7 7 0 0 0 14 0V6" stroke="#93c5fd" stroke-width="3.2" stroke-linecap="round"/>
+                  <rect x="8.5" y="9" width="19" height="4.5" rx="2.2" fill="#facc15" stroke="#92400e" stroke-width="1.2"/>
+                  <rect x="9" y="13.5" width="18" height="4.5" rx="2.2" fill="#fbbf24" stroke="#92400e" stroke-width="1.2"/>
+                </g>
+              </svg>
+              <span>Noodle Games</span>
+            </div>
+
+            <!-- Compact translucent status strip (clean simplified welcome) -->
             <div class="home-mini-meta" aria-label="Progress summary">
               <span id="home-theme-value">Castle Magic</span>
               <span aria-hidden="true">&middot;</span>
               <span>Best <strong id="home-highest-value">Level 1</strong></span>
               <span aria-hidden="true">&middot;</span>
               <span id="home-completed-value">0 Solved</span>
+              <span id="home-streak-value" style="display:none;">1 Day</span>
             </div>
 
             <!-- Hero Emerald/Gold 3D Play Button -->
@@ -1606,22 +1807,22 @@ body.is-home .app-shell { padding: 0; gap: 0; }
 
             <!-- Royal-Blue Glossy 5-Tab Bottom Navigation Dock -->
             <nav class="home-bottom-dock" aria-label="Home navigation">
-              <button id="dock-modes-btn" class="dock-tab" type="button" aria-expanded="false" aria-controls="home-modes-sheet">
+              <button id="dock-shop-btn" class="dock-tab" type="button" title="Shop">
                 <span class="dock-tab-icon" aria-hidden="true">
                   <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="10" y="21" width="28" height="20" rx="3" fill="#7c3aed" stroke="#4c1d95" stroke-width="2" />
-                    <rect x="15" y="26" width="18" height="15" rx="2" fill="#2e1065" />
-                    <path d="M6 19 L11 8 H37 L42 19 Z" fill="#a855f7" stroke="#581c87" stroke-width="2" stroke-linejoin="round" />
-                    <path d="M14 8 L11 19 H18 L20 8 Z" fill="#f5f3ff" />
-                    <path d="M28 8 L30 19 H37 L34 8 Z" fill="#f5f3ff" />
-                    <path d="M6 19 Q10.5 25 15 19 Q19.5 25 24 19 Q28.5 25 33 19 Q37.5 25 42 19 Z" fill="#e9d5ff" stroke="#581c87" stroke-width="1.5" />
-                    <rect x="18" y="30" width="12" height="5" rx="2" fill="#fbbf24" />
+                    <rect x="10" y="21" width="28" height="20" rx="3" fill="#2563eb" stroke="#1e3a8a" stroke-width="2" />
+                    <rect x="15" y="26" width="18" height="15" rx="2" fill="#172554" />
+                    <path d="M6 19 L11 8 H37 L42 19 Z" fill="#facc15" stroke="#92400e" stroke-width="2" stroke-linejoin="round" />
+                    <path d="M14 8 L11 19 H18 L20 8 Z" fill="#fffbeb" />
+                    <path d="M28 8 L30 19 H37 L34 8 Z" fill="#fffbeb" />
+                    <path d="M6 19 Q10.5 25 15 19 Q19.5 25 24 19 Q28.5 25 33 19 Q37.5 25 42 19 Z" fill="#fef08a" stroke="#92400e" stroke-width="1.5" />
+                    <rect x="18" y="30" width="12" height="5" rx="2" fill="#4ade80" />
                   </svg>
                 </span>
-                <span class="dock-tab-label">Modes</span>
+                <span class="dock-tab-label">Shop</span>
               </button>
 
-              <button id="home-achievements-btn" class="dock-tab" type="button" title="Achievements">
+              <button id="dock-ranks-btn" class="dock-tab" type="button" title="Global Leaderboard">
                 <span class="dock-tab-icon" aria-hidden="true">
                   <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
                     <defs>
@@ -1639,8 +1840,10 @@ body.is-home .app-shell { padding: 0; gap: 0; }
                     <ellipse cx="19" cy="15" rx="2.5" ry="5" fill="#ffffff" fill-opacity="0.52" />
                   </svg>
                 </span>
-                <span class="dock-tab-label">Trophies</span>
+                <span class="dock-tab-label">Ranks</span>
               </button>
+              <button id="dock-modes-btn" type="button" style="display:none;" aria-hidden="true"></button>
+              <button id="home-achievements-btn" type="button" style="display:none;" aria-hidden="true"></button>
 
               <button id="dock-home-btn" class="dock-tab dock-tab--home is-active" type="button" aria-current="page">
                 <span class="dock-tab-icon" aria-hidden="true">
@@ -1987,11 +2190,29 @@ body.is-home .app-shell { padding: 0; gap: 0; }
           </div>
           <div class="settings-row">
             <div class="settings-row-info">
+              <span class="settings-row-label">Player Account &amp; Cloud Sync</span>
+              <span id="settings-account-summary" class="settings-row-desc">Playing locally &middot; Sign in to sync across devices &amp; compete globally.</span>
+            </div>
+            <button id="settings-account-btn" class="action-btn action-btn--primary" type="button">Account</button>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
               <span class="settings-row-label">Reset Saved Progress</span>
               <span id="settings-progress-summary" class="settings-row-desc">0 solved &middot; Highest: Level 1</span>
             </div>
             <button id="settings-reset-btn" class="action-btn" type="button">Reset Progress</button>
           </div>
+        </div>
+        <div class="ng-settings-credit">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g transform="rotate(38 18 18)">
+              <rect x="14.5" y="18" width="7" height="14" rx="3" fill="#93c5fd" stroke="#1e3a8a" stroke-width="1.6"/>
+              <path d="M11 6v10a7 7 0 0 0 14 0V6" stroke="#93c5fd" stroke-width="3.2" stroke-linecap="round"/>
+              <rect x="8.5" y="9" width="19" height="4.5" rx="2.2" fill="#facc15" stroke="#92400e" stroke-width="1.2"/>
+              <rect x="9" y="13.5" width="18" height="4.5" rx="2.2" fill="#fbbf24" stroke="#92400e" stroke-width="1.2"/>
+            </g>
+          </svg>
+          <span>Crafted by Noodle Games</span>
         </div>
       </section>
 
@@ -2024,6 +2245,95 @@ body.is-home .app-shell { padding: 0; gap: 0; }
         </div>
 
         <div id="achievements-grid" class="achievements-grid"></div>
+      </section>
+
+      <!-- In-Game Shop Screen (Royal-Blue & Gold 3D adaptation of user reference screenshot) -->
+      <section id="shop-screen" class="shop-screen screen-panel is-hidden" aria-label="Shop">
+        <div class="shop-topbar">
+          <button id="shop-back-btn" class="settings-back-btn" type="button" aria-label="Back" title="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <div class="settings-heading-badge">
+            <h2 class="settings-heading">Shop</h2>
+          </div>
+          <div class="shop-currencies">
+            <span class="currency-chip currency-chip--coins">&#9733; <span id="shop-coins-value">0</span></span>
+            <span class="currency-chip currency-chip--gems">&#128142; <span id="shop-gems-value">0</span></span>
+          </div>
+        </div>
+
+        <div class="shop-hero-card">
+          <div class="shop-hero-head">
+            <span id="shop-hero-name" class="shop-hero-name">Castle Magic</span>
+            <span class="shop-hero-badge">Equipped</span>
+          </div>
+          <div id="shop-hero-swatches" class="shop-hero-swatches"></div>
+        </div>
+
+        <div class="shop-ad-card">
+          <div class="shop-ad-info">
+            <strong>Free Bonus Chest</strong>
+            <span id="shop-ad-status">Watch a short preview to earn +50 &#9733; &amp; +5 &#128142; (0/5 today)</span>
+          </div>
+          <button id="shop-watch-ad-btn" class="shop-action-btn shop-action-btn--ad" style="width:auto;padding:8px 16px;" type="button">&#9654; Watch Ad</button>
+        </div>
+
+        <div class="shop-section-head">
+          <h3 class="shop-section-title">Themes</h3>
+          <span id="shop-themes-count" class="shop-section-count">4/10</span>
+        </div>
+        <div id="shop-themes-grid" class="shop-grid"></div>
+
+        <div class="shop-section-head">
+          <h3 class="shop-section-title">Tube Designs</h3>
+          <span id="shop-tubes-count" class="shop-section-count">1/4</span>
+        </div>
+        <div id="shop-tubes-grid" class="shop-grid"></div>
+
+        <div class="shop-section-head">
+          <h3 class="shop-section-title">Stage Backgrounds</h3>
+          <span id="shop-bgs-count" class="shop-section-count">1/4</span>
+        </div>
+        <div id="shop-bgs-grid" class="shop-grid"></div>
+
+        <div class="shop-section-head">
+          <h3 class="shop-section-title">Boosters &amp; Gems</h3>
+          <span class="shop-section-count">Instant Stock</span>
+        </div>
+        <div id="shop-boosters-grid" class="shop-grid"></div>
+      </section>
+
+      <!-- Global Leaderboard Screen (Live Firebase Firestore) -->
+      <section id="leaderboard-screen" class="leaderboard-screen screen-panel is-hidden" aria-label="Global Leaderboard">
+        <div class="settings-header">
+          <button id="lb-back-btn" class="settings-back-btn" type="button" aria-label="Back" title="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <div class="settings-title-group">
+            <div class="settings-heading-badge">
+              <h2 class="settings-heading">Leaderboard</h2>
+            </div>
+            <p class="settings-subheading">Noodle Games global top alchemists</p>
+          </div>
+          <button id="lb-account-btn" class="home-gear-btn" type="button" aria-label="Account" title="Account &amp; Sync">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="lb-tabs" role="tablist" aria-label="Leaderboard rankings">
+          <button class="lb-tab-btn is-active" data-lb-tab="levels" type="button" role="tab" aria-selected="true">Levels</button>
+          <button class="lb-tab-btn" data-lb-tab="time" type="button" role="tab" aria-selected="false">Fastest Time</button>
+          <button class="lb-tab-btn" data-lb-tab="daily" type="button" role="tab" aria-selected="false">Daily Score</button>
+        </div>
+
+        <div id="lb-list" class="lb-list"></div>
       </section>
     </main>
 
@@ -2268,6 +2578,7 @@ body.is-home .app-shell { padding: 0; gap: 0; }
             </svg>
           </span>
         </button>
+        <button id="win-ad-double-btn" class="win-ad-double-btn" type="button">&#9654; Double Coins (&times;2) &middot; Watch Ad</button>
         <div class="win-secondary-links">
           <button id="modal-replay-btn" class="win-quiet-link" type="button">Replay</button>
           <button id="modal-levels-btn" class="win-quiet-link" type="button">Levels</button>
@@ -2300,10 +2611,79 @@ body.is-home .app-shell { padding: 0; gap: 0; }
           <span class="win-stat-label">Moves Used</span>
         </div>
       </div>
-      <div class="modal-actions">
+      <div class="modal-actions" style="flex-wrap:wrap;">
         <button id="fail-home-btn" class="action-btn" type="button">Home</button>
+        <button id="fail-ad-btn" class="shop-action-btn shop-action-btn--ad" style="width:auto;padding:8px 14px;" type="button">&#9654; +5 Moves / +15s</button>
         <button id="fail-retry-btn" class="action-btn action-btn--primary" type="button">Retry Challenge</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Player Account & Cloud Sync Modal -->
+  <div id="account-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="account-title">
+    <div class="modal-card game-modal-card">
+      <div class="game-modal-header">
+        <button id="account-close-btn" class="settings-back-btn" type="button" aria-label="Close" title="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <div class="game-modal-badge">
+          <h2 id="account-title" class="modal-title">Player Account</h2>
+        </div>
+        <span class="settings-header-spacer" aria-hidden="true"></span>
+      </div>
+      <div class="account-profile-box">
+        <div id="account-avatar-lg" class="account-avatar-lg">&#129497;</div>
+        <div class="account-meta">
+          <strong id="account-status-name">Guest Player</strong>
+          <span id="account-status-sub">Local device only &middot; Sign in to sync globally</span>
+        </div>
+      </div>
+      <div class="account-input-row">
+        <input id="account-name-input" class="account-input" type="text" maxlength="24" placeholder="Enter nickname..." aria-label="Player nickname" />
+        <button id="account-save-name-btn" class="action-btn action-btn--primary" type="button">Save</button>
+      </div>
+      <div id="account-avatar-grid" class="account-avatar-grid" role="group" aria-label="Choose avatar"></div>
+      <div class="account-stats-grid">
+        <div class="account-stat-tile"><span>Highest Level</span><strong id="acct-stat-level">1</strong></div>
+        <div class="account-stat-tile"><span>Total Stars</span><strong id="acct-stat-stars">0</strong></div>
+        <div class="account-stat-tile"><span>Coins / Gems</span><strong id="acct-stat-wallet">0 &#9733; / 0 &#128142;</strong></div>
+        <div class="account-stat-tile"><span>Best Time</span><strong id="acct-stat-time">--</strong></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button id="account-google-btn" class="account-google-btn" type="button">Sign in with Google</button>
+        <div style="display:flex;gap:8px;">
+          <button id="account-sync-btn" class="action-btn" style="flex:1;" type="button" disabled>Sync Now</button>
+          <button id="account-signout-btn" class="action-btn is-hidden" style="flex:1;" type="button">Sign Out</button>
+        </div>
+        <p id="account-feedback" class="modal-subtitle" style="margin:2px 0 0;min-height:18px;font-size:0.78rem;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Voluntary Rewarded Ad Preview Modal (No forced ads) -->
+  <div id="rewarded-ad-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rewarded-ad-title">
+    <div class="modal-card game-modal-card">
+      <div class="game-modal-header">
+        <button id="rewarded-ad-cancel-btn" class="settings-back-btn" type="button" aria-label="Cancel" title="Cancel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <div class="game-modal-badge">
+          <h2 id="rewarded-ad-title" class="modal-title">Rewarded Bonus</h2>
+        </div>
+        <span class="settings-header-spacer" aria-hidden="true"></span>
+      </div>
+      <p id="rewarded-ad-desc" class="modal-subtitle game-modal-subtitle">Voluntary ad preview — complete countdown to claim your bonus.</p>
+      <div class="ad-stage-box">
+        <div style="font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;color:#fde68a;font-weight:900;margin-bottom:6px;">Noodle Games Sponsor Preview</div>
+        <div id="rewarded-ad-countdown" class="ad-countdown-num">3</div>
+        <div class="ad-progress-track"><div id="rewarded-ad-progress" class="ad-progress-fill"></div></div>
+        <div id="rewarded-ad-note" class="ad-note">Simulated ad preview (no real ad network connected).</div>
+      </div>
+      <button id="rewarded-ad-claim-btn" class="action-btn action-btn--primary" style="width:100%;" type="button" disabled>Wait 3s to Claim</button>
     </div>
   </div>
 
@@ -2688,9 +3068,252 @@ const THEMES = {
       lime:   { label: "Peridot",    solid: "#84cc16", highlight: "#d9f99d", gradient: "linear-gradient(180deg, #a3e635 0%, #65a30d 45%, #365314 100%)" },
       brown:  { label: "Bronze",     solid: "#b45309", highlight: "#fde68a", gradient: "linear-gradient(180deg, #d97706 0%, #b45309 45%, #78350f 100%)" }
     }
+  },
+  cherry: {
+    id: "cherry",
+    name: "Cherry Blossom",
+    shopPrice: 500,
+    currency: "coins",
+    description: "Soft sakura petals with warm rose-crystal flasks.",
+    vars: {
+      "--bg-primary": "#2d1122",
+      "--bg-body": "radial-gradient(ellipse 85% 52% at 50% -4%, rgba(244, 114, 182, 0.34) 0%, transparent 62%), radial-gradient(circle at 82% 84%, rgba(251, 113, 133, 0.16) 0%, transparent 46%), linear-gradient(180deg, #4f1d38 0%, #321226 52%, #1d0a16 100%)",
+      "--bg-surface": "rgba(62, 22, 46, 0.82)",
+      "--bg-elevated": "rgba(82, 30, 62, 0.90)",
+      "--bg-glass-card": "linear-gradient(165deg, rgba(251, 207, 232, 0.14) 0%, rgba(244, 114, 182, 0.03) 100%)",
+      "--card-highlight-top": "inset 0 1px 0 rgba(253, 242, 248, 0.28)",
+      "--card-shadow": "0 18px 42px -12px rgba(24, 4, 16, 0.66)",
+      "--card-shadow-hover": "0 24px 48px -12px rgba(24, 4, 16, 0.76)",
+      "--border-subtle": "rgba(249, 168, 212, 0.28)",
+      "--border-strong": "rgba(244, 114, 182, 0.56)",
+      "--text-primary": "#fff1f5",
+      "--text-secondary": "#fbcfe8",
+      "--text-muted": "#f472b6",
+      "--accent": "#f472b6",
+      "--accent-hover": "#f9a8d4",
+      "--accent-ink": "#3b0724",
+      "--accent-soft-bg": "rgba(244, 114, 182, 0.18)",
+      "--accent-soft-border": "rgba(244, 114, 182, 0.68)",
+      "--accent-card-bg": "rgba(244, 114, 182, 0.10)",
+      "--accent-glow": "rgba(244, 114, 182, 0.36)",
+      "--accent-ring": "rgba(244, 114, 182, 0.45)",
+      "--modal-backdrop": "rgba(24, 6, 18, 0.76)",
+      "--tube-glass-bg": "linear-gradient(90deg, rgba(252, 231, 243, 0.26) 0%, rgba(244, 114, 182, 0.08) 28%, rgba(255,255,255,0.04) 60%, rgba(249, 168, 212, 0.20) 100%)",
+      "--tube-glass-border": "rgba(251, 207, 232, 0.54)",
+      "--tube-glass-border-hover": "rgba(253, 242, 248, 0.85)",
+      "--tube-rim-border": "rgba(251, 207, 232, 0.68)",
+      "--tube-rim-bg": "linear-gradient(180deg, rgba(252, 231, 243, 0.36) 0%, rgba(244, 114, 182, 0.14) 100%)",
+      "--tube-glare-left": "linear-gradient(180deg, rgba(255,255,255,0.52) 0%, rgba(252,231,243,0.16) 55%, rgba(255,255,255,0.28) 100%)",
+      "--tube-glare-right": "linear-gradient(180deg, rgba(252,231,243,0.28) 0%, rgba(244,114,182,0.08) 70%, rgba(252,231,243,0.22) 100%)",
+      "--tube-shadow": "inset 0 -10px 18px rgba(32, 6, 22, 0.48), 0 18px 34px -8px rgba(24, 4, 16, 0.62)"
+    },
+    preview: { bg: "#4a1b36", glassBg: "rgba(252, 231, 243, 0.24)", glassBorder: "rgba(249, 168, 212, 0.68)" },
+    liquids: {
+      red:    { label: "Petal",    solid: "#f43f5e", highlight: "#fecdd3", gradient: "linear-gradient(180deg, #fda4af 0%, #f43f5e 45%, #be123c 100%)" },
+      blue:   { label: "Dew",      solid: "#38bdf8", highlight: "#e0f2fe", gradient: "linear-gradient(180deg, #bae6fd 0%, #38bdf8 45%, #0284c7 100%)" },
+      yellow: { label: "Honey",    solid: "#fbbf24", highlight: "#fef3c7", gradient: "linear-gradient(180deg, #fde68a 0%, #fbbf24 45%, #b45309 100%)" },
+      green:  { label: "Matcha",   solid: "#4ade80", highlight: "#dcfce7", gradient: "linear-gradient(180deg, #86efac 0%, #4ade80 45%, #15803d 100%)" },
+      purple: { label: "Wisteria", solid: "#c084fc", highlight: "#f3e8ff", gradient: "linear-gradient(180deg, #d8b4fe 0%, #c084fc 45%, #7e22ce 100%)" },
+      orange: { label: "Peach",    solid: "#fb923c", highlight: "#ffedd5", gradient: "linear-gradient(180deg, #fdba74 0%, #fb923c 45%, #c2410c 100%)" },
+      cyan:   { label: "Mist",     solid: "#2dd4bf", highlight: "#ccfbf1", gradient: "linear-gradient(180deg, #5eead4 0%, #2dd4bf 45%, #0f766e 100%)" },
+      pink:   { label: "Sakura",   solid: "#ec4899", highlight: "#fce7f3", gradient: "linear-gradient(180deg, #f9a8d4 0%, #ec4899 45%, #9d174d 100%)" },
+      lime:   { label: "Sprout",   solid: "#a3e635", highlight: "#ecfccb", gradient: "linear-gradient(180deg, #bef264 0%, #a3e635 45%, #4d7c0f 100%)" },
+      brown:  { label: "Berry",    solid: "#9f1239", highlight: "#fda4af", gradient: "linear-gradient(180deg, #e11d48 0%, #9f1239 45%, #4c0519 100%)" }
+    }
+  },
+  cyber: {
+    id: "cyber",
+    name: "Cyberpunk",
+    shopPrice: 1500,
+    currency: "coins",
+    description: "Hot magenta & electric cyan future-lab glassware.",
+    vars: {
+      "--bg-primary": "#0b0718",
+      "--bg-body": "radial-gradient(ellipse 80% 50% at 18% 0%, rgba(236, 72, 153, 0.28) 0%, transparent 56%), radial-gradient(ellipse 75% 48% at 82% 8%, rgba(6, 182, 212, 0.24) 0%, transparent 56%), #0b0718",
+      "--bg-surface": "rgba(22, 12, 42, 0.84)",
+      "--bg-elevated": "rgba(34, 18, 62, 0.90)",
+      "--bg-glass-card": "linear-gradient(165deg, rgba(236, 72, 153, 0.10) 0%, rgba(6, 182, 212, 0.05) 100%)",
+      "--card-highlight-top": "inset 0 1px 0 rgba(249, 168, 212, 0.24)",
+      "--card-shadow": "0 18px 44px -12px rgba(0, 0, 0, 0.78)",
+      "--card-shadow-hover": "0 24px 52px -12px rgba(236, 72, 153, 0.26)",
+      "--border-subtle": "rgba(236, 72, 153, 0.28)",
+      "--border-strong": "rgba(34, 211, 238, 0.56)",
+      "--text-primary": "#fdf4ff",
+      "--text-secondary": "#fbcfe8",
+      "--text-muted": "#a5f3fc",
+      "--accent": "#f43f5e",
+      "--accent-hover": "#fb7185",
+      "--accent-ink": "#ffffff",
+      "--accent-soft-bg": "rgba(244, 63, 94, 0.16)",
+      "--accent-soft-border": "rgba(244, 63, 94, 0.68)",
+      "--accent-card-bg": "rgba(244, 63, 94, 0.10)",
+      "--accent-glow": "rgba(236, 72, 153, 0.40)",
+      "--accent-ring": "rgba(34, 211, 238, 0.45)",
+      "--modal-backdrop": "rgba(8, 4, 18, 0.80)",
+      "--tube-glass-bg": "linear-gradient(90deg, rgba(244, 63, 94, 0.22) 0%, rgba(168, 85, 247, 0.06) 50%, rgba(34, 211, 238, 0.20) 100%)",
+      "--tube-glass-border": "rgba(244, 114, 182, 0.50)",
+      "--tube-glass-border-hover": "rgba(34, 211, 238, 0.86)",
+      "--tube-rim-border": "rgba(34, 211, 238, 0.68)",
+      "--tube-rim-bg": "linear-gradient(180deg, rgba(244, 114, 182, 0.30) 0%, rgba(34, 211, 238, 0.14) 100%)",
+      "--tube-glare-left": "linear-gradient(180deg, rgba(255,255,255,0.48) 0%, rgba(244,114,182,0.16) 55%, rgba(34,211,238,0.28) 100%)",
+      "--tube-glare-right": "linear-gradient(180deg, rgba(34,211,238,0.32) 0%, rgba(244,114,182,0.10) 70%, rgba(34,211,238,0.24) 100%)",
+      "--tube-shadow": "inset 0 -10px 18px rgba(4, 2, 16, 0.64), 0 18px 36px -8px rgba(0, 0, 0, 0.78)"
+    },
+    preview: { bg: "#170b2b", glassBg: "rgba(236, 72, 153, 0.20)", glassBorder: "rgba(34, 211, 238, 0.65)" },
+    liquids: {
+      red:    { label: "Pulse",    solid: "#e11d48", highlight: "#fda4af", gradient: "linear-gradient(180deg, #fb7185 0%, #e11d48 45%, #881337 100%)" },
+      blue:   { label: "Net",      solid: "#06b6d4", highlight: "#a5f3fc", gradient: "linear-gradient(180deg, #22d3ee 0%, #06b6d4 45%, #0e7490 100%)" },
+      yellow: { label: "Surge",    solid: "#facc15", highlight: "#fef08a", gradient: "linear-gradient(180deg, #fde047 0%, #eab308 45%, #a16207 100%)" },
+      green:  { label: "Matrix",   solid: "#10b981", highlight: "#6ee7b7", gradient: "linear-gradient(180deg, #34d399 0%, #10b981 45%, #047857 100%)" },
+      purple: { label: "Synth",    solid: "#a855f7", highlight: "#e9d5ff", gradient: "linear-gradient(180deg, #c084fc 0%, #a855f7 45%, #6b21a8 100%)" },
+      orange: { label: "Flare",    solid: "#f97316", highlight: "#fed7aa", gradient: "linear-gradient(180deg, #fb923c 0%, #f97316 45%, #c2410c 100%)" },
+      cyan:   { label: "Holo",     solid: "#38bdf8", highlight: "#bae6fd", gradient: "linear-gradient(180deg, #7dd3fc 0%, #38bdf8 45%, #0369a1 100%)" },
+      pink:   { label: "Neon",     solid: "#db2777", highlight: "#f9a8d4", gradient: "linear-gradient(180deg, #f472b6 0%, #db2777 45%, #831843 100%)" },
+      lime:   { label: "Volt",     solid: "#84cc16", highlight: "#d9f99d", gradient: "linear-gradient(180deg, #bef264 0%, #84cc16 45%, #3f6212 100%)" },
+      brown:  { label: "Rust",     solid: "#b45309", highlight: "#fcd34d", gradient: "linear-gradient(180deg, #f59e0b 0%, #b45309 45%, #78350f 100%)" }
+    }
+  },
+  arctic: {
+    id: "arctic",
+    name: "Arctic Ice",
+    shopPrice: 2000,
+    currency: "coins",
+    description: "Crisp glacier blues and frosted silver-crystal vials.",
+    vars: {
+      "--bg-primary": "#061b24",
+      "--bg-body": "radial-gradient(ellipse 85% 54% at 50% -4%, rgba(165, 243, 252, 0.30) 0%, transparent 62%), linear-gradient(180deg, #0e4a5f 0%, #092e3d 50%, #051821 100%)",
+      "--bg-surface": "rgba(10, 44, 58, 0.84)",
+      "--bg-elevated": "rgba(16, 62, 80, 0.90)",
+      "--bg-glass-card": "linear-gradient(165deg, rgba(224, 242, 254, 0.14) 0%, rgba(103, 232, 249, 0.04) 100%)",
+      "--card-highlight-top": "inset 0 1px 0 rgba(236, 254, 255, 0.30)",
+      "--card-shadow": "0 18px 42px -12px rgba(2, 16, 24, 0.68)",
+      "--card-shadow-hover": "0 24px 48px -12px rgba(103, 232, 249, 0.22)",
+      "--border-subtle": "rgba(165, 243, 252, 0.28)",
+      "--border-strong": "rgba(103, 232, 249, 0.56)",
+      "--text-primary": "#f0fdfa",
+      "--text-secondary": "#ccfbf1",
+      "--text-muted": "#99f6e4",
+      "--accent": "#5eead4",
+      "--accent-hover": "#99f6e4",
+      "--accent-ink": "#042f2e",
+      "--accent-soft-bg": "rgba(94, 234, 212, 0.16)",
+      "--accent-soft-border": "rgba(94, 234, 212, 0.68)",
+      "--accent-card-bg": "rgba(94, 234, 212, 0.09)",
+      "--accent-glow": "rgba(103, 232, 249, 0.36)",
+      "--accent-ring": "rgba(103, 232, 249, 0.44)",
+      "--modal-backdrop": "rgba(4, 18, 26, 0.78)",
+      "--tube-glass-bg": "linear-gradient(90deg, rgba(236, 254, 255, 0.28) 0%, rgba(165, 243, 252, 0.08) 50%, rgba(207, 250, 254, 0.22) 100%)",
+      "--tube-glass-border": "rgba(207, 250, 254, 0.60)",
+      "--tube-glass-border-hover": "rgba(255, 255, 255, 0.90)",
+      "--tube-rim-border": "rgba(207, 250, 254, 0.72)",
+      "--tube-rim-bg": "linear-gradient(180deg, rgba(236, 254, 255, 0.38) 0%, rgba(103, 232, 249, 0.14) 100%)",
+      "--tube-glare-left": "linear-gradient(180deg, rgba(255,255,255,0.58) 0%, rgba(207,250,254,0.18) 55%, rgba(255,255,255,0.32) 100%)",
+      "--tube-glare-right": "linear-gradient(180deg, rgba(236,254,255,0.32) 0%, rgba(103,232,249,0.08) 70%, rgba(236,254,255,0.22) 100%)",
+      "--tube-shadow": "inset 0 -10px 18px rgba(4, 22, 32, 0.50), 0 18px 34px -8px rgba(2, 16, 24, 0.64)"
+    },
+    preview: { bg: "#0c3a4c", glassBg: "rgba(207, 250, 254, 0.24)", glassBorder: "rgba(165, 243, 252, 0.68)" },
+    liquids: {
+      red:    { label: "Frost",    solid: "#94a3b8", highlight: "#f1f5f9", gradient: "linear-gradient(180deg, #cbd5e1 0%, #94a3b8 45%, #475569 100%)" },
+      blue:   { label: "Glacier",  solid: "#0284c7", highlight: "#bae6fd", gradient: "linear-gradient(180deg, #38bdf8 0%, #0284c7 45%, #075985 100%)" },
+      yellow: { label: "Ice Gold", solid: "#fde047", highlight: "#fef9c3", gradient: "linear-gradient(180deg, #fef08a 0%, #eab308 45%, #a16207 100%)" },
+      green:  { label: "Tundra",   solid: "#0d9488", highlight: "#99f6e4", gradient: "linear-gradient(180deg, #2dd4bf 0%, #0d9488 45%, #115e59 100%)" },
+      purple: { label: "Aurora",   solid: "#6366f1", highlight: "#c7d2fe", gradient: "linear-gradient(180deg, #818cf8 0%, #6366f1 45%, #3730a3 100%)" },
+      orange: { label: "Amber",    solid: "#f97316", highlight: "#fed7aa", gradient: "linear-gradient(180deg, #fb923c 0%, #f97316 45%, #9a3412 100%)" },
+      cyan:   { label: "Crystal",  solid: "#06b6d4", highlight: "#cffafe", gradient: "linear-gradient(180deg, #67e8f9 0%, #06b6d4 45%, #155e75 100%)" },
+      pink:   { label: "Polar",    solid: "#fb7185", highlight: "#ffe4e6", gradient: "linear-gradient(180deg, #fda4af 0%, #fb7185 45%, #be123c 100%)" },
+      lime:   { label: "Mint Ice", solid: "#34d399", highlight: "#d1fae5", gradient: "linear-gradient(180deg, #6ee7b7 0%, #34d399 45%, #047857 100%)" },
+      brown:  { label: "Slate",    solid: "#64748b", highlight: "#cbd5e1", gradient: "linear-gradient(180deg, #94a3b8 0%, #64748b 45%, #334155 100%)" }
+    }
+  },
+  galaxy: {
+    id: "galaxy",
+    name: "Galaxy",
+    shopPrice: 100,
+    currency: "gems",
+    description: "Deep cosmic nebula with iridescent violet starlight.",
+    vars: {
+      "--bg-primary": "#090418",
+      "--bg-body": "radial-gradient(ellipse 85% 56% at 50% -6%, rgba(168, 85, 247, 0.34) 0%, transparent 62%), radial-gradient(circle at 80% 82%, rgba(99, 102, 241, 0.22) 0%, transparent 48%), linear-gradient(180deg, #24104d 0%, #12082c 52%, #070314 100%)",
+      "--bg-surface": "rgba(32, 14, 68, 0.84)",
+      "--bg-elevated": "rgba(46, 20, 94, 0.90)",
+      "--bg-glass-card": "linear-gradient(165deg, rgba(216, 180, 254, 0.14) 0%, rgba(139, 92, 246, 0.04) 100%)",
+      "--card-highlight-top": "inset 0 1px 0 rgba(233, 213, 255, 0.28)",
+      "--card-shadow": "0 18px 44px -12px rgba(4, 0, 16, 0.76)",
+      "--card-shadow-hover": "0 24px 52px -12px rgba(168, 85, 247, 0.28)",
+      "--border-subtle": "rgba(192, 132, 252, 0.30)",
+      "--border-strong": "rgba(216, 180, 254, 0.58)",
+      "--text-primary": "#faf5ff",
+      "--text-secondary": "#e9d5ff",
+      "--text-muted": "#c084fc",
+      "--accent": "#c084fc",
+      "--accent-hover": "#d8b4fe",
+      "--accent-ink": "#2e1065",
+      "--accent-soft-bg": "rgba(192, 132, 252, 0.18)",
+      "--accent-soft-border": "rgba(192, 132, 252, 0.68)",
+      "--accent-card-bg": "rgba(192, 132, 252, 0.10)",
+      "--accent-glow": "rgba(168, 85, 247, 0.40)",
+      "--accent-ring": "rgba(192, 132, 252, 0.46)",
+      "--modal-backdrop": "rgba(8, 2, 22, 0.80)",
+      "--tube-glass-bg": "linear-gradient(90deg, rgba(216, 180, 254, 0.24) 0%, rgba(139, 92, 246, 0.06) 50%, rgba(192, 132, 252, 0.20) 100%)",
+      "--tube-glass-border": "rgba(216, 180, 254, 0.52)",
+      "--tube-glass-border-hover": "rgba(243, 232, 255, 0.86)",
+      "--tube-rim-border": "rgba(216, 180, 254, 0.68)",
+      "--tube-rim-bg": "linear-gradient(180deg, rgba(233, 213, 255, 0.34) 0%, rgba(139, 92, 246, 0.14) 100%)",
+      "--tube-glare-left": "linear-gradient(180deg, rgba(255,255,255,0.52) 0%, rgba(216,180,254,0.16) 55%, rgba(255,255,255,0.28) 100%)",
+      "--tube-glare-right": "linear-gradient(180deg, rgba(216,180,254,0.30) 0%, rgba(139,92,246,0.08) 70%, rgba(216,180,254,0.22) 100%)",
+      "--tube-shadow": "inset 0 -10px 18px rgba(8, 2, 24, 0.60), 0 18px 36px -8px rgba(4, 0, 16, 0.72)"
+    },
+    preview: { bg: "#221046", glassBg: "rgba(216, 180, 254, 0.22)", glassBorder: "rgba(192, 132, 252, 0.68)" },
+    liquids: {
+      red:    { label: "Nebula",   solid: "#a855f7", highlight: "#f3e8ff", gradient: "linear-gradient(180deg, #c084fc 0%, #9333ea 45%, #581c87 100%)" },
+      blue:   { label: "Deep Sky", solid: "#6366f1", highlight: "#e0e7ff", gradient: "linear-gradient(180deg, #818cf8 0%, #4f46e5 45%, #312e81 100%)" },
+      yellow: { label: "Starlight",solid: "#fde047", highlight: "#fef9c3", gradient: "linear-gradient(180deg, #fef08a 0%, #facc15 45%, #a16207 100%)" },
+      green:  { label: "Comet",    solid: "#2dd4bf", highlight: "#ccfbf1", gradient: "linear-gradient(180deg, #5eead4 0%, #0d9488 45%, #134e4a 100%)" },
+      purple: { label: "Void",     solid: "#7e22ce", highlight: "#d8b4fe", gradient: "linear-gradient(180deg, #9333ea 0%, #6b21a8 45%, #3b0764 100%)" },
+      orange: { label: "Supernova",solid: "#fb923c", highlight: "#ffedd5", gradient: "linear-gradient(180deg, #fdba74 0%, #f97316 45%, #9a3412 100%)" },
+      cyan:   { label: "Pulsar",   solid: "#38bdf8", highlight: "#e0f2fe", gradient: "linear-gradient(180deg, #7dd3fc 0%, #0284c7 45%, #0c4a6e 100%)" },
+      pink:   { label: "Quasar",   solid: "#e879f9", highlight: "#fae8ff", gradient: "linear-gradient(180deg, #f0abfc 0%, #c026d3 45%, #701a75 100%)" },
+      lime:   { label: "Nova",     solid: "#a3e635", highlight: "#ecfccb", gradient: "linear-gradient(180deg, #bef264 0%, #65a30d 45%, #365314 100%)" },
+      brown:  { label: "Meteor",   solid: "#d97706", highlight: "#fde68a", gradient: "linear-gradient(180deg, #f59e0b 0%, #b45309 45%, #78350f 100%)" }
+    }
   }
 };
-const THEME_ORDER = ["classic", "ocean", "sunset", "neon", "aurora", "royal"];
+const THEME_ORDER = ["classic", "ocean", "sunset", "neon", "aurora", "royal", "cherry", "cyber", "arctic", "galaxy"];
+const SHOP_THEME_PRICES = {
+  aurora: { price: 350, currency: "coins" },
+  royal:  { price: 500, currency: "coins" },
+  cherry: { price: 500, currency: "coins" },
+  cyber:  { price: 1500, currency: "coins" },
+  arctic: { price: 2000, currency: "coins" },
+  galaxy: { price: 100, currency: "gems" }
+};
+const TUBE_DESIGNS = [
+  { id: "classic", name: "Classic Glass", price: 0, currency: "coins", cls: "" },
+  { id: "gold",    name: "Royal Gold Rim", price: 400, currency: "coins", cls: "shop-mini-vial--gold" },
+  { id: "crystal", name: "Crystal Hex", price: 900, currency: "coins", cls: "shop-mini-vial--crystal" },
+  { id: "neon",    name: "Neon Edge", price: 45, currency: "gems", cls: "shop-mini-vial--neon" }
+];
+const STAGE_BGS = [
+  { id: "aurora",   name: "Playful Aurora", price: 0, currency: "coins", grad: "linear-gradient(135deg,#2563eb,#7c3aed)" },
+  { id: "twilight", name: "Starry Twilight", price: 350, currency: "coins", grad: "linear-gradient(135deg,#1e1b4b,#312e81)" },
+  { id: "forest",   name: "Enchanted Forest", price: 700, currency: "coins", grad: "linear-gradient(135deg,#065f46,#047857)" },
+  { id: "candy",    name: "Candy Sky", price: 40, currency: "gems", grad: "linear-gradient(135deg,#ec4899,#6366f1)" }
+];
+const BOOSTER_PACKS = [
+  { id: "hints3",    name: "+3 Free Hints", price: 150, currency: "coins", desc: "Solver help", badge: "Hints" },
+  { id: "undos3",    name: "+3 Extra Undos", price: 120, currency: "coins", desc: "Star-safe", badge: "Undos" },
+  { id: "shuffles2", name: "+2 Shuffles", price: 140, currency: "coins", desc: "Remix tubes", badge: "Shuffle" },
+  { id: "gems20",    name: "+20 Gems Pack", price: 800, currency: "coins", desc: "Premium gems", badge: "Gems" }
+];
+const AVATAR_PRESETS = [
+  { id: "alchemist", emoji: "\u{1F9D9}" },
+  { id: "owl",       emoji: "\u{1F989}" },
+  { id: "fox",       emoji: "\u{1F98A}" },
+  { id: "dragon",    emoji: "\u{1F409}" },
+  { id: "potion",    emoji: "\u{1F9EA}" },
+  { id: "crown",     emoji: "\u{1F451}" }
+];
+const MAX_DAILY_ADS = 5;
 const ThemeStore = {
   load() {
     try {
@@ -3244,15 +3867,29 @@ const RetentionStore = {
       claimCount: 0,
       bonusHints: 0,
       bonusUndos: 0,
-      coins: 0,
+      bonusShuffles: 0,
+      coins: 120,
+      gems: 20,
       unlockedThemes: [...BASE_UNLOCKED_THEMES],
+      ownedTubes: ["classic"],
+      ownedBackgrounds: ["aurora"],
+      equippedTube: "classic",
+      equippedBackground: "aurora",
+      dailyAdDateKey: "",
+      dailyAdCount: 0,
+      bestTimeMs: 0,
+      dailyDateKey: "",
+      dailyScore: 0,
+      displayName: "Alchemist",
+      avatarId: "alchemist",
       achievements: {},
       stats: {
         totalWins: 0,
         noUndoWins: 0,
         threeStarWins: 0,
         maxCombo: 0,
-        expertWins: 0
+        expertWins: 0,
+        totalPours: 0
       }
     };
   },
@@ -3266,6 +3903,12 @@ const RetentionStore = {
       const themes = Array.isArray(p.unlockedThemes)
         ? Array.from(new Set([...BASE_UNLOCKED_THEMES, ...p.unlockedThemes]))
         : [...BASE_UNLOCKED_THEMES];
+      const ownedTubes = Array.isArray(p.ownedTubes)
+        ? Array.from(new Set(["classic", ...p.ownedTubes]))
+        : ["classic"];
+      const ownedBackgrounds = Array.isArray(p.ownedBackgrounds)
+        ? Array.from(new Set(["aurora", ...p.ownedBackgrounds]))
+        : ["aurora"];
       const st = p.stats && typeof p.stats === "object" ? p.stats : {};
       return {
         lastVisitDate: typeof p.lastVisitDate === "string" ? p.lastVisitDate : null,
@@ -3276,15 +3919,29 @@ const RetentionStore = {
         claimCount: typeof p.claimCount === "number" ? Math.max(0, p.claimCount) : 0,
         bonusHints: typeof p.bonusHints === "number" ? Math.max(0, p.bonusHints) : 0,
         bonusUndos: typeof p.bonusUndos === "number" ? Math.max(0, p.bonusUndos) : 0,
-        coins: typeof p.coins === "number" ? Math.max(0, p.coins) : 0,
+        bonusShuffles: typeof p.bonusShuffles === "number" ? Math.max(0, p.bonusShuffles) : 0,
+        coins: typeof p.coins === "number" ? Math.max(0, p.coins) : base.coins,
+        gems: typeof p.gems === "number" ? Math.max(0, p.gems) : base.gems,
         unlockedThemes: themes,
+        ownedTubes,
+        ownedBackgrounds,
+        equippedTube: typeof p.equippedTube === "string" && ownedTubes.includes(p.equippedTube) ? p.equippedTube : "classic",
+        equippedBackground: typeof p.equippedBackground === "string" && ownedBackgrounds.includes(p.equippedBackground) ? p.equippedBackground : "aurora",
+        dailyAdDateKey: typeof p.dailyAdDateKey === "string" ? p.dailyAdDateKey : "",
+        dailyAdCount: typeof p.dailyAdCount === "number" ? Math.max(0, p.dailyAdCount) : 0,
+        bestTimeMs: typeof p.bestTimeMs === "number" ? Math.max(0, p.bestTimeMs) : 0,
+        dailyDateKey: typeof p.dailyDateKey === "string" ? p.dailyDateKey : "",
+        dailyScore: typeof p.dailyScore === "number" ? Math.max(0, p.dailyScore) : 0,
+        displayName: typeof p.displayName === "string" && p.displayName.trim() ? p.displayName.trim().slice(0, 24) : "Alchemist",
+        avatarId: typeof p.avatarId === "string" && p.avatarId.trim() ? p.avatarId.trim().slice(0, 24) : "alchemist",
         achievements: p.achievements && typeof p.achievements === "object" ? p.achievements : {},
         stats: {
           totalWins: typeof st.totalWins === "number" ? Math.max(0, st.totalWins) : 0,
           noUndoWins: typeof st.noUndoWins === "number" ? Math.max(0, st.noUndoWins) : 0,
           threeStarWins: typeof st.threeStarWins === "number" ? Math.max(0, st.threeStarWins) : 0,
           maxCombo: typeof st.maxCombo === "number" ? Math.max(0, st.maxCombo) : 0,
-          expertWins: typeof st.expertWins === "number" ? Math.max(0, st.expertWins) : 0
+          expertWins: typeof st.expertWins === "number" ? Math.max(0, st.expertWins) : 0,
+          totalPours: typeof st.totalPours === "number" ? Math.max(0, st.totalPours) : 0
         }
       };
     } catch (_) {
@@ -3330,26 +3987,26 @@ const RetentionStore = {
     const hasRoyal = unlockedThemes && unlockedThemes.includes("royal");
     switch (slotIndex % 7) {
       case 0:
-        return { daySlot: 1, kind: "hints", hints: scale(2), undos: 0, themeId: null, title: `+${scale(2)} Free Hints`, subtitle: mult > 1 ? "Streak Boost" : "Solver Power" };
+        return { daySlot: 1, kind: "hints", hints: scale(2), undos: 0, coins: scale(40), gems: 2, themeId: null, title: `+${scale(40)} \u2605, +2 \uD83D\uDC8E & ${scale(2)} Hints`, subtitle: mult > 1 ? "Streak Boost" : "Starter Chest" };
       case 1:
-        return { daySlot: 2, kind: "undos", hints: 0, undos: scale(3), themeId: null, title: `+${scale(3)} Extra Undos`, subtitle: "Star-Safe Moves" };
+        return { daySlot: 2, kind: "undos", hints: 0, undos: scale(3), coins: scale(60), gems: 3, themeId: null, title: `+${scale(60)} \u2605, +3 \uD83D\uDC8E & ${scale(3)} Undos`, subtitle: "Star-Safe Moves" };
       case 2:
         if (!hasAurora) {
-          return { daySlot: 3, kind: "theme", hints: 0, undos: 0, themeId: "aurora", title: "Aurora Jade Theme", subtitle: "Cosmetic Unlock" };
+          return { daySlot: 3, kind: "theme", hints: 0, undos: 0, coins: scale(80), gems: 5, themeId: "aurora", title: "Aurora Jade + 80 \u2605 & 5 \uD83D\uDC8E", subtitle: "Cosmetic Unlock" };
         }
-        return { daySlot: 3, kind: "hints", hints: scale(4), undos: 0, themeId: null, title: `+${scale(4)} Free Hints`, subtitle: "Theme Bonus" };
+        return { daySlot: 3, kind: "hints", hints: scale(4), undos: 0, coins: scale(90), gems: 5, themeId: null, title: `+${scale(90)} \u2605, +5 \uD83D\uDC8E & ${scale(4)} Hints`, subtitle: "Theme Bonus" };
       case 3:
-        return { daySlot: 4, kind: "hints", hints: scale(3), undos: 0, themeId: null, title: `+${scale(3)} Free Hints`, subtitle: "Hard Level Aid" };
+        return { daySlot: 4, kind: "hints", hints: scale(3), undos: 0, coins: scale(100), gems: 6, themeId: null, title: `+${scale(100)} \u2605, +6 \uD83D\uDC8E & ${scale(3)} Hints`, subtitle: "Hard Level Aid" };
       case 4:
-        return { daySlot: 5, kind: "undos", hints: 0, undos: scale(4), themeId: null, title: `+${scale(4)} Extra Undos`, subtitle: "Star-Safe Moves" };
+        return { daySlot: 5, kind: "undos", hints: 0, undos: scale(4), coins: scale(125), gems: 8, themeId: null, title: `+${scale(125)} \u2605, +8 \uD83D\uDC8E & ${scale(4)} Undos`, subtitle: "Star-Safe Moves" };
       case 5:
-        return { daySlot: 6, kind: "combo", hints: scale(3), undos: scale(3), themeId: null, title: `+${scale(3)} Hints & ${scale(3)} Undos`, subtitle: "Dual Supply" };
+        return { daySlot: 6, kind: "combo", hints: scale(3), undos: scale(3), coins: scale(160), gems: 10, themeId: null, title: `+${scale(160)} \u2605, +10 \uD83D\uDC8E & Supply`, subtitle: "Dual Supply" };
       case 6:
       default:
         if (!hasRoyal) {
-          return { daySlot: 7, kind: "milestone", hints: scale(5), undos: scale(5), themeId: "royal", title: "Royal Velvet + 5 Hints & 5 Undos", subtitle: "Day 7 Grand Milestone" };
+          return { daySlot: 7, kind: "milestone", hints: scale(5), undos: scale(5), coins: scale(300), gems: 25, themeId: "royal", title: "Royal Velvet + 300 \u2605 & 25 \uD83D\uDC8E", subtitle: "Day 7 Grand Chest" };
         }
-        return { daySlot: 7, kind: "milestone", hints: scale(6), undos: scale(6), themeId: null, title: `+${scale(6)} Hints & +${scale(6)} Undos`, subtitle: "Day 7 Grand Milestone" };
+        return { daySlot: 7, kind: "milestone", hints: scale(6), undos: scale(6), coins: scale(350), gems: 30, themeId: null, title: `+${scale(350)} \u2605, +30 \uD83D\uDC8E & Boosts`, subtitle: "Day 7 Grand Chest" };
     }
   },
   claimTodayReward(data, todayKey) {
@@ -3360,6 +4017,8 @@ const RetentionStore = {
     const reward = this.getRewardSlotSpec(slotIndex, data.loginStreak || 1, data.unlockedThemes);
     data.bonusHints = (data.bonusHints || 0) + reward.hints;
     data.bonusUndos = (data.bonusUndos || 0) + reward.undos;
+    data.coins = (data.coins || 0) + (reward.coins || 0);
+    data.gems = (data.gems || 0) + (reward.gems || 0);
     let unlockedNewTheme = null;
     if (reward.themeId && !data.unlockedThemes.includes(reward.themeId)) {
       data.unlockedThemes.push(reward.themeId);
@@ -4890,11 +5549,18 @@ const state = {
   themeId: RetentionStore.isThemeUnlocked(retention, _savedThemeId) ? _savedThemeId : "classic",
   hintsEnabled: SettingsStore.loadHintsEnabled(),
   mode: "CAMPAIGN", // "CAMPAIGN" | "ENDLESS" | "DAILY" | "TIME_ATTACK" | "LIMITED_MOVES" | "ZEN"
-  view: "SPLASH",   // "SPLASH" | "HOME" | "PLAY" | "LEVEL_SELECT" | "SETTINGS" | "ACHIEVEMENTS"
+  view: "SPLASH",   // "SPLASH" | "HOME" | "PLAY" | "LEVEL_SELECT" | "SETTINGS" | "ACHIEVEMENTS" | "SHOP" | "LEADERBOARD"
   achievementsBackView: "HOME",
   settingsBackView: "HOME",
   levelsBackView: "HOME",
   playBackView: "HOME",
+  shopBackView: "HOME",
+  leaderboardBackView: "HOME",
+  lbActiveTab: "levels",
+  winAdDoubled: false,
+  rewardedAdContext: null,
+  rewardedAdTimer: null,
+  rewardedAdLeft: 0,
   splashPhase: "STUDIO", // "STUDIO" | "LOADING" | "DONE"
   splashDismissed: false,
   openHomeSheet: null,   // "modes" | "daily" | null
@@ -5196,11 +5862,15 @@ function scheduleRaf(fn) {
   return id;
 }
 function isAnyModalOpen() {
+  const acct = document.getElementById("account-modal");
+  const ad = document.getElementById("rewarded-ad-modal");
   return (
     dom.winModal.classList.contains("is-open") ||
     dom.failModal.classList.contains("is-open") ||
     dom.themeModal.classList.contains("is-open") ||
-    dom.dailyRewardsModal.classList.contains("is-open")
+    dom.dailyRewardsModal.classList.contains("is-open") ||
+    Boolean(acct && acct.classList.contains("is-open")) ||
+    Boolean(ad && ad.classList.contains("is-open"))
   );
 }
 function syncModalBodyClass() {
@@ -5675,6 +6345,7 @@ function evaluateAchievements(shouldNotify = true) {
   }
   if (unlockedNow.length > 0) {
     RetentionStore.save(retention);
+    if (typeof scheduleCloudSync === "function") scheduleCloudSync(false);
     if (shouldNotify) {
       unlockedNow.forEach((def) => enqueueAchievementToast(def));
     }
@@ -5813,6 +6484,7 @@ function claimDailyLoginReward(triggerEl) {
   dom.rewardClaimBanner.textContent = `Claimed: ${result.title}!${themeNote}`;
   dom.rewardClaimBanner.classList.remove("is-hidden");
   evaluateAchievements(true);
+  if (typeof scheduleCloudSync === "function") scheduleCloudSync(false);
   if (state.view === "HOME") {
     renderHomeScreen();
   } else if (state.view === "SETTINGS") {
@@ -5904,6 +6576,14 @@ function renderHomeScreen() {
   dom.homeHighestValue.textContent = `Level ${highestDisplay}`;
   dom.homeCompletedValue.textContent = `${completedCount} Solved`;
   dom.homeStarsValue.textContent = String(totalStars);
+  const homeCoinsEl = document.getElementById("home-coins-value");
+  const homeGemsEl = document.getElementById("home-gems-value");
+  if (homeCoinsEl) homeCoinsEl.textContent = String(retention.coins || 0);
+  if (homeGemsEl) homeGemsEl.textContent = String(retention.gems || 0);
+  const avatarDot = document.getElementById("home-avatar-dot");
+  if (avatarDot && window.CloudGameAPI) {
+    avatarDot.classList.toggle("is-online", window.CloudGameAPI.getAuthState().signedIn);
+  }
   dom.homePlayLabel.textContent = `Level ${resumeIndex + 1}`;
   dom.homePlaySub.textContent = `${resumeSpec.difficulty} · ${resumeSpec.numColors} Colors · ${resumeName}`;
   const timeSolved = progress.timeAttackSolved || 0;
@@ -6032,7 +6712,9 @@ function setView(viewName) {
   const isSelect = viewName === "LEVEL_SELECT";
   const isSettings = viewName === "SETTINGS";
   const isAchievements = viewName === "ACHIEVEMENTS";
-  const isMenu = isSelect || isSettings || isAchievements;
+  const isShop = viewName === "SHOP";
+  const isLeaderboard = viewName === "LEADERBOARD";
+  const isMenu = isSelect || isSettings || isAchievements || isShop || isLeaderboard;
   const showFooter = isPlay || isSelect;
   dom.hudFooter.classList.toggle("is-hidden", !showFooter);
   dom.homeScreen.classList.toggle("is-hidden", !isHome);
@@ -6040,6 +6722,10 @@ function setView(viewName) {
   dom.levelSelectScreen.classList.toggle("is-hidden", !isSelect);
   dom.settingsScreen.classList.toggle("is-hidden", !isSettings);
   dom.achievementsScreen.classList.toggle("is-hidden", !isAchievements);
+  const shopEl = document.getElementById("shop-screen");
+  const lbEl = document.getElementById("leaderboard-screen");
+  if (shopEl) shopEl.classList.toggle("is-hidden", !isShop);
+  if (lbEl) lbEl.classList.toggle("is-hidden", !isLeaderboard);
   document.body.classList.toggle("is-non-play", !isPlay);
   document.body.classList.toggle("is-home", isHome);
   document.body.classList.toggle("is-play", isPlay);
@@ -6054,8 +6740,13 @@ function setView(viewName) {
     renderLevelSelect();
   } else if (isSettings) {
     renderSettingsScreen();
+    if (typeof updateAccountSummaryUI === "function") updateAccountSummaryUI();
   } else if (isAchievements) {
     renderAchievementsScreen();
+  } else if (isShop) {
+    if (typeof renderShopScreen === "function") renderShopScreen();
+  } else if (isLeaderboard) {
+    if (typeof renderLeaderboardScreen === "function") renderLeaderboardScreen(state.lbActiveTab);
   }
   updateControlsDisabled();
 }
@@ -6308,6 +6999,13 @@ function triggerChallengeFail(reason) {
     dom.failTitle.textContent = "Out of Moves!";
     dom.failSubtitle.textContent = `You reached the ${state.maxMovesLimit}-move cap on Limited Moves #${state.limitedRound}. Plan every pour carefully!`;
     setStatus(`Out of moves (${state.maxMovesLimit}/${state.maxMovesLimit})! Tap Retry Challenge to try again.`, true);
+  }
+  const failAdBtn = document.getElementById("fail-ad-btn");
+  if (failAdBtn) {
+    const adsLeft = typeof getRemainingDailyAds === "function" ? getRemainingDailyAds() : 0;
+    failAdBtn.classList.toggle("is-hidden", adsLeft <= 0);
+    failAdBtn.disabled = adsLeft <= 0;
+    failAdBtn.textContent = reason === "TIME" ? "\u25B6 +15s Time · Ad" : "\u25B6 +5 Moves · Ad";
   }
   dom.failModal.classList.add("is-open");
   syncModalBodyClass();
@@ -7016,18 +7714,34 @@ function finishPourCommit(toIndex, destWasEmpty = true) {
       retention.stats.expertWins = (retention.stats.expertWins || 0) + 1;
     }
     const coinsAwarded = state.mode === "DAILY"
-      ? 20
+      ? 35
       : state.mode === "ZEN"
-        ? 5
+        ? 8
         : earnedStars === 3
-          ? 15
-          : 10;
+          ? 25
+          : 15;
+    const gemsAwarded = state.mode === "DAILY" ? 3 : earnedStars === 3 ? 1 : 0;
     state.lastCoinsEarned = coinsAwarded;
+    state.winAdDoubled = false;
     retention.coins = (retention.coins || 0) + coinsAwarded;
+    retention.gems = (retention.gems || 0) + gemsAwarded;
+    const solveMs = Math.max(0, Math.round(state.activeSolveMs || 0));
+    if (solveMs > 1000 && (!retention.bestTimeMs || solveMs < retention.bestTimeMs)) {
+      retention.bestTimeMs = solveMs;
+    }
+    if (state.mode === "DAILY") {
+      const todayKey = getTodayDateKey();
+      const score = Math.max(100, 1200 - state.moves * 15 - state.hintsUsedThisRound * 60 + earnedStars * 150);
+      if (retention.dailyDateKey !== todayKey || score > (retention.dailyScore || 0)) {
+        retention.dailyDateKey = todayKey;
+        retention.dailyScore = score;
+      }
+    }
     RetentionStore.save(retention);
     render();
     onLevelComplete();
     evaluateAchievements(true);
+    if (typeof scheduleCloudSync === "function") scheduleCloudSync(false);
     return;
   }
   if (state.mode === "LIMITED_MOVES" && state.moves >= state.maxMovesLimit) {
@@ -7147,7 +7861,11 @@ function requestHint() {
   const totalHintsAvailable = state.hintsRemaining + (retention.bonusHints || 0);
   if (totalHintsAvailable <= 0) {
     SoundFX.invalid();
-    setStatus("No hints left! Claim Daily Login Rewards on Home or use Undo / Restart.", true);
+    if (typeof openRewardedAdModal === "function" && getRemainingDailyAds() > 0) {
+      openRewardedAdModal("hint", "Watch a short preview to earn +1 Free Hint right now.");
+      return;
+    }
+    setStatus("No hints left! Open Shop or claim Daily Rewards for bonus hints.", true);
     return;
   }
   const solution = findNextMoveBFS(state.tubes);
@@ -7290,6 +8008,19 @@ function onLevelComplete() {
     if (dom.winHeroOutline) dom.winHeroOutline.textContent = heroWord;
     if (dom.winHeroText) dom.winHeroText.textContent = heroWord;
     if (dom.modalNextCoins) dom.modalNextCoins.textContent = String(state.lastCoinsEarned || 10);
+    const winAdDoubleBtn = document.getElementById("win-ad-double-btn");
+    if (winAdDoubleBtn) {
+      const adsLeft = typeof getRemainingDailyAds === "function" ? getRemainingDailyAds() : 0;
+      winAdDoubleBtn.classList.toggle("is-hidden", isZen);
+      winAdDoubleBtn.disabled = Boolean(state.winAdDoubled) || adsLeft <= 0;
+      if (state.winAdDoubled) {
+        winAdDoubleBtn.textContent = "\u2713 Doubled!";
+      } else if (adsLeft <= 0) {
+        winAdDoubleBtn.textContent = "Daily Ad Limit Reached";
+      } else {
+        winAdDoubleBtn.textContent = "\u25B6 Double Coins (\u00D72) \u00B7 Watch Ad";
+      }
+    }
 
     if (isZen) {
       dom.winTitle.textContent = "Mind Cleared";
@@ -8068,7 +8799,11 @@ if (dom.homeAvatarBtn) {
   dom.homeAvatarBtn.addEventListener("click", () => {
     if (state.isBusy) return;
     SoundFX.click();
-    openSettingsScreen("HOME");
+    if (typeof openAccountModal === "function") {
+      openAccountModal();
+    } else {
+      openSettingsScreen("HOME");
+    }
   });
 }
 if (dom.homeStarsPill) {
@@ -8597,6 +9332,16 @@ window.addEventListener("keydown", (event) => {
     return;
   }
   if (event.key === "Escape") {
+    const adModal = document.getElementById("rewarded-ad-modal");
+    const acctModal = document.getElementById("account-modal");
+    if (adModal && adModal.classList.contains("is-open")) {
+      closeRewardedAdModal();
+      return;
+    }
+    if (acctModal && acctModal.classList.contains("is-open")) {
+      closeAccountModal();
+      return;
+    }
     if (dom.dailyRewardsModal.classList.contains("is-open")) {
       closeDailyRewardsModal();
       return;
@@ -8611,6 +9356,14 @@ window.addEventListener("keydown", (event) => {
     }
     if (state.view === "HOME" && state.openHomeSheet) {
       setHomeSheet(null);
+      return;
+    }
+    if (state.view === "SHOP") {
+      setView(state.shopBackView || "HOME");
+      return;
+    }
+    if (state.view === "LEADERBOARD") {
+      setView(state.leaderboardBackView || "HOME");
       return;
     }
     if (state.view === "ACHIEVEMENTS") {
@@ -8715,9 +9468,834 @@ applyTheme(state.themeId, false);
 loadLevel(state.levelIndex);
 evaluateAchievements(false);
 document.body.classList.add("is-non-play");
+/* =======================================================================
+   13. COMMERCIAL SUITE: SHOP, TUBE DESIGNS, STAGE BGS, REWARDED ADS,
+       PLAYER ACCOUNTS, CLOUD SYNC & GLOBAL LEADERBOARD
+   ======================================================================= */
+function applyCosmetics() {
+  document.body.dataset.tubeDesign = retention.equippedTube || "classic";
+  document.body.dataset.stageBg = retention.equippedBackground || "aurora";
+}
+function getAvatarEmoji(avatarId) {
+  const found = AVATAR_PRESETS.find((a) => a.id === avatarId);
+  return found ? found.emoji : "\u{1F9D9}";
+}
+function getDailyAdCount() {
+  const todayKey = getTodayDateKey();
+  if (retention.dailyAdDateKey !== todayKey) {
+    retention.dailyAdDateKey = todayKey;
+    retention.dailyAdCount = 0;
+  }
+  return retention.dailyAdCount || 0;
+}
+function getRemainingDailyAds() {
+  return Math.max(0, MAX_DAILY_ADS - getDailyAdCount());
+}
+function recordDailyAdWatched() {
+  const todayKey = getTodayDateKey();
+  if (retention.dailyAdDateKey !== todayKey) {
+    retention.dailyAdDateKey = todayKey;
+    retention.dailyAdCount = 0;
+  }
+  retention.dailyAdCount = (retention.dailyAdCount || 0) + 1;
+  RetentionStore.save(retention);
+}
+function formatDurationShort(ms) {
+  if (!ms || ms <= 0) return "--";
+  const secs = Math.max(1, Math.round(ms / 1000));
+  const m = Math.floor(secs / 60);
+  const s = secs % 60;
+  return m > 0 ? `${m}m ${String(s).padStart(2, "0")}s` : `${s}s`;
+}
+function buildCloudSnapshot() {
+  const starsMap = {};
+  Object.keys(progress.completed || {}).slice(0, 600).forEach((k) => {
+    const rec = progress.completed[k];
+    if (rec && typeof rec.stars === "number") starsMap[k] = rec.stars;
+  });
+  let levelStarsJson = "{}";
+  try {
+    const str = JSON.stringify(starsMap);
+    if (str.length <= 32000) levelStarsJson = str;
+  } catch (_) {
+    levelStarsJson = "{}";
+  }
+  return {
+    displayName: retention.displayName || "Alchemist",
+    avatarId: retention.avatarId || "alchemist",
+    highestLevel: Math.max(1, (progress.highestLevel || 0) + 1),
+    completedCount: Object.keys(progress.completed || {}).length,
+    totalStars: ProgressStore.getTotalStars(progress),
+    coins: Math.max(0, Math.round(retention.coins || 0)),
+    gems: Math.max(0, Math.round(retention.gems || 0)),
+    hints: Math.max(0, Math.round(retention.bonusHints || 0)),
+    undos: Math.max(0, Math.round(retention.bonusUndos || 0)),
+    shuffles: Math.max(0, Math.round(retention.bonusShuffles || 0)),
+    extraTubes: 0,
+    equippedTheme: state.themeId || "classic",
+    equippedTube: retention.equippedTube || "classic",
+    equippedBackground: retention.equippedBackground || "aurora",
+    ownedThemes: Array.from(new Set([...BASE_UNLOCKED_THEMES, ...(retention.unlockedThemes || [])])).slice(0, 30),
+    ownedTubes: Array.from(new Set(["classic", ...(retention.ownedTubes || [])])).slice(0, 20),
+    ownedBackgrounds: Array.from(new Set(["aurora", ...(retention.ownedBackgrounds || [])])).slice(0, 20),
+    unlockedAchievements: Object.keys(retention.achievements || {}).slice(0, 60),
+    loginStreak: Math.max(0, retention.loginStreak || 0),
+    lastLoginClaimDate: retention.lastClaimDate || "",
+    dailyAdDateKey: retention.dailyAdDateKey || "",
+    dailyAdCount: Math.max(0, retention.dailyAdCount || 0),
+    bestTimeMs: Math.max(0, Math.round(retention.bestTimeMs || 0)),
+    dailyDateKey: retention.dailyDateKey || "",
+    dailyScore: Math.max(0, Math.round(retention.dailyScore || 0)),
+    dailyCompletedCount: Object.keys(dailyProgress.completedDates || {}).length,
+    totalWins: Math.max(0, (retention.stats && retention.stats.totalWins) || 0),
+    totalPours: Math.max(0, (retention.stats && retention.stats.totalPours) || 0),
+    levelStarsJson
+  };
+}
+function mergeCloudProfile(cloud) {
+  if (!cloud || typeof cloud !== "object") return;
+  if (typeof cloud.displayName === "string" && cloud.displayName.trim()) {
+    retention.displayName = cloud.displayName.trim().slice(0, 24);
+  }
+  if (typeof cloud.avatarId === "string" && cloud.avatarId.trim()) {
+    retention.avatarId = cloud.avatarId.trim().slice(0, 24);
+  }
+  retention.coins = Math.max(retention.coins || 0, Number(cloud.coins) || 0);
+  retention.gems = Math.max(retention.gems || 0, Number(cloud.gems) || 0);
+  retention.bonusHints = Math.max(retention.bonusHints || 0, Number(cloud.hints) || 0);
+  retention.bonusUndos = Math.max(retention.bonusUndos || 0, Number(cloud.undos) || 0);
+  retention.bonusShuffles = Math.max(retention.bonusShuffles || 0, Number(cloud.shuffles) || 0);
+  if (Array.isArray(cloud.ownedThemes)) {
+    retention.unlockedThemes = Array.from(new Set([...BASE_UNLOCKED_THEMES, ...(retention.unlockedThemes || []), ...cloud.ownedThemes]));
+  }
+  if (Array.isArray(cloud.ownedTubes)) {
+    retention.ownedTubes = Array.from(new Set(["classic", ...(retention.ownedTubes || []), ...cloud.ownedTubes]));
+  }
+  if (Array.isArray(cloud.ownedBackgrounds)) {
+    retention.ownedBackgrounds = Array.from(new Set(["aurora", ...(retention.ownedBackgrounds || []), ...cloud.ownedBackgrounds]));
+  }
+  if (typeof cloud.equippedTube === "string" && retention.ownedTubes.includes(cloud.equippedTube)) {
+    retention.equippedTube = cloud.equippedTube;
+  }
+  if (typeof cloud.equippedBackground === "string" && retention.ownedBackgrounds.includes(cloud.equippedBackground)) {
+    retention.equippedBackground = cloud.equippedBackground;
+  }
+  if (typeof cloud.bestTimeMs === "number" && cloud.bestTimeMs > 0 && (!retention.bestTimeMs || cloud.bestTimeMs < retention.bestTimeMs)) {
+    retention.bestTimeMs = cloud.bestTimeMs;
+  }
+  if (typeof cloud.highestLevel === "number" && cloud.highestLevel - 1 > (progress.highestLevel || 0)) {
+    progress.highestLevel = cloud.highestLevel - 1;
+    ProgressStore.save(progress);
+  }
+  if (typeof cloud.levelStarsJson === "string") {
+    try {
+      const parsed = JSON.parse(cloud.levelStarsJson);
+      if (parsed && typeof parsed === "object") {
+        Object.keys(parsed).forEach((k) => {
+          const prev = progress.completed[k];
+          const stars = Number(parsed[k]) || 0;
+          if (!prev || stars > (prev.stars || 0)) {
+            progress.completed[k] = { ...(prev || {}), stars: Math.max(1, Math.min(3, stars)) };
+          }
+        });
+        ProgressStore.save(progress);
+      }
+    } catch (_) {}
+  }
+  if (Array.isArray(cloud.unlockedAchievements)) {
+    cloud.unlockedAchievements.forEach((id) => {
+      if (!retention.achievements[id]) retention.achievements[id] = { unlockedAt: Date.now() };
+    });
+  }
+  RetentionStore.save(retention);
+  applyCosmetics();
+  if (typeof cloud.equippedTheme === "string" && RetentionStore.isThemeUnlocked(retention, cloud.equippedTheme)) {
+    applyTheme(cloud.equippedTheme, true);
+  }
+  if (state.view === "HOME") renderHomeScreen();
+  if (state.view === "SHOP") renderShopScreen();
+  if (state.view === "SETTINGS") renderSettingsScreen();
+  updateAccountSummaryUI();
+}
+function scheduleCloudSync(force = false) {
+  if (!window.CloudGameAPI || !window.CloudGameAPI.getAuthState().signedIn) return Promise.resolve({ ok: false });
+  return window.CloudGameAPI.syncUp(buildCloudSnapshot(), force);
+}
+
+/* ---------- SHOP SCREEN ---------- */
+function openShopScreen(fromView = "HOME") {
+  if (state.isBusy) return;
+  state.shopBackView = fromView;
+  setView("SHOP");
+}
+function renderShopScreen() {
+  const coinsEl = document.getElementById("shop-coins-value");
+  const gemsEl = document.getElementById("shop-gems-value");
+  if (coinsEl) coinsEl.textContent = String(retention.coins || 0);
+  if (gemsEl) gemsEl.textContent = String(retention.gems || 0);
+
+  const activeTheme = getActiveTheme();
+  const heroName = document.getElementById("shop-hero-name");
+  const heroSwatches = document.getElementById("shop-hero-swatches");
+  if (heroName) heroName.textContent = activeTheme.name;
+  if (heroSwatches) {
+    const frag = document.createDocumentFragment();
+    COLOR_KEYS.slice(0, 6).forEach((k) => {
+      const sw = document.createElement("span");
+      sw.className = "shop-hero-swatch";
+      sw.style.background = activeTheme.liquids[k].gradient;
+      frag.appendChild(sw);
+    });
+    heroSwatches.replaceChildren(frag);
+  }
+
+  const adCount = getDailyAdCount();
+  const adLeft = getRemainingDailyAds();
+  const adStatus = document.getElementById("shop-ad-status");
+  const adBtn = document.getElementById("shop-watch-ad-btn");
+  if (adStatus) {
+    adStatus.textContent = adLeft > 0
+      ? `Watch a short preview to earn +50 \u2605 & +5 \uD83D\uDC8E (${adCount}/${MAX_DAILY_ADS} today)`
+      : `Daily bonus limit reached (${MAX_DAILY_ADS}/${MAX_DAILY_ADS}) \u2014 returns tomorrow!`;
+  }
+  if (adBtn) adBtn.disabled = adLeft <= 0;
+
+  // Themes Grid
+  const themesGrid = document.getElementById("shop-themes-grid");
+  const themesCount = document.getElementById("shop-themes-count");
+  let unlockedThemeCount = 0;
+  if (themesGrid) {
+    const frag = document.createDocumentFragment();
+    THEME_ORDER.forEach((id) => {
+      const th = THEMES[id];
+      const unlocked = RetentionStore.isThemeUnlocked(retention, id);
+      if (unlocked) unlockedThemeCount++;
+      const active = unlocked && state.themeId === id;
+      const pricing = SHOP_THEME_PRICES[id] || { price: 0, currency: "coins" };
+      const card = document.createElement("div");
+      card.className = "shop-item-card" + (active ? " is-equipped" : "");
+      const head = document.createElement("div");
+      head.className = "shop-item-head";
+      const nm = document.createElement("span");
+      nm.className = "shop-item-name";
+      nm.textContent = th.name;
+      head.appendChild(nm);
+      if (!unlocked && pricing.currency === "gems") {
+        const tier = document.createElement("span");
+        tier.className = "shop-item-tier";
+        tier.textContent = "\uD83D\uDC8E";
+        head.appendChild(tier);
+      }
+      const dots = document.createElement("div");
+      dots.className = "shop-dots-row";
+      COLOR_KEYS.slice(0, 6).forEach((ck) => {
+        const dot = document.createElement("span");
+        dot.className = "shop-color-dot";
+        dot.style.background = th.liquids[ck].gradient;
+        dots.appendChild(dot);
+      });
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "shop-action-btn";
+      if (active) {
+        btn.classList.add("shop-action-btn--equipped");
+        btn.textContent = "\u2713 Equipped";
+        btn.disabled = true;
+      } else if (unlocked) {
+        btn.classList.add("shop-action-btn--equip");
+        btn.textContent = "Equip";
+        btn.addEventListener("click", () => {
+          SoundFX.click();
+          applyTheme(id, true);
+          renderShopScreen();
+          scheduleCloudSync(false);
+        });
+      } else {
+        const isGems = pricing.currency === "gems";
+        btn.classList.add(isGems ? "shop-action-btn--buy-gems" : "shop-action-btn--buy-coins");
+        btn.textContent = `${pricing.price} ${isGems ? "\uD83D\uDC8E" : "\u2605"}`;
+        btn.addEventListener("click", () => {
+          const bal = isGems ? (retention.gems || 0) : (retention.coins || 0);
+          if (bal < pricing.price) {
+            SoundFX.invalid();
+            btn.textContent = `Need ${pricing.price} ${isGems ? "\uD83D\uDC8E" : "\u2605"}`;
+            setTimeout(() => renderShopScreen(), 900);
+            return;
+          }
+          if (isGems) retention.gems -= pricing.price;
+          else retention.coins -= pricing.price;
+          if (!retention.unlockedThemes.includes(id)) retention.unlockedThemes.push(id);
+          RetentionStore.save(retention);
+          SoundFX.rewardClaim();
+          applyTheme(id, true);
+          renderShopScreen();
+          renderHomeScreen();
+          scheduleCloudSync(false);
+        });
+      }
+      card.appendChild(head);
+      card.appendChild(dots);
+      card.appendChild(btn);
+      frag.appendChild(card);
+    });
+    themesGrid.replaceChildren(frag);
+  }
+  if (themesCount) themesCount.textContent = `${unlockedThemeCount}/${THEME_ORDER.length}`;
+
+  // Tube Designs Grid
+  const tubesGrid = document.getElementById("shop-tubes-grid");
+  const tubesCount = document.getElementById("shop-tubes-count");
+  let ownedTubeCnt = 0;
+  if (tubesGrid) {
+    const frag = document.createDocumentFragment();
+    TUBE_DESIGNS.forEach((td) => {
+      const owned = (retention.ownedTubes || ["classic"]).includes(td.id);
+      if (owned) ownedTubeCnt++;
+      const active = owned && (retention.equippedTube || "classic") === td.id;
+      const card = document.createElement("div");
+      card.className = "shop-item-card" + (active ? " is-equipped" : "");
+      const nm = document.createElement("span");
+      nm.className = "shop-item-name";
+      nm.textContent = td.name;
+      const prev = document.createElement("div");
+      prev.className = "shop-preview-bar";
+      prev.style.background = "rgba(10, 24, 68, 0.56)";
+      for (let i = 0; i < 3; i++) {
+        const v = document.createElement("span");
+        v.className = "shop-mini-vial " + td.cls;
+        prev.appendChild(v);
+      }
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "shop-action-btn";
+      if (active) {
+        btn.classList.add("shop-action-btn--equipped");
+        btn.textContent = "\u2713 Equipped";
+        btn.disabled = true;
+      } else if (owned) {
+        btn.classList.add("shop-action-btn--equip");
+        btn.textContent = "Equip";
+        btn.addEventListener("click", () => {
+          SoundFX.click();
+          retention.equippedTube = td.id;
+          RetentionStore.save(retention);
+          applyCosmetics();
+          renderShopScreen();
+          scheduleCloudSync(false);
+        });
+      } else {
+        const isGems = td.currency === "gems";
+        btn.classList.add(isGems ? "shop-action-btn--buy-gems" : "shop-action-btn--buy-coins");
+        btn.textContent = `${td.price} ${isGems ? "\uD83D\uDC8E" : "\u2605"}`;
+        btn.addEventListener("click", () => {
+          const bal = isGems ? (retention.gems || 0) : (retention.coins || 0);
+          if (bal < td.price) { SoundFX.invalid(); return; }
+          if (isGems) retention.gems -= td.price; else retention.coins -= td.price;
+          if (!retention.ownedTubes.includes(td.id)) retention.ownedTubes.push(td.id);
+          retention.equippedTube = td.id;
+          RetentionStore.save(retention);
+          applyCosmetics();
+          SoundFX.rewardClaim();
+          renderShopScreen();
+          renderHomeScreen();
+          scheduleCloudSync(false);
+        });
+      }
+      card.appendChild(nm);
+      card.appendChild(prev);
+      card.appendChild(btn);
+      frag.appendChild(card);
+    });
+    tubesGrid.replaceChildren(frag);
+  }
+  if (tubesCount) tubesCount.textContent = `${ownedTubeCnt}/${TUBE_DESIGNS.length}`;
+
+  // Stage Backgrounds Grid
+  const bgsGrid = document.getElementById("shop-bgs-grid");
+  const bgsCount = document.getElementById("shop-bgs-count");
+  let ownedBgCnt = 0;
+  if (bgsGrid) {
+    const frag = document.createDocumentFragment();
+    STAGE_BGS.forEach((bg) => {
+      const owned = (retention.ownedBackgrounds || ["aurora"]).includes(bg.id);
+      if (owned) ownedBgCnt++;
+      const active = owned && (retention.equippedBackground || "aurora") === bg.id;
+      const card = document.createElement("div");
+      card.className = "shop-item-card" + (active ? " is-equipped" : "");
+      const nm = document.createElement("span");
+      nm.className = "shop-item-name";
+      nm.textContent = bg.name;
+      const prev = document.createElement("div");
+      prev.className = "shop-preview-bar";
+      prev.style.background = bg.grad;
+      prev.textContent = active ? "Live Backdrop" : "Stage Theme";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "shop-action-btn";
+      if (active) {
+        btn.classList.add("shop-action-btn--equipped");
+        btn.textContent = "\u2713 Equipped";
+        btn.disabled = true;
+      } else if (owned) {
+        btn.classList.add("shop-action-btn--equip");
+        btn.textContent = "Equip";
+        btn.addEventListener("click", () => {
+          SoundFX.click();
+          retention.equippedBackground = bg.id;
+          RetentionStore.save(retention);
+          applyCosmetics();
+          renderShopScreen();
+          scheduleCloudSync(false);
+        });
+      } else {
+        const isGems = bg.currency === "gems";
+        btn.classList.add(isGems ? "shop-action-btn--buy-gems" : "shop-action-btn--buy-coins");
+        btn.textContent = `${bg.price} ${isGems ? "\uD83D\uDC8E" : "\u2605"}`;
+        btn.addEventListener("click", () => {
+          const bal = isGems ? (retention.gems || 0) : (retention.coins || 0);
+          if (bal < bg.price) { SoundFX.invalid(); return; }
+          if (isGems) retention.gems -= bg.price; else retention.coins -= bg.price;
+          if (!retention.ownedBackgrounds.includes(bg.id)) retention.ownedBackgrounds.push(bg.id);
+          retention.equippedBackground = bg.id;
+          RetentionStore.save(retention);
+          applyCosmetics();
+          SoundFX.rewardClaim();
+          renderShopScreen();
+          renderHomeScreen();
+          scheduleCloudSync(false);
+        });
+      }
+      card.appendChild(nm);
+      card.appendChild(prev);
+      card.appendChild(btn);
+      frag.appendChild(card);
+    });
+    bgsGrid.replaceChildren(frag);
+  }
+  if (bgsCount) bgsCount.textContent = `${ownedBgCnt}/${STAGE_BGS.length}`;
+
+  // Boosters & Gems Grid
+  const boostGrid = document.getElementById("shop-boosters-grid");
+  if (boostGrid) {
+    const frag = document.createDocumentFragment();
+    BOOSTER_PACKS.forEach((bp) => {
+      const card = document.createElement("div");
+      card.className = "shop-item-card";
+      const nm = document.createElement("span");
+      nm.className = "shop-item-name";
+      nm.textContent = bp.name;
+      const sub = document.createElement("div");
+      sub.className = "shop-preview-bar";
+      sub.style.background = "rgba(16, 48, 122, 0.56)";
+      sub.textContent = bp.id === "hints3"
+        ? `Owned: ${retention.bonusHints || 0}`
+        : bp.id === "undos3"
+          ? `Owned: ${retention.bonusUndos || 0}`
+          : bp.id === "shuffles2"
+            ? `Owned: ${retention.bonusShuffles || 0}`
+            : `Owned: ${retention.gems || 0} \uD83D\uDC8E`;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "shop-action-btn shop-action-btn--buy-coins";
+      btn.textContent = `${bp.price} \u2605`;
+      btn.addEventListener("click", () => {
+        if ((retention.coins || 0) < bp.price) { SoundFX.invalid(); return; }
+        retention.coins -= bp.price;
+        if (bp.id === "hints3") retention.bonusHints = (retention.bonusHints || 0) + 3;
+        else if (bp.id === "undos3") retention.bonusUndos = (retention.bonusUndos || 0) + 3;
+        else if (bp.id === "shuffles2") retention.bonusShuffles = (retention.bonusShuffles || 0) + 2;
+        else if (bp.id === "gems20") retention.gems = (retention.gems || 0) + 20;
+        RetentionStore.save(retention);
+        SoundFX.rewardClaim();
+        renderShopScreen();
+        renderHomeScreen();
+        scheduleCloudSync(false);
+      });
+      card.appendChild(nm);
+      card.appendChild(sub);
+      card.appendChild(btn);
+      frag.appendChild(card);
+    });
+    boostGrid.replaceChildren(frag);
+  }
+}
+
+/* ---------- GLOBAL LEADERBOARD ---------- */
+function openLeaderboardScreen(fromView = "HOME") {
+  if (state.isBusy) return;
+  state.leaderboardBackView = fromView;
+  setView("LEADERBOARD");
+}
+async function renderLeaderboardScreen(tab = "levels") {
+  state.lbActiveTab = tab;
+  document.querySelectorAll(".lb-tab-btn").forEach((btn) => {
+    const active = btn.dataset.lbTab === tab;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-selected", active ? "true" : "false");
+  });
+  const listEl = document.getElementById("lb-list");
+  if (!listEl) return;
+  const emptyBox = document.createElement("div");
+  emptyBox.className = "lb-empty";
+  emptyBox.textContent = "Loading live global rankings...";
+  listEl.replaceChildren(emptyBox);
+  if (!window.CloudGameAPI) {
+    emptyBox.textContent = "Connecting to leaderboard service...";
+    return;
+  }
+  try {
+    const rows = await window.CloudGameAPI.fetchLeaderboard(tab, getTodayDateKey());
+    if (!rows || rows.length === 0) {
+      const box = document.createElement("div");
+      box.className = "lb-empty";
+      const msg = document.createElement("span");
+      msg.textContent = tab === "daily"
+        ? "No daily scores posted yet today. Beat today's Daily Challenge and sign in to claim #1!"
+        : "No players ranked here yet. Sign in with Google to post your score to the global board!";
+      box.appendChild(msg);
+      if (!window.CloudGameAPI.getAuthState().signedIn) {
+        const signBtn = document.createElement("button");
+        signBtn.type = "button";
+        signBtn.className = "action-btn action-btn--primary";
+        signBtn.textContent = "Sign in to Rank";
+        signBtn.addEventListener("click", () => openAccountModal());
+        box.appendChild(signBtn);
+      }
+      listEl.replaceChildren(box);
+      return;
+    }
+    const myUid = window.CloudGameAPI.getAuthState().uid;
+    const frag = document.createDocumentFragment();
+    rows.forEach((row, idx) => {
+      const rank = idx + 1;
+      const el = document.createElement("div");
+      el.className = "lb-row" + (rank <= 3 ? ` lb-row--rank${rank}` : "") + (myUid && row.uid === myUid ? " is-me" : "");
+      const rankEl = document.createElement("span");
+      rankEl.className = "lb-rank";
+      rankEl.textContent = rank === 1 ? "\uD83E\uDD47" : rank === 2 ? "\uD83E\uDD48" : rank === 3 ? "\uD83E\uDD49" : `#${rank}`;
+      const avEl = document.createElement("div");
+      avEl.className = "lb-avatar";
+      avEl.textContent = getAvatarEmoji(row.avatarId);
+      const player = document.createElement("div");
+      player.className = "lb-player";
+      const nm = document.createElement("span");
+      nm.className = "lb-name";
+      nm.textContent = row.displayName + (myUid && row.uid === myUid ? " (You)" : "");
+      const sub = document.createElement("span");
+      sub.className = "lb-sub";
+      sub.textContent = `${row.completedCount} solved \u00b7 ${row.totalStars} \u2605`;
+      player.appendChild(nm);
+      player.appendChild(sub);
+      const score = document.createElement("span");
+      score.className = "lb-score";
+      score.textContent = tab === "time"
+        ? formatDurationShort(row.bestTimeMs)
+        : tab === "daily"
+          ? `${row.dailyScore} pts`
+          : `Lv. ${row.highestLevel}`;
+      el.appendChild(rankEl);
+      el.appendChild(avEl);
+      el.appendChild(player);
+      el.appendChild(score);
+      frag.appendChild(el);
+    });
+    listEl.replaceChildren(frag);
+  } catch (err) {
+    console.warn("Leaderboard error:", err);
+    const box = document.createElement("div");
+    box.className = "lb-empty";
+    box.textContent = "Could not reach global rankings right now. Check your connection and try again.";
+    listEl.replaceChildren(box);
+  }
+}
+
+/* ---------- ACCOUNT MODAL ---------- */
+function updateAccountSummaryUI() {
+  const authSt = window.CloudGameAPI ? window.CloudGameAPI.getAuthState() : { signedIn: false, email: null, displayName: null };
+  const sumEl = document.getElementById("settings-account-summary");
+  if (sumEl) {
+    sumEl.textContent = authSt.signedIn
+      ? `Signed in as ${authSt.displayName || authSt.email || "Player"} \u00b7 Cloud sync active.`
+      : "Playing locally \u00b7 Sign in to sync across devices & compete globally.";
+  }
+  const avatarDot = document.getElementById("home-avatar-dot");
+  if (avatarDot) avatarDot.classList.toggle("is-online", authSt.signedIn);
+  const statusName = document.getElementById("account-status-name");
+  const statusSub = document.getElementById("account-status-sub");
+  const avatarLg = document.getElementById("account-avatar-lg");
+  const nameInput = document.getElementById("account-name-input");
+  const googleBtn = document.getElementById("account-google-btn");
+  const syncBtn = document.getElementById("account-sync-btn");
+  const signoutBtn = document.getElementById("account-signout-btn");
+  if (statusName) statusName.textContent = retention.displayName || (authSt.displayName || "Guest Player");
+  if (statusSub) statusSub.textContent = authSt.signedIn ? (authSt.email || "Cloud Sync Enabled") : "Local device only \u00b7 Sign in to sync globally";
+  if (avatarLg) avatarLg.textContent = getAvatarEmoji(retention.avatarId);
+  if (nameInput && document.activeElement !== nameInput) nameInput.value = retention.displayName || "";
+  if (googleBtn) googleBtn.classList.toggle("is-hidden", authSt.signedIn);
+  if (syncBtn) syncBtn.disabled = !authSt.signedIn;
+  if (signoutBtn) signoutBtn.classList.toggle("is-hidden", !authSt.signedIn);
+  const lvl = document.getElementById("acct-stat-level");
+  const stars = document.getElementById("acct-stat-stars");
+  const wallet = document.getElementById("acct-stat-wallet");
+  const tm = document.getElementById("acct-stat-time");
+  if (lvl) lvl.textContent = String((progress.highestLevel || 0) + 1);
+  if (stars) stars.textContent = String(ProgressStore.getTotalStars(progress));
+  if (wallet) wallet.textContent = `${retention.coins || 0} \u2605 / ${retention.gems || 0} \uD83D\uDC8E`;
+  if (tm) tm.textContent = formatDurationShort(retention.bestTimeMs || 0);
+  const grid = document.getElementById("account-avatar-grid");
+  if (grid) {
+    const frag = document.createDocumentFragment();
+    AVATAR_PRESETS.forEach((av) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "avatar-pick-btn" + (retention.avatarId === av.id ? " is-selected" : "");
+      b.textContent = av.emoji;
+      b.setAttribute("aria-label", av.id);
+      b.addEventListener("click", () => {
+        SoundFX.click();
+        retention.avatarId = av.id;
+        RetentionStore.save(retention);
+        updateAccountSummaryUI();
+        scheduleCloudSync(false);
+      });
+      frag.appendChild(b);
+    });
+    grid.replaceChildren(frag);
+  }
+}
+function openAccountModal() {
+  const modal = document.getElementById("account-modal");
+  if (!modal) return;
+  const fb = document.getElementById("account-feedback");
+  if (fb) fb.textContent = "";
+  updateAccountSummaryUI();
+  modal.classList.add("is-open");
+  syncModalBodyClass();
+}
+function closeAccountModal() {
+  const modal = document.getElementById("account-modal");
+  if (!modal) return;
+  modal.classList.remove("is-open");
+  syncModalBodyClass();
+}
+
+/* ---------- VOLUNTARY REWARDED AD PREVIEW ---------- */
+function openRewardedAdModal(context, desc) {
+  if (getRemainingDailyAds() <= 0) {
+    setStatus(`Daily rewarded bonus limit reached (${MAX_DAILY_ADS}/${MAX_DAILY_ADS}).`, true);
+    return;
+  }
+  const modal = document.getElementById("rewarded-ad-modal");
+  if (!modal) return;
+  state.rewardedAdContext = context;
+  state.rewardedAdLeft = 3;
+  const descEl = document.getElementById("rewarded-ad-desc");
+  const numEl = document.getElementById("rewarded-ad-countdown");
+  const progEl = document.getElementById("rewarded-ad-progress");
+  const claimBtn = document.getElementById("rewarded-ad-claim-btn");
+  if (descEl) descEl.textContent = desc || "Voluntary ad preview \u2014 complete countdown to claim.";
+  if (numEl) numEl.textContent = "3";
+  if (progEl) progEl.style.width = "0%";
+  if (claimBtn) { claimBtn.disabled = true; claimBtn.textContent = "Wait 3s to Claim"; }
+  modal.classList.add("is-open");
+  syncModalBodyClass();
+  if (state.rewardedAdTimer) window.clearInterval(state.rewardedAdTimer);
+  const startedAt = Date.now();
+  state.rewardedAdTimer = window.setInterval(() => {
+    const elapsed = Date.now() - startedAt;
+    const pct = Math.min(100, (elapsed / 3000) * 100);
+    const left = Math.max(0, Math.ceil((3000 - elapsed) / 1000));
+    if (progEl) progEl.style.width = `${pct}%`;
+    if (numEl) numEl.textContent = left > 0 ? String(left) : "\u2713";
+    if (elapsed >= 3000) {
+      window.clearInterval(state.rewardedAdTimer);
+      state.rewardedAdTimer = null;
+      if (claimBtn) { claimBtn.disabled = false; claimBtn.textContent = "Claim Reward!"; }
+    } else if (claimBtn) {
+      claimBtn.textContent = `Wait ${left}s to Claim`;
+    }
+  }, 100);
+}
+function closeRewardedAdModal() {
+  if (state.rewardedAdTimer) {
+    window.clearInterval(state.rewardedAdTimer);
+    state.rewardedAdTimer = null;
+  }
+  state.rewardedAdContext = null;
+  const modal = document.getElementById("rewarded-ad-modal");
+  if (modal) modal.classList.remove("is-open");
+  syncModalBodyClass();
+}
+function fulfillRewardedAd() {
+  const ctx = state.rewardedAdContext;
+  recordDailyAdWatched();
+  closeRewardedAdModal();
+  SoundFX.rewardClaim();
+  if (ctx === "shop") {
+    retention.coins = (retention.coins || 0) + 50;
+    retention.gems = (retention.gems || 0) + 5;
+    RetentionStore.save(retention);
+    renderShopScreen();
+    renderHomeScreen();
+  } else if (ctx === "hint") {
+    retention.bonusHints = (retention.bonusHints || 0) + 1;
+    RetentionStore.save(retention);
+    setStatus("+1 Free Hint claimed! Tap Hint again to highlight your move.");
+    render();
+  } else if (ctx === "fail") {
+    closeFailModal();
+    state.isFailed = false;
+    if (state.mode === "TIME_ATTACK") {
+      state.timeAttackRemainingMs = 15000;
+      state.timeAttackLastTickAt = performance.now();
+      startChallengeTimer();
+      setStatus("+15 seconds added! Finish sorting!");
+    } else if (state.mode === "LIMITED_MOVES") {
+      state.maxMovesLimit += 5;
+      setStatus("+5 extra moves added! You got this!");
+    }
+    updateControlsDisabled();
+    render();
+  } else if (ctx === "double" && !state.winAdDoubled) {
+    const bonus = state.lastCoinsEarned || 10;
+    state.winAdDoubled = true;
+    retention.coins = (retention.coins || 0) + bonus;
+    RetentionStore.save(retention);
+    const lbl = document.getElementById("modal-next-coins");
+    if (lbl) lbl.textContent = String(bonus * 2);
+    const dblBtn = document.getElementById("win-ad-double-btn");
+    if (dblBtn) { dblBtn.disabled = true; dblBtn.textContent = `\u2713 Doubled! +${bonus} \u2605 Added`; }
+    renderHomeScreen();
+  }
+  scheduleCloudSync(false);
+}
+
+/* ---------- WIRE COMMERCIAL UI CONTROLS ---------- */
+const _dockShopBtn = document.getElementById("dock-shop-btn");
+const _dockRanksBtn = document.getElementById("dock-ranks-btn");
+const _homeCoinsPill = document.getElementById("home-coins-pill");
+const _homeGemsPill = document.getElementById("home-gems-pill");
+const _shopBackBtn = document.getElementById("shop-back-btn");
+const _shopWatchAdBtn = document.getElementById("shop-watch-ad-btn");
+const _lbBackBtn = document.getElementById("lb-back-btn");
+const _lbAccountBtn = document.getElementById("lb-account-btn");
+const _settingsAccountBtn = document.getElementById("settings-account-btn");
+const _acctCloseBtn = document.getElementById("account-close-btn");
+const _acctSaveBtn = document.getElementById("account-save-name-btn");
+const _acctGoogleBtn = document.getElementById("account-google-btn");
+const _acctSyncBtn = document.getElementById("account-sync-btn");
+const _acctSignoutBtn = document.getElementById("account-signout-btn");
+const _acctModal = document.getElementById("account-modal");
+const _adCancelBtn = document.getElementById("rewarded-ad-cancel-btn");
+const _adClaimBtn = document.getElementById("rewarded-ad-claim-btn");
+const _failAdBtn = document.getElementById("fail-ad-btn");
+const _winAdDoubleBtn = document.getElementById("win-ad-double-btn");
+
+if (_dockShopBtn) _dockShopBtn.addEventListener("click", () => { SoundFX.click(); openShopScreen("HOME"); });
+if (_dockRanksBtn) _dockRanksBtn.addEventListener("click", () => { SoundFX.click(); openLeaderboardScreen("HOME"); });
+if (_homeCoinsPill) _homeCoinsPill.addEventListener("click", () => { SoundFX.click(); openShopScreen("HOME"); });
+if (_homeGemsPill) _homeGemsPill.addEventListener("click", () => { SoundFX.click(); openShopScreen("HOME"); });
+if (_shopBackBtn) _shopBackBtn.addEventListener("click", () => { SoundFX.click(); setView(state.shopBackView || "HOME"); });
+if (_shopWatchAdBtn) _shopWatchAdBtn.addEventListener("click", () => { SoundFX.click(); openRewardedAdModal("shop", "Watch a short preview to earn +50 Coins \u2605 & +5 Gems \uD83D\uDC8E."); });
+if (_lbBackBtn) _lbBackBtn.addEventListener("click", () => { SoundFX.click(); setView(state.leaderboardBackView || "HOME"); });
+if (_lbAccountBtn) _lbAccountBtn.addEventListener("click", () => { SoundFX.click(); openAccountModal(); });
+if (_settingsAccountBtn) _settingsAccountBtn.addEventListener("click", () => { SoundFX.click(); openAccountModal(); });
+if (_acctCloseBtn) _acctCloseBtn.addEventListener("click", () => { SoundFX.click(); closeAccountModal(); });
+if (_acctModal) _acctModal.addEventListener("click", (e) => { if (e.target === _acctModal) { SoundFX.click(); closeAccountModal(); } });
+if (_acctSaveBtn) {
+  _acctSaveBtn.addEventListener("click", () => {
+    const inp = document.getElementById("account-name-input");
+    const val = inp ? inp.value.trim().slice(0, 24) : "";
+    if (!val) return;
+    SoundFX.click();
+    retention.displayName = val;
+    RetentionStore.save(retention);
+    updateAccountSummaryUI();
+    const fb = document.getElementById("account-feedback");
+    if (fb) fb.textContent = "Nickname saved!";
+    scheduleCloudSync(false);
+  });
+}
+if (_acctGoogleBtn) {
+  _acctGoogleBtn.addEventListener("click", async () => {
+    const fb = document.getElementById("account-feedback");
+    if (!window.CloudGameAPI) {
+      if (fb) fb.textContent = "Cloud service is still loading, please try again.";
+      return;
+    }
+    try {
+      if (fb) fb.textContent = "Opening Google sign-in...";
+      const st = await window.CloudGameAPI.signInWithGoogle();
+      if (st.displayName && (!retention.displayName || retention.displayName === "Alchemist")) {
+        retention.displayName = st.displayName.split(" ")[0].slice(0, 24);
+        RetentionStore.save(retention);
+      }
+      const cloud = await window.CloudGameAPI.loadCloudProfile();
+      if (cloud) mergeCloudProfile(cloud);
+      await scheduleCloudSync(true);
+      updateAccountSummaryUI();
+      if (fb) fb.textContent = "Signed in & synced!";
+      if (state.view === "LEADERBOARD") renderLeaderboardScreen(state.lbActiveTab);
+    } catch (err) {
+      console.warn("Google sign-in failed:", err);
+      if (fb) fb.textContent = "Sign-in was canceled or blocked. Try again.";
+    }
+  });
+}
+if (_acctSyncBtn) {
+  _acctSyncBtn.addEventListener("click", async () => {
+    const fb = document.getElementById("account-feedback");
+    if (fb) fb.textContent = "Syncing with cloud...";
+    try {
+      await scheduleCloudSync(true);
+      updateAccountSummaryUI();
+      if (fb) fb.textContent = "All progress synced to cloud!";
+    } catch (_) {
+      if (fb) fb.textContent = "Could not sync right now. Will retry later.";
+    }
+  });
+}
+if (_acctSignoutBtn) {
+  _acctSignoutBtn.addEventListener("click", async () => {
+    if (!window.CloudGameAPI) return;
+    await window.CloudGameAPI.signOutUser();
+    updateAccountSummaryUI();
+    const fb = document.getElementById("account-feedback");
+    if (fb) fb.textContent = "Signed out. Local save kept.";
+  });
+}
+if (_adCancelBtn) _adCancelBtn.addEventListener("click", () => { SoundFX.click(); closeRewardedAdModal(); });
+if (_adClaimBtn) _adClaimBtn.addEventListener("click", fulfillRewardedAd);
+if (_failAdBtn) _failAdBtn.addEventListener("click", () => { SoundFX.click(); openRewardedAdModal("fail", "Watch a short preview to continue with +5 Moves or +15 Seconds!"); });
+if (_winAdDoubleBtn) {
+  _winAdDoubleBtn.addEventListener("click", () => {
+    if (state.winAdDoubled) return;
+    SoundFX.click();
+    openRewardedAdModal("double", `Watch a short preview to double your win reward (+${state.lastCoinsEarned || 10} \u2605)!`);
+  });
+}
+document.querySelectorAll(".lb-tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    SoundFX.click();
+    renderLeaderboardScreen(btn.dataset.lbTab || "levels");
+  });
+});
+window.addEventListener("cloud-auth-changed", async (ev) => {
+  updateAccountSummaryUI();
+  if (ev && ev.detail && ev.detail.signedIn && window.CloudGameAPI) {
+    try {
+      const cloud = await window.CloudGameAPI.loadCloudProfile();
+      if (cloud) mergeCloudProfile(cloud);
+      scheduleCloudSync(false);
+    } catch (_) {}
+  }
+});
+applyCosmetics();
+updateAccountSummaryUI();
 startSplashSequence();
 })();
 </script>
+<script type="module" src="/src/firebase-cloud.ts"></script>
 </body>
 </html>
 
