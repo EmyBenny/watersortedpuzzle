@@ -349,87 +349,215 @@ to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 .theme-mini-tube::after { content: ""; position: absolute; left: 2px; top: 3px; bottom: 5px; width: 2px; border-radius: 99px; background: rgba(255, 255, 255, 0.45); }
 .theme-swatches { display: flex; align-items: center; justify-content: flex-end; gap: 4px; flex-wrap: wrap; max-width: 112px; }
 .theme-swatch-dot { width: 13px; height: 13px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.22); flex-shrink: 0; }
-/* 8B. WELCOME SPLASH, HOME & SETTINGS SCREENS */
-.splash-screen { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--bg-body); background-color: var(--bg-primary); cursor: pointer; opacity: 1; transform: scale(1); transition: opacity 320ms ease, transform 340ms var(--ease-out-expo); }
-.splash-screen.is-leaving { opacity: 0; transform: scale(1.035); pointer-events: none; }
-.splash-content { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; max-width: 380px; width: 100%; animation: splashCardIn 540ms var(--ease-out-expo) both; }
-@keyframes splashCardIn {
-from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.94); }
-to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+/* 8B. 3-PAGE OPENING FLOW: STUDIO INTRO, CHARACTER LOADER & FANTASY HOME */
+body.is-home { overflow: hidden; }
+body.is-home .ambient-bg { display: none; }
+body.is-home .app-shell { max-width: none; padding: 0; gap: 0; height: 100vh; height: 100dvh; }
+body.is-home .main-stage { height: 100%; justify-content: stretch; }
+body.is-splash-active { overflow: hidden; }
+
+/* Shared fantasy artwork stage: full-bleed on mobile, crisp portrait with blurred ambient wings on desktop */
+.fantasy-stage { position: relative; width: 100%; height: 100%; overflow: hidden; background: #1d1532; display: flex; align-items: center; justify-content: center; }
+.fantasy-wing-bg { position: absolute; inset: -32px; background-image: url('/assets/aistudio/WhatsApp_Image_2026-12-21_at_6.53.09_AM__1__ca2f3544.jpeg'); background-size: cover; background-position: center 22%; filter: blur(28px) saturate(1.18) brightness(0.72); transform: scale(1.06); pointer-events: none; }
+.fantasy-frame { position: relative; z-index: 1; width: 100%; max-width: 520px; height: 100%; overflow: hidden; background: #4a8df8; box-shadow: 0 0 90px rgba(8, 12, 28, 0.62); }
+.fantasy-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; transform: scale(1.10); transform-origin: center 28%; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+@media (max-width: 560px) {
+  .fantasy-wing-bg { display: none; }
+  .fantasy-frame { max-width: none; box-shadow: none; }
 }
-.splash-logo { position: relative; display: flex; align-items: center; justify-content: center; width: 118px; height: 146px; animation: splashFloat 2.6s ease-in-out infinite; }
-@keyframes splashFloat {
-0%, 100% { transform: translate3d(0, 0, 0); }
-50% { transform: translate3d(0, -7px, 0); }
+/* Feathered soft depth-of-field veil that cleanly dissolves the baked-in lower 50% area */
+.fantasy-floor-veil { position: absolute; left: 0; right: 0; bottom: 0; height: 32%; pointer-events: none; z-index: 2; background: linear-gradient(180deg, rgba(64, 48, 102, 0) 0%, rgba(56, 40, 96, 0.56) 28%, rgba(44, 30, 82, 0.90) 64%, rgba(28, 18, 60, 0.97) 100%); backdrop-filter: blur(11px); -webkit-backdrop-filter: blur(11px); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.65) 26%, #000 58%); -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.65) 26%, #000 58%); }
+.fantasy-top-scrim { position: absolute; left: 0; right: 0; top: 0; height: 16%; pointer-events: none; z-index: 2; background: linear-gradient(180deg, rgba(16, 42, 94, 0.42) 0%, rgba(16, 42, 94, 0.14) 55%, rgba(16, 42, 94, 0) 100%); }
+/* Lightweight floating sparkles over the castle backdrop */
+.fantasy-sparkles { position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
+.fantasy-sparkle { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(circle, #ffffff 0%, #fef08a 45%, transparent 75%); opacity: 0; animation: fantasySparkle var(--sp-dur, 3.2s) ease-in-out var(--sp-delay, 0s) infinite; }
+.fantasy-sparkle:nth-child(1) { left: 16%; top: 24%; width: 7px; height: 7px; --sp-dur: 3.1s; --sp-delay: -0.4s; }
+.fantasy-sparkle:nth-child(2) { left: 78%; top: 19%; width: 8px; height: 8px; --sp-dur: 3.6s; --sp-delay: -1.5s; }
+.fantasy-sparkle:nth-child(3) { left: 26%; top: 44%; width: 5px; height: 5px; --sp-dur: 2.8s; --sp-delay: -0.9s; }
+.fantasy-sparkle:nth-child(4) { left: 82%; top: 48%; width: 6px; height: 6px; --sp-dur: 3.4s; --sp-delay: -2.1s; }
+.fantasy-sparkle:nth-child(5) { left: 52%; top: 15%; width: 7px; height: 7px; --sp-dur: 4.0s; --sp-delay: -1.2s; }
+.fantasy-sparkle:nth-child(6) { left: 12%; top: 60%; width: 6px; height: 6px; --sp-dur: 3.3s; --sp-delay: -2.6s; }
+@keyframes fantasySparkle {
+  0%, 100% { opacity: 0; transform: scale(0.4) translate3d(0, 6px, 0); }
+  50% { opacity: 0.92; transform: scale(1.15) translate3d(0, -8px, 0); }
 }
-.splash-logo::before { content: ""; position: absolute; inset: 14px; border-radius: 50%; background: var(--accent-glow); filter: blur(22px); opacity: 0.78; pointer-events: none; }
-.splash-tube { position: relative; width: 60px; height: 128px; padding: 14px 5px 5px; display: flex; flex-direction: column-reverse; gap: 0; border-radius: 7px 7px 30px 30px; background: var(--tube-glass-bg); border: 2px solid var(--tube-glass-border); border-top: none; border-bottom-width: 3.5px; box-shadow: var(--tube-shadow); overflow: hidden; }
-.splash-tube::before { content: ""; position: absolute; top: 0; left: -3px; right: -3px; height: 8px; border-radius: 99px; border: 2px solid var(--tube-rim-border); background: var(--tube-rim-bg); pointer-events: none; z-index: 4; }
-.splash-tube::after { content: ""; position: absolute; left: 7px; top: 14px; bottom: 16px; width: 4.5px; border-radius: 99px; background: var(--tube-glare-left); pointer-events: none; z-index: 4; }
-.splash-layer { width: 100%; height: 31px; border-radius: 0; transform-origin: bottom center; animation: splashLayerRise 720ms var(--ease-out-expo) both; }
-.splash-layer--1 { animation-delay: 120ms; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; }
-.splash-layer--2 { animation-delay: 260ms; }
-.splash-layer--3 { animation-delay: 400ms; border-radius: 6px 6px 0 0; }
-@keyframes splashLayerRise {
-from { opacity: 0; transform: scaleY(0.12); }
-to { opacity: 1; transform: scaleY(1); }
+
+/* PAGE 1: DARK NOODLE GAMES STUDIO INTRO */
+.splash-screen { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 28px; background: radial-gradient(circle at 50% 44%, rgba(251, 191, 36, 0.11) 0%, rgba(16, 18, 28, 0.35) 38%, #020205 74%), #020205; cursor: pointer; opacity: 1; transform: scale(1); transition: opacity 380ms ease, transform 420ms var(--ease-out-expo); }
+.splash-screen.is-leaving { opacity: 0; transform: scale(1.03); pointer-events: none; }
+.studio-content { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; width: 100%; max-width: 360px; }
+.studio-ambient-ring { position: absolute; top: -18px; width: 210px; height: 210px; border-radius: 50%; background: radial-gradient(circle, rgba(251, 191, 36, 0.20) 0%, rgba(96, 165, 250, 0.08) 48%, transparent 72%); filter: blur(18px); opacity: 0; animation: studioAuraIn 900ms var(--ease-out-expo) 80ms forwards; pointer-events: none; }
+@keyframes studioAuraIn {
+  from { opacity: 0; transform: scale(0.75); }
+  to { opacity: 1; transform: scale(1); }
 }
-.splash-title { font-size: 2.05rem; font-weight: 800; letter-spacing: -0.03em; color: var(--text-primary); line-height: 1.12; text-wrap: balance; }
-.splash-subtitle { font-size: 0.96rem; color: var(--text-secondary); letter-spacing: 0.01em; }
-.splash-loader-track { width: 172px; height: 4px; border-radius: 99px; background: var(--border-subtle); overflow: hidden; margin-top: 6px; }
-.splash-loader-bar { width: 100%; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent) 0%, var(--accent-hover) 100%); transform-origin: left center; animation: splashProgress 2.2s linear forwards; }
+.studio-logo-wrap { position: relative; width: 148px; height: 148px; display: flex; align-items: center; justify-content: center; animation: studioIconPop 720ms var(--ease-spring) 60ms both; }
+@keyframes studioIconPop {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.78) rotate(-8deg); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+}
+.studio-logo-svg { width: 142px; height: 142px; overflow: visible; filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 26px rgba(251, 191, 36, 0.22)); animation: studioFloat 2.8s ease-in-out 780ms infinite; }
+@keyframes studioFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+.studio-wordmark { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; overflow: hidden; animation: studioTextIn 620ms var(--ease-out-expo) 260ms both; }
+@keyframes studioTextIn {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.studio-title { position: relative; font-size: clamp(2.65rem, 11vw, 3.35rem); font-weight: 900; letter-spacing: 0.015em; line-height: 0.96; color: #ffffff; text-shadow: 0 6px 26px rgba(0, 0, 0, 0.8), 0 0 24px rgba(255, 255, 255, 0.14); }
+.studio-title::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.55) 48%, transparent 72%); transform: translate3d(-120%, 0, 0); animation: studioSheen 1.8s var(--ease-out-expo) 520ms both; pointer-events: none; mix-blend-mode: overlay; }
+@keyframes studioSheen {
+  from { transform: translate3d(-120%, 0, 0); }
+  to { transform: translate3d(120%, 0, 0); }
+}
+.studio-subtitle { font-size: clamp(0.88rem, 3.5vw, 1.02rem); font-weight: 500; letter-spacing: 0.52em; padding-left: 0.52em; color: rgba(241, 245, 249, 0.82); text-transform: uppercase; }
+.studio-bar-track { width: 144px; height: 3px; border-radius: 99px; background: rgba(255, 255, 255, 0.14); overflow: hidden; margin-top: 14px; animation: studioTextIn 520ms var(--ease-out-expo) 420ms both; }
+.studio-bar-fill { width: 100%; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #60a5fa 0%, #fbbf24 65%, #fde68a 100%); transform-origin: left center; animation: splashProgress 1.75s cubic-bezier(0.25, 0.7, 0.35, 1) forwards; }
 @keyframes splashProgress {
-from { transform: scaleX(0); }
-to { transform: scaleX(1); }
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
-.splash-hint { font-size: 0.78125rem; color: var(--text-muted); }
-.home-screen { width: 100%; max-width: 672px; margin: auto; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 12px 0 20px; }
-.home-hero { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 32px 26px 26px; border-radius: 26px; background: var(--bg-glass-card), var(--bg-surface); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border: 1px solid var(--border-subtle); box-shadow: var(--card-highlight-top), var(--card-shadow); overflow: hidden; }
-.home-hero::before { content: ""; position: absolute; top: -60px; left: 50%; width: 320px; height: 140px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse at center, var(--accent-glow) 0%, transparent 72%); opacity: 0.55; pointer-events: none; }
-.home-tubes-preview { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 15px; height: 86px; margin-bottom: 4px; }
-.home-mini-tube { position: relative; width: 36px; height: 78px; padding: 8px 3px 3.5px; display: flex; flex-direction: column-reverse; gap: 0; border-radius: 5px 5px 18px 18px; background: var(--tube-glass-bg); border: 1.5px solid var(--tube-glass-border); border-top: none; border-bottom-width: 2.5px; box-shadow: var(--tube-shadow); overflow: hidden; transition: transform 240ms var(--ease-out-expo); }
-.home-mini-tube::after { content: ""; position: absolute; left: 4px; top: 8px; bottom: 10px; width: 2.5px; border-radius: 99px; background: var(--tube-glare-left); pointer-events: none; }
-.home-mini-tube--tilted { transform: translate3d(0, -8px, 0); }
-.home-mini-layer { width: 100%; height: 15px; border-radius: 0; }
-.home-mini-layer:first-child { border-bottom-left-radius: 14px; border-bottom-right-radius: 14px; }
-.home-mini-layer:last-child { border-top-left-radius: 3px; border-top-right-radius: 3px; }
-.home-title { position: relative; font-size: 2.25rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; color: var(--text-primary); text-wrap: balance; }
-.home-subtitle { position: relative; font-size: 0.9375rem; color: var(--text-secondary); max-width: 440px; line-height: 1.5; }
-.home-stats-line { position: relative; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 10px; font-size: 0.84375rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; padding-top: 4px; }
-.home-stats-line strong { color: var(--text-primary); font-weight: 600; }
-.home-menu { width: 100%; display: flex; flex-direction: column; gap: 12px; }
-.home-play-btn { position: relative; overflow: hidden; align-self: center; width: auto; min-width: 224px; max-width: 100%; min-height: 50px; padding: 10px 24px; border-radius: 999px; border: 1.5px solid rgba(236, 212, 255, 0.62); background: linear-gradient(180deg, #bf6aff 0%, #8f3cff 52%, #621dd4 100%); color: #ffffff; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 14px; cursor: pointer; touch-action: manipulation; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.65), inset 0 -2.5px 0 rgba(48, 12, 108, 0.45), 0 4px 0 #411096, 0 12px 24px -6px rgba(139, 61, 255, 0.56); transition: transform 160ms var(--ease-out-expo), box-shadow 180ms ease, filter 160ms ease; }
-.home-play-btn::before { content: ""; position: absolute; top: 2px; left: 10px; right: 10px; height: 46%; border-radius: 999px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.04) 100%); pointer-events: none; }
-.home-play-btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.30) 50%, transparent 74%); transform: translate3d(-120%, 0, 0); opacity: 0; pointer-events: none; transition: transform 480ms var(--ease-out-expo), opacity 240ms ease; }
+.splash-hint { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; color: rgba(226, 232, 240, 0.56); margin-top: 2px; }
+
+/* PAGE 2: CHARACTER ARTWORK LOADING SCREEN WITH LIVE POTION BOTTLES */
+.loading-screen { position: fixed; inset: 0; z-index: 82; cursor: pointer; opacity: 1; transform: scale(1); transition: opacity 420ms ease, transform 460ms var(--ease-out-expo); }
+.loading-screen.is-leaving { opacity: 0; transform: scale(1.03); pointer-events: none; }
+.loading-hud { position: absolute; left: 0; right: 0; bottom: max(30px, calc(env(safe-area-inset-bottom) + 22px)); z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 11px; padding: 0 20px; }
+.loading-potions { display: flex; align-items: flex-end; justify-content: center; gap: 14px; }
+.load-potion { position: relative; width: 46px; height: 64px; filter: drop-shadow(0 10px 16px rgba(14, 8, 36, 0.55)); transform-origin: center bottom; animation: loadPotionBob 2.2s ease-in-out infinite; }
+.load-potion:nth-child(2) { animation-delay: -0.45s; transform: translate3d(0, -3px, 0); }
+.load-potion:nth-child(3) { animation-delay: -0.9s; }
+@keyframes loadPotionBob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -5px, 0); }
+}
+.load-potion svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.load-potion-liquid { transform-box: fill-box; transform-origin: center bottom; transition: transform 110ms linear; }
+.load-pct { font-size: 1.45rem; font-weight: 900; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; color: #ffe55c; text-shadow: 0 2px 0 #8a4b00, 0 5px 16px rgba(12, 6, 32, 0.85); line-height: 1; }
+.load-track { width: min(210px, 64vw); height: 8px; padding: 2px; border-radius: 999px; background: rgba(18, 12, 42, 0.68); border: 1.5px solid rgba(255, 255, 255, 0.30); box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45), 0 6px 16px rgba(10, 6, 26, 0.42); overflow: hidden; }
+.load-track-fill { width: 0%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8 0%, #fbbf24 52%, #f43f5e 100%); box-shadow: 0 0 12px rgba(251, 191, 36, 0.65); transition: width 90ms linear; }
+.load-caption { font-size: 0.78125rem; font-weight: 700; letter-spacing: 0.03em; color: rgba(255, 255, 255, 0.90); text-shadow: 0 2px 10px rgba(12, 6, 32, 0.75); }
+.load-skip-hint { font-size: 0.7rem; font-weight: 600; color: rgba(226, 232, 240, 0.68); letter-spacing: 0.04em; }
+
+/* PAGE 3: FANTASY HOME SCREEN WITH LIVE HUD, EMERALD/GOLD PLAY & 5-TAB ROYAL DOCK */
+.home-screen { position: relative; width: 100%; height: 100%; display: block; margin: 0; padding: 0; }
+.home-top-hud { position: absolute; top: max(12px, calc(env(safe-area-inset-top) + 10px)); left: 12px; right: 12px; z-index: 12; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.home-avatar-btn { position: relative; width: 48px; height: 48px; flex-shrink: 0; padding: 0; border-radius: 14px; border: 2.5px solid #67e8f9; background: linear-gradient(180deg, #22d3ee 0%, #0284c7 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 4px 0 #075985, 0 10px 20px rgba(4, 18, 48, 0.45); cursor: pointer; overflow: hidden; transition: transform 150ms var(--ease-out-expo), filter 150ms ease; }
+.home-avatar-btn svg { width: 100%; height: 100%; display: block; }
 @media (hover: hover) {
-.home-play-btn:hover { filter: brightness(1.06); transform: translate3d(0, -2px, 0); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.72), inset 0 -2.5px 0 rgba(48, 12, 108, 0.42), 0 5px 0 #411096, 0 16px 30px -5px rgba(168, 85, 247, 0.68); }
-.home-play-btn:hover::after { transform: translate3d(120%, 0, 0); opacity: 1; }
-.home-play-btn:hover .home-play-arrow { transform: translate3d(4px, 0, 0); }
+  .home-avatar-btn:hover { filter: brightness(1.06); transform: translate3d(0, -1.5px, 0); }
 }
-.home-play-btn:active { transform: translate3d(0, 3px, 0) scale(0.97); box-shadow: inset 0 2px 5px rgba(32, 6, 78, 0.48), 0 1px 0 #411096, 0 4px 10px -4px rgba(139, 61, 255, 0.44); transition-duration: 75ms; }
-.home-play-text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 1px; }
-.home-play-title { font-size: 1.0625rem; font-weight: 800; letter-spacing: -0.015em; color: #ffffff; text-shadow: 0 1.5px 3px rgba(32, 6, 78, 0.58); }
-.home-play-sub { font-size: 0.72rem; font-weight: 600; color: rgba(250, 245, 255, 0.88); font-variant-numeric: tabular-nums; }
-.home-play-arrow { position: relative; z-index: 1; font-size: 1.25rem; font-weight: 800; line-height: 1; flex-shrink: 0; color: #ffffff; text-shadow: 0 1.5px 3px rgba(32, 6, 78, 0.55); transition: transform 180ms var(--ease-out-expo); }
-.home-secondary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 100%; }
-.home-card-btn { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 6px; min-height: 78px; padding: 13px 16px; border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.13); background: linear-gradient(180deg, rgba(255, 255, 255, 0.095) 0%, rgba(255, 255, 255, 0.025) 55%, rgba(0, 0, 0, 0.13) 100%), var(--bg-surface); backdrop-filter: blur(14px) saturate(130%); -webkit-backdrop-filter: blur(14px) saturate(130%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.24), var(--card-shadow); color: var(--text-primary); font-family: inherit; text-align: left; cursor: pointer; touch-action: manipulation; transition: background-color 160ms ease, border-color 160ms ease, transform 160ms var(--ease-out-expo), box-shadow 180ms ease, filter 160ms ease; }
-.home-card-btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.15) 48%, transparent 72%); transform: translate3d(-120%, 0, 0); opacity: 0; pointer-events: none; transition: transform 440ms var(--ease-out-expo), opacity 220ms ease; }
+.home-avatar-btn:active { transform: translate3d(0, 2px, 0) scale(0.94); }
+.home-hud-pills { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; }
+.hud-cream-pill { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px 0 30px; border-radius: 999px; background: linear-gradient(180deg, #fffdf4 0%, #f3e4c3 100%); border: 2px solid #ffffff; box-shadow: inset 0 -2px 0 rgba(180, 130, 56, 0.28), 0 4px 0 rgba(92, 52, 18, 0.28), 0 8px 16px rgba(10, 16, 38, 0.34); color: #1e3a8a; font-variant-numeric: tabular-nums; font-weight: 900; font-size: 0.92rem; line-height: 1; white-space: nowrap; }
+.hud-cream-pill--stars { padding-right: 26px; cursor: pointer; transition: transform 140ms var(--ease-out-expo), filter 140ms ease; }
 @media (hover: hover) {
-.home-card-btn:hover { filter: brightness(1.06); background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(0, 0, 0, 0.10) 100%), var(--bg-elevated); border-color: var(--border-strong); transform: translate3d(0, -2.5px, 0); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), var(--card-shadow-hover); }
-.home-card-btn:hover::after { transform: translate3d(120%, 0, 0); opacity: 1; }
+  .hud-cream-pill--stars:hover { filter: brightness(1.03); transform: translate3d(0, -1px, 0); }
 }
-.home-card-btn:active { transform: translate3d(0, 2px, 0) scale(0.962); box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.28); transition-duration: 75ms; }
-.home-card-btn--daily { border-color: rgba(251, 191, 36, 0.42); background: linear-gradient(180deg, rgba(251, 191, 36, 0.12) 0%, rgba(251, 191, 36, 0.03) 60%, rgba(0, 0, 0, 0.14) 100%), var(--bg-surface); }
-.home-card-btn--daily.is-daily-done { border-color: rgba(34, 197, 94, 0.48); background: linear-gradient(180deg, rgba(34, 197, 94, 0.12) 0%, rgba(34, 197, 94, 0.03) 60%, rgba(0, 0, 0, 0.14) 100%), var(--bg-surface); }
-.home-card-btn--reward { border-color: rgba(56, 189, 248, 0.32); }
-.home-card-btn--reward.is-claimable { border-color: rgba(251, 191, 36, 0.72); background: linear-gradient(165deg, rgba(251, 191, 36, 0.18) 0%, rgba(251, 191, 36, 0.04) 55%, rgba(0, 0, 0, 0.14) 100%), var(--bg-surface); box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.34), 0 14px 28px -10px rgba(251, 191, 36, 0.36); }
-.home-card-btn--reward .home-card-top svg { width: 16px; height: 16px; color: #fbbf24; flex-shrink: 0; }
-.home-card-btn--achievements .home-card-top svg { width: 16px; height: 16px; color: var(--accent-hover); flex-shrink: 0; }
-.home-card-top { display: flex; align-items: center; gap: 8px; font-size: 0.96875rem; font-weight: 700; color: var(--text-primary); }
-.home-card-btn--daily .home-card-top svg { width: 16px; height: 16px; color: #fbbf24; flex-shrink: 0; }
+.hud-cream-pill--stars:active { transform: translate3d(0, 1.5px, 0) scale(0.96); }
+.hud-pill-icon { position: absolute; left: -8px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 3px 4px rgba(24, 14, 48, 0.42)); pointer-events: none; }
+.hud-pill-icon svg { width: 100%; height: 100%; display: block; }
+.hud-pill-plus { position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #ffffff; background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%); color: #ffffff; font-size: 0.88rem; font-weight: 900; line-height: 1; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); }
+.hud-pill-sub { font-size: 0.72rem; font-weight: 800; color: #3b4f91; margin-left: 1px; }
+.home-gear-btn { position: relative; width: 46px; height: 46px; flex-shrink: 0; border-radius: 50%; border: 2.5px solid #93c5fd; background: linear-gradient(180deg, #38a3ff 0%, #1565d8 62%, #0d47a1 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.52), 0 4px 0 #0a3478, 0 10px 20px rgba(4, 18, 48, 0.48); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 160ms var(--ease-out-expo), filter 160ms ease; }
+.home-gear-btn svg { width: 25px; height: 25px; filter: drop-shadow(0 2px 2px rgba(8, 28, 72, 0.45)); transition: transform 320ms var(--ease-out-expo); }
+@media (hover: hover) {
+  .home-gear-btn:hover { filter: brightness(1.08); transform: translate3d(0, -1.5px, 0); }
+  .home-gear-btn:hover svg { transform: rotate(35deg); }
+}
+.home-gear-btn:active { transform: translate3d(0, 2px, 0) scale(0.93); }
+
+/* Quiet glass status ribbon tucked just below the top bar only when needed? Keep very light so sky & characters shine */
+.home-mini-meta { position: absolute; top: max(68px, calc(env(safe-area-inset-top) + 64px)); left: 50%; transform: translateX(-50%); z-index: 10; display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px; border-radius: 999px; background: rgba(16, 26, 58, 0.46); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.28); color: #ffffff; font-size: 0.72rem; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 16px rgba(10, 18, 42, 0.24); }
+.home-mini-meta strong { color: #fef08a; font-weight: 800; }
+
+/* Lower-center glossy emerald-green & golden-beveled Level CTA */
+.home-cta-zone { position: absolute; left: 0; right: 0; bottom: calc(86px + env(safe-area-inset-bottom)); z-index: 12; display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 0 20px; }
+.home-play-btn { position: relative; overflow: hidden; min-width: 232px; max-width: 92%; min-height: 68px; padding: 11px 34px; border-radius: 22px; border: 4px solid #f7c51e; background: linear-gradient(180deg, #43ec18 0%, #24be12 52%, #139312 100%); color: #ffffff; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; touch-action: manipulation; box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.52), inset 0 -4px 0 rgba(6, 78, 12, 0.46), 0 0 0 2px #9c5700, 0 7px 0 #7c4200, 0 16px 32px rgba(8, 10, 32, 0.62), 0 0 28px rgba(74, 222, 128, 0.34); transition: transform 160ms var(--ease-out-expo), box-shadow 180ms ease, filter 160ms ease; animation: homeCtaPulse 3s ease-in-out infinite; }
+@keyframes homeCtaPulse {
+  0%, 100% { box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.52), inset 0 -4px 0 rgba(6, 78, 12, 0.46), 0 0 0 2px #9c5700, 0 7px 0 #7c4200, 0 16px 32px rgba(8, 10, 32, 0.62), 0 0 22px rgba(74, 222, 128, 0.28); }
+  50% { box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.60), inset 0 -4px 0 rgba(6, 78, 12, 0.42), 0 0 0 2px #9c5700, 0 7px 0 #7c4200, 0 18px 36px rgba(8, 10, 32, 0.68), 0 0 36px rgba(250, 204, 21, 0.42); }
+}
+.home-play-btn::before { content: ""; position: absolute; top: 3px; left: 10px; right: 10px; height: 42%; border-radius: 16px 16px 99px 99px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.05) 100%); pointer-events: none; }
+.home-play-btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.34) 50%, transparent 74%); transform: translate3d(-130%, 0, 0); pointer-events: none; animation: homeCtaSheen 4.4s ease-in-out 1.2s infinite; }
+@keyframes homeCtaSheen {
+  0%, 72% { transform: translate3d(-130%, 0, 0); opacity: 0; }
+  84% { opacity: 1; }
+  100% { transform: translate3d(130%, 0, 0); opacity: 0; }
+}
+@media (hover: hover) {
+  .home-play-btn:hover { filter: brightness(1.06); transform: translate3d(0, -3px, 0) scale(1.025); }
+}
+.home-play-btn:active { transform: translate3d(0, 4px, 0) scale(0.96); box-shadow: inset 0 3px 6px rgba(6, 56, 12, 0.46), 0 0 0 2px #9c5700, 0 2px 0 #7c4200, 0 8px 18px rgba(8, 10, 32, 0.56); transition-duration: 75ms; animation: none; }
+.home-play-text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1px; }
+.home-play-title { font-size: 1.75rem; font-weight: 900; letter-spacing: -0.01em; line-height: 1.05; color: #ffffff; text-shadow: 0 3px 0 #0b5a0d, 0 5px 12px rgba(6, 40, 8, 0.55); }
+.home-play-sub { display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px; border-radius: 999px; background: rgba(18, 10, 42, 0.62); border: 1px solid rgba(255, 255, 255, 0.24); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 0.74rem; font-weight: 700; color: #f8fafc; font-variant-numeric: tabular-nums; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5); }
+
+/* Bottom Royal-Blue 5-Tab Navigation Dock */
+.home-bottom-dock { position: absolute; left: 0; right: 0; bottom: 0; z-index: 20; height: calc(70px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); display: grid; grid-template-columns: repeat(5, 1fr); align-items: stretch; background: linear-gradient(180deg, #1d7ff0 0%, #1055bf 48%, #0a3c92 100%); border-top: 3px solid #7dd3fc; box-shadow: 0 -8px 28px rgba(4, 10, 32, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.36); }
+.dock-tab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: none; border-right: 1px solid rgba(255, 255, 255, 0.14); background: transparent; color: #e0f2fe; font-family: inherit; cursor: pointer; touch-action: manipulation; padding: 6px 4px 7px; transition: background-color 160ms ease, transform 140ms var(--ease-out-expo), filter 160ms ease; }
+.dock-tab:last-child { border-right: none; }
+.dock-tab:hover { background: rgba(255, 255, 255, 0.10); }
+.dock-tab:active { transform: scale(0.92); }
+.dock-tab-icon { position: relative; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 4px 6px rgba(6, 18, 52, 0.48)); transition: transform 180ms var(--ease-spring); }
+.dock-tab-icon svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.dock-tab-label { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.01em; color: #dbeafe; text-shadow: 0 1px 3px rgba(6, 18, 52, 0.65); line-height: 1; }
+.dock-tab.is-active { background: linear-gradient(180deg, #5cc2ff 0%, #2492ff 56%, #1368d8 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.52), 0 -4px 16px rgba(56, 189, 248, 0.38); }
+.dock-tab.is-active::before { content: ""; position: absolute; top: -6px; left: 0; right: 0; height: 6px; background: linear-gradient(180deg, #9ce0ff 0%, #4db4ff 100%); border-radius: 6px 6px 0 0; }
+.dock-tab--home .dock-tab-icon { width: 54px; height: 54px; margin-top: -26px; filter: drop-shadow(0 8px 14px rgba(18, 8, 52, 0.58)); }
+.dock-tab--home .dock-tab-label { font-size: 0.80rem; font-weight: 900; color: #ffffff; margin-top: 2px; }
+.dock-tab.is-open .dock-tab-icon { transform: translate3d(0, -4px, 0) scale(1.08); }
+.dock-tab.is-open { background: linear-gradient(180deg, rgba(96, 195, 255, 0.5) 0%, rgba(22, 108, 224, 0.6) 100%); }
+.dock-notif-dot { position: absolute; top: 1px; right: 1px; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fef08a 0%, #f59e0b 65%, #b45309 100%); border: 2px solid #ffffff; box-shadow: 0 0 10px rgba(251, 191, 36, 0.85); animation: notifPulse 1.6s ease-in-out infinite; }
+@keyframes notifPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.24); }
+}
+
+/* Slide-up Home Sheets for Modes & Daily Hub (preserves all features with zero home clutter) */
+.home-sheet-backdrop { position: absolute; inset: 0; z-index: 16; background: rgba(10, 12, 32, 0.48); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); opacity: 1; transition: opacity 220ms ease; }
+.home-sheet { position: absolute; left: 10px; right: 10px; bottom: calc(78px + env(safe-area-inset-bottom)); z-index: 18; padding: 14px 14px 16px; border-radius: 22px; background: linear-gradient(180deg, rgba(24, 28, 62, 0.94) 0%, rgba(14, 18, 42, 0.97) 100%); border: 1.5px solid rgba(147, 197, 253, 0.34); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.20), 0 -10px 34px rgba(4, 8, 28, 0.62); max-height: calc(100% - 170px); overflow-y: auto; display: flex; flex-direction: column; gap: 11px; animation: sheetSlideUp 240ms var(--ease-out-expo) both; }
+@keyframes sheetSlideUp {
+  from { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.97); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.home-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 2px; }
+.home-sheet-title { font-size: 0.98rem; font-weight: 800; color: #f8fafc; letter-spacing: -0.01em; }
+.home-sheet-close { width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.08); color: #e2e8f0; font-size: 1rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.home-sheet-close:active { transform: scale(0.9); }
+.home-sheet-tubes-wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 15px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.10); }
+.home-tubes-preview { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 8px; height: 48px; flex-shrink: 0; }
+.home-mini-tube { position: relative; width: 20px; height: 44px; padding: 5px 2px 2px; display: flex; flex-direction: column-reverse; gap: 0; border-radius: 4px 4px 10px 10px; background: var(--tube-glass-bg); border: 1.5px solid var(--tube-glass-border); border-top: none; overflow: hidden; }
+.home-mini-tube::after { content: ""; position: absolute; left: 2px; top: 5px; bottom: 6px; width: 1.5px; border-radius: 99px; background: var(--tube-glare-left); pointer-events: none; }
+.home-mini-tube--tilted { transform: translate3d(0, -4px, 0); }
+.home-mini-layer { width: 100%; height: 9px; border-radius: 0; }
+.home-mini-layer:first-child { border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; }
+.home-mini-layer:last-child { border-top-left-radius: 2px; border-top-right-radius: 2px; }
+.home-sheet-stats { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; font-size: 0.76rem; color: #cbd5e1; font-variant-numeric: tabular-nums; }
+.home-sheet-stats strong { color: #fef08a; }
+.home-secondary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; }
+.home-card-btn { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 5px; min-height: 70px; padding: 11px 13px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.16); background: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 55%, rgba(0, 0, 0, 0.18) 100%), rgba(24, 30, 62, 0.92); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 8px 18px rgba(0, 0, 0, 0.30); color: #f8fafc; font-family: inherit; text-align: left; cursor: pointer; touch-action: manipulation; transition: background-color 160ms ease, border-color 160ms ease, transform 150ms var(--ease-out-expo), filter 150ms ease; }
+@media (hover: hover) {
+  .home-card-btn:hover { filter: brightness(1.08); border-color: rgba(255, 255, 255, 0.32); transform: translate3d(0, -1.5px, 0); }
+}
+.home-card-btn:active { transform: translate3d(0, 1.5px, 0) scale(0.96); transition-duration: 75ms; }
+.home-card-btn--daily { border-color: rgba(251, 191, 36, 0.52); background: linear-gradient(160deg, rgba(251, 191, 36, 0.20) 0%, rgba(24, 30, 62, 0.92) 72%); }
+.home-card-btn--daily.is-daily-done { border-color: rgba(74, 222, 128, 0.56); background: linear-gradient(160deg, rgba(34, 197, 94, 0.20) 0%, rgba(24, 30, 62, 0.92) 72%); }
+.home-card-btn--reward { border-color: rgba(56, 189, 248, 0.42); }
+.home-card-btn--reward.is-claimable { border-color: rgba(251, 191, 36, 0.85); background: linear-gradient(160deg, rgba(251, 191, 36, 0.26) 0%, rgba(24, 30, 62, 0.92) 74%); box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.42), 0 0 20px rgba(251, 191, 36, 0.26); }
+.home-card-btn--reward .home-card-top svg { width: 15px; height: 15px; color: #fbbf24; flex-shrink: 0; }
+.home-card-btn--achievements .home-card-top svg { width: 15px; height: 15px; color: #c084fc; flex-shrink: 0; }
+.home-card-top { display: flex; align-items: center; gap: 7px; font-size: 0.88rem; font-weight: 800; color: #ffffff; }
+.home-card-btn--daily .home-card-top svg { width: 15px; height: 15px; color: #fbbf24; flex-shrink: 0; }
 .home-card-btn--daily.is-daily-done .home-card-top svg { color: var(--success-soft); }
-.home-card-sub { font-size: 0.8125rem; color: var(--text-secondary); line-height: 1.4; font-variant-numeric: tabular-nums; }
-.home-card-btn--reward.is-claimable .home-card-sub { color: #fde68a; font-weight: 600; }
+.home-card-sub { font-size: 0.74rem; color: #cbd5e1; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.home-card-btn--reward.is-claimable .home-card-sub { color: #fde68a; font-weight: 700; }
+.dock-tab:focus-visible,
+.home-avatar-btn:focus-visible,
+.home-gear-btn:focus-visible,
+.home-sheet-close:focus-visible { outline: 2px solid #fef08a; outline-offset: 2px; }
 /* 8C. DAILY LOGIN REWARDS, STREAKS & ACHIEVEMENTS */
 .rewards-hero-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 14px; padding: 12px 14px; margin-bottom: 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.045); border: 1px solid var(--border-subtle); font-size: 0.84375rem; font-variant-numeric: tabular-nums; }
 .rewards-streak-stat { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; color: #fde68a; }
@@ -562,6 +690,7 @@ to { transform: scaleX(1); }
 :root { --tube-width: 48px; --tube-height: 162px; --tube-radius: 24px; --layer-height: 34px; }
 .ambient-orb { opacity: 0.24; filter: blur(16px); }
 .app-shell { padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); gap: 10px; }
+body.is-home .app-shell { padding: 0; gap: 0; }
 .board-top-strip { padding: 8px 10px; border-radius: 15px; gap: 6px 8px; }
 .board-meta-cluster { font-size: 0.78125rem; gap: 5px 6px; }
 .board-settings-btn { min-height: 34px; padding: 5px 10px; font-size: 0.75rem; }
@@ -582,15 +711,20 @@ to { transform: scaleX(1); }
 .rewards-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .reward-day-card--milestone { grid-column: span 2; }
 .achievements-grid { grid-template-columns: 1fr; }
-.home-hero { padding: 22px 16px 18px; border-radius: 22px; }
-.home-title,
-.splash-title { font-size: 1.75rem; }
-.home-secondary-grid { grid-template-columns: 1fr; }
-.home-card-btn { min-height: 68px; padding: 12px 15px; }
+.home-secondary-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.home-card-btn { min-height: 66px; padding: 10px 12px; }
+.home-top-hud { left: 10px; right: 10px; gap: 6px; }
+.home-avatar-btn { width: 44px; height: 44px; border-radius: 13px; }
+.home-gear-btn { width: 42px; height: 42px; }
+.hud-cream-pill { min-height: 34px; font-size: 0.86rem; padding: 0 10px 0 28px; }
+.hud-cream-pill--stars { padding-right: 22px; }
+.hud-pill-icon { width: 31px; height: 31px; left: -7px; }
+.home-cta-zone { bottom: calc(82px + env(safe-area-inset-bottom)); }
+.home-play-btn { min-width: 214px; min-height: 62px; padding: 10px 28px; border-radius: 20px; }
+.home-play-title { font-size: 1.56rem; }
 .settings-card { padding: 18px 16px; border-radius: 18px; }
 .settings-row { align-items: flex-start; }
 .action-btn { min-height: 40px; padding: 7px 12px; font-size: 0.78125rem; }
-.home-play-btn { min-width: 210px; min-height: 48px; padding: 9px 20px; }
 .modal-card { padding: 24px 18px 20px; border-radius: 22px; }
 .win-stats-row { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 10px 8px; }
 .modal-actions { flex-wrap: wrap; }
@@ -641,152 +775,471 @@ to { transform: scaleX(1); }
   <!-- Unified FX Canvas for pouring bubbles/splashes & win confetti -->
   <canvas id="fx-canvas" class="is-hidden" aria-hidden="true"></canvas>
 
-  <!-- Welcome / Splash Screen -->
-  <section id="splash-screen" class="splash-screen" role="status" aria-label="Welcome to Water Sort Puzzle">
-    <div class="splash-content">
-      <div class="splash-logo" aria-hidden="true">
-        <div class="splash-tube">
-          <div id="splash-layer-1" class="splash-layer splash-layer--1"></div>
-          <div id="splash-layer-2" class="splash-layer splash-layer--2"></div>
-          <div id="splash-layer-3" class="splash-layer splash-layer--3"></div>
-        </div>
+  <!-- PAGE 1: Dark Noodle Games Studio Intro -->
+  <section id="splash-screen" class="splash-screen" role="status" aria-label="Noodle Games">
+    <div class="studio-content">
+      <div class="studio-ambient-ring" aria-hidden="true"></div>
+      <div class="studio-logo-wrap" aria-hidden="true">
+        <svg class="studio-logo-svg" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ng-fork-grad" x1="28" y1="152" x2="140" y2="26" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#87a9da" />
+              <stop offset="50%" stop-color="#6084bc" />
+              <stop offset="100%" stop-color="#45679b" />
+            </linearGradient>
+            <linearGradient id="ng-fork-shine" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#c3d9f8" stop-opacity="0.8" />
+              <stop offset="100%" stop-color="#5c82bd" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="ng-noodle-grad" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stop-color="#ffe568" />
+              <stop offset="45%" stop-color="#ffc11c" />
+              <stop offset="100%" stop-color="#ea8c00" />
+            </linearGradient>
+            <linearGradient id="ng-noodle-hi" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fff4b8" stop-opacity="0.92" />
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <!-- Tilted Slate-Blue Fork -->
+          <g transform="rotate(42 90 90)">
+            <!-- Handle -->
+            <path d="M74 114 L74 150 C74 154 77 156 80 156 L100 156 C103 156 106 154 106 150 L106 114 L120 100 C124 96 126 90 126 84 L126 30 C126 24 121 20 116 20 C111 20 107 24 107 30 L107 62 C107 66 104 69 100.5 69 C97 69 94.5 66 94.5 62 L94.5 29 C94.5 23 90.5 19 85.5 19 C80.5 19 76.5 23 76.5 29 L76.5 62 C76.5 66 74 69 70.5 69 C67 69 64.5 66 64.5 62 L64.5 30 C64.5 24 60 20 55 20 C50 20 46 24 46 30 L46 84 C46 90 48 96 52 100 Z"
+                  fill="url(#ng-fork-grad)" stroke="#233756" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <!-- Subtle specular bevel on handle -->
+            <rect x="80" y="114" width="7" height="36" rx="3.5" fill="url(#ng-fork-shine)" opacity="0.55" />
+            <!-- Dark oval gaps visible beneath noodle coils -->
+            <ellipse cx="70.5" cy="79" rx="5.6" ry="7.5" fill="#101827" />
+            <ellipse cx="100.5" cy="79" rx="5.6" ry="7.5" fill="#101827" />
+            <!-- Noodle Coil Wrap (4 stacked plump golden strands) -->
+            <g transform="rotate(-11 86 58)">
+              <!-- Dangling noodle tail -->
+              <path d="M114 70 C128 74 134 90 128 103 C122 115 130 126 144 128" stroke="#8a4400" stroke-width="18" stroke-linecap="round" fill="none" />
+              <path d="M114 70 C128 74 134 90 128 103 C122 115 130 126 144 128" stroke="url(#ng-noodle-grad)" stroke-width="11" stroke-linecap="round" fill="none" />
+              <path d="M116 68 C126 72 132 86 127 99" stroke="#fff3b0" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.72" />
+              <!-- Coil 4 (bottom) -->
+              <rect x="43" y="64" width="88" height="14" rx="7" fill="url(#ng-noodle-grad)" stroke="#8a4400" stroke-width="3.6" />
+              <rect x="49" y="66.5" width="72" height="4" rx="2" fill="url(#ng-noodle-hi)" />
+              <!-- Coil 3 -->
+              <rect x="41" y="53" width="92" height="14" rx="7" fill="url(#ng-noodle-grad)" stroke="#8a4400" stroke-width="3.6" />
+              <rect x="47" y="55.5" width="76" height="4" rx="2" fill="url(#ng-noodle-hi)" />
+              <!-- Coil 2 -->
+              <rect x="42" y="42" width="90" height="14" rx="7" fill="url(#ng-noodle-grad)" stroke="#8a4400" stroke-width="3.6" />
+              <rect x="48" y="44.5" width="74" height="4" rx="2" fill="url(#ng-noodle-hi)" />
+              <!-- Coil 1 (top) -->
+              <rect x="44" y="31" width="86" height="14" rx="7" fill="url(#ng-noodle-grad)" stroke="#8a4400" stroke-width="3.6" />
+              <rect x="50" y="33.5" width="70" height="4" rx="2" fill="url(#ng-noodle-hi)" />
+            </g>
+          </g>
+        </svg>
       </div>
-      <h1 class="splash-title">Water Sort Puzzle</h1>
-      <p class="splash-subtitle">Sort the Colors &bull; Relax your Mind</p>
-      <div class="splash-loader-track" aria-hidden="true">
-        <div class="splash-loader-bar"></div>
+      <div class="studio-wordmark">
+        <h1 class="studio-title">NOODLE</h1>
+        <p class="studio-subtitle">GAMES</p>
+      </div>
+      <div class="studio-bar-track" aria-hidden="true">
+        <div class="studio-bar-fill"></div>
       </div>
       <span class="splash-hint">Tap anywhere to continue</span>
+    </div>
+  </section>
+
+  <!-- PAGE 2: Character Artwork Loading Screen with 3 Live Filling Potions -->
+  <section id="loading-screen" class="loading-screen is-hidden" role="status" aria-label="Loading Water Sort Puzzle">
+    <div class="fantasy-stage">
+      <div class="fantasy-wing-bg" aria-hidden="true"></div>
+      <div class="fantasy-frame">
+        <img class="fantasy-art" src="/assets/aistudio/WhatsApp_Image_2026-12-21_at_6.53.09_AM__1__ca2f3544.jpeg" alt="Wizard alligator, flying carpet elephant, and spellbook pig outside the potion castle" decoding="async" />
+        <div class="fantasy-sparkles" aria-hidden="true">
+          <span class="fantasy-sparkle"></span>
+          <span class="fantasy-sparkle"></span>
+          <span class="fantasy-sparkle"></span>
+          <span class="fantasy-sparkle"></span>
+          <span class="fantasy-sparkle"></span>
+          <span class="fantasy-sparkle"></span>
+        </div>
+        <div class="fantasy-floor-veil" aria-hidden="true"></div>
+        <div class="loading-hud">
+          <div class="loading-potions" aria-hidden="true">
+            <!-- Blue Potion Bottle -->
+            <div class="load-potion">
+              <svg viewBox="0 0 56 76" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <clipPath id="lp-clip-1"><rect x="9" y="25" width="38" height="43" rx="13" /></clipPath>
+                  <linearGradient id="lp-liq-1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#7dd3fc" />
+                    <stop offset="45%" stop-color="#0ea5e9" />
+                    <stop offset="100%" stop-color="#0369a1" />
+                  </linearGradient>
+                  <linearGradient id="lp-cork" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#f59e0b" />
+                    <stop offset="50%" stop-color="#d97706" />
+                    <stop offset="100%" stop-color="#92400e" />
+                  </linearGradient>
+                </defs>
+                <rect x="19" y="4" width="18" height="11" rx="3" fill="url(#lp-cork)" stroke="#78350f" stroke-width="2" />
+                <rect x="15" y="13" width="26" height="6" rx="3" fill="#e0f2fe" fill-opacity="0.88" stroke="#93c5fd" stroke-width="1.5" />
+                <rect x="7" y="21" width="42" height="50" rx="15" fill="rgba(224,242,254,0.28)" stroke="#ffffff" stroke-opacity="0.82" stroke-width="2.5" />
+                <g clip-path="url(#lp-clip-1)">
+                  <rect id="load-potion-fill-1" class="load-potion-liquid" x="7" y="25" width="42" height="45" fill="url(#lp-liq-1)" style="transform: scaleY(0.15);" />
+                </g>
+                <rect x="13" y="27" width="5" height="29" rx="2.5" fill="#ffffff" fill-opacity="0.58" />
+                <circle cx="38" cy="34" r="2.6" fill="#ffffff" fill-opacity="0.65" />
+              </svg>
+            </div>
+            <!-- Amber Orange Potion Bottle -->
+            <div class="load-potion">
+              <svg viewBox="0 0 56 76" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <clipPath id="lp-clip-2"><rect x="9" y="25" width="38" height="43" rx="13" /></clipPath>
+                  <linearGradient id="lp-liq-2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#fde047" />
+                    <stop offset="45%" stop-color="#f97316" />
+                    <stop offset="100%" stop-color="#c2410c" />
+                  </linearGradient>
+                </defs>
+                <rect x="19" y="4" width="18" height="11" rx="3" fill="url(#lp-cork)" stroke="#78350f" stroke-width="2" />
+                <rect x="15" y="13" width="26" height="6" rx="3" fill="#ffedd5" fill-opacity="0.88" stroke="#fdba74" stroke-width="1.5" />
+                <rect x="7" y="21" width="42" height="50" rx="15" fill="rgba(255,237,213,0.28)" stroke="#ffffff" stroke-opacity="0.82" stroke-width="2.5" />
+                <g clip-path="url(#lp-clip-2)">
+                  <rect id="load-potion-fill-2" class="load-potion-liquid" x="7" y="25" width="42" height="45" fill="url(#lp-liq-2)" style="transform: scaleY(0.10);" />
+                </g>
+                <rect x="13" y="27" width="5" height="29" rx="2.5" fill="#ffffff" fill-opacity="0.58" />
+                <circle cx="38" cy="34" r="2.6" fill="#ffffff" fill-opacity="0.65" />
+              </svg>
+            </div>
+            <!-- Ruby Red Potion Bottle -->
+            <div class="load-potion">
+              <svg viewBox="0 0 56 76" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <clipPath id="lp-clip-3"><rect x="9" y="25" width="38" height="43" rx="13" /></clipPath>
+                  <linearGradient id="lp-liq-3" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#fda4af" />
+                    <stop offset="45%" stop-color="#ef4444" />
+                    <stop offset="100%" stop-color="#991b1b" />
+                  </linearGradient>
+                </defs>
+                <rect x="19" y="4" width="18" height="11" rx="3" fill="url(#lp-cork)" stroke="#78350f" stroke-width="2" />
+                <rect x="15" y="13" width="26" height="6" rx="3" fill="#ffe4e6" fill-opacity="0.88" stroke="#fda4af" stroke-width="1.5" />
+                <rect x="7" y="21" width="42" height="50" rx="15" fill="rgba(255,228,230,0.28)" stroke="#ffffff" stroke-opacity="0.82" stroke-width="2.5" />
+                <g clip-path="url(#lp-clip-3)">
+                  <rect id="load-potion-fill-3" class="load-potion-liquid" x="7" y="25" width="42" height="45" fill="url(#lp-liq-3)" style="transform: scaleY(0.05);" />
+                </g>
+                <rect x="13" y="27" width="5" height="29" rx="2.5" fill="#ffffff" fill-opacity="0.58" />
+                <circle cx="38" cy="34" r="2.6" fill="#ffffff" fill-opacity="0.65" />
+              </svg>
+            </div>
+          </div>
+          <div id="loading-pct" class="load-pct">0%</div>
+          <div class="load-track" aria-hidden="true">
+            <div id="loading-bar-fill" class="load-track-fill"></div>
+          </div>
+          <span class="load-caption">Brewing magical puzzles&hellip;</span>
+          <span class="load-skip-hint">Tap to skip</span>
+        </div>
+      </div>
     </div>
   </section>
 
   <div class="app-shell">
     <!-- Main Stage: switches cleanly between Home, Active Board, Level Select, Settings, and Achievements -->
     <main class="main-stage">
-      <!-- Home Screen -->
+      <!-- PAGE 3: Redesigned Fantasy Home Screen -->
       <section id="home-screen" class="home-screen screen-panel is-hidden" aria-label="Home screen">
-        <div class="home-hero">
-          <div id="home-tubes-preview" class="home-tubes-preview" aria-hidden="true"></div>
-          <h1 class="home-title">Water Sort Puzzle</h1>
-          <p class="home-subtitle">Sort vibrant liquid layers into sealed glass tubes across unlimited progressive levels, timed &amp; move challenges, or pure Zen calm.</p>
-          <div class="home-stats-line">
-            <span>Theme: <strong id="home-theme-value">Classic Dark</strong></span>
-            <span class="meta-sep" aria-hidden="true">&middot;</span>
-            <span>Streak: <strong id="home-streak-value">1 Day</strong></span>
-            <span class="meta-sep" aria-hidden="true">&middot;</span>
-            <span>Highest: <strong id="home-highest-value">Level 1</strong></span>
-            <span class="meta-sep" aria-hidden="true">&middot;</span>
-            <span id="home-completed-value">0 Solved</span>
-            <span class="meta-sep" aria-hidden="true">&middot;</span>
-            <span id="home-stars-value">0 ★</span>
-          </div>
-        </div>
-
-        <div class="home-menu">
-          <button id="home-play-btn" class="home-play-btn" type="button">
-            <span class="home-play-text">
-              <span id="home-play-label" class="home-play-title">Play Level 1</span>
-              <span id="home-play-sub" class="home-play-sub">Unlimited Progression &middot; Easy</span>
-            </span>
-            <span class="home-play-arrow" aria-hidden="true">&rarr;</span>
-          </button>
-
-          <div class="home-modes-section">
-            <span class="home-modes-label">Challenge &amp; Relax Modes</span>
-            <div class="home-challenge-grid">
-              <button id="home-time-attack-btn" class="challenge-mode-btn challenge-mode-btn--time" type="button">
-                <span class="challenge-mode-head">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="13" r="8" />
-                    <path d="M12 9v4l2.5 2.5" />
-                    <path d="M5 3 2 6" />
-                    <path d="m22 6-3-3" />
-                    <path d="M12 5V2" />
-                  </svg>
-                  <span>Time Attack</span>
-                </span>
-                <span id="home-time-attack-sub" class="challenge-mode-sub">Beat the clock &middot; Faster = 3★</span>
-              </button>
-
-              <button id="home-limited-moves-btn" class="challenge-mode-btn challenge-mode-btn--moves" type="button">
-                <span class="challenge-mode-head">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10" />
-                    <circle cx="12" cy="12" r="6" />
-                    <circle cx="12" cy="12" r="2" />
-                  </svg>
-                  <span>Limited Moves</span>
-                </span>
-                <span id="home-limited-moves-sub" class="challenge-mode-sub">Strict move cap &middot; Zero waste</span>
-              </button>
-
-              <button id="home-zen-btn" class="challenge-mode-btn challenge-mode-btn--zen" type="button">
-                <span class="challenge-mode-head">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 22c4-3 7-7 7-11a7 7 0 0 0-14 0c0 4 3 8 7 11Z" />
-                    <path d="M12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
-                  </svg>
-                  <span>Zen Mode</span>
-                </span>
-                <span id="home-zen-sub" class="challenge-mode-sub">No stars, no rush &middot; Infinite undos</span>
-              </button>
+        <div class="fantasy-stage">
+          <div class="fantasy-wing-bg" aria-hidden="true"></div>
+          <div class="fantasy-frame">
+            <img class="fantasy-art" src="/assets/aistudio/WhatsApp_Image_2026-12-21_at_6.53.09_AM__1__ca2f3544.jpeg" alt="" aria-hidden="true" decoding="async" />
+            <div class="fantasy-top-scrim" aria-hidden="true"></div>
+            <div class="fantasy-sparkles" aria-hidden="true">
+              <span class="fantasy-sparkle"></span>
+              <span class="fantasy-sparkle"></span>
+              <span class="fantasy-sparkle"></span>
+              <span class="fantasy-sparkle"></span>
+              <span class="fantasy-sparkle"></span>
+              <span class="fantasy-sparkle"></span>
             </div>
-          </div>
+            <div class="fantasy-floor-veil" aria-hidden="true"></div>
 
-          <div class="home-secondary-grid">
-            <button id="home-daily-btn" class="home-card-btn home-card-btn--daily" type="button">
-              <span class="home-card-top">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            <!-- Top Game HUD Bar (real live Stars, Streak, Avatar & Settings) -->
+            <header class="home-top-hud">
+              <button id="home-avatar-btn" class="home-avatar-btn" type="button" aria-label="Player profile and settings" title="Profile &amp; Settings">
+                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="av-bg" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#38bdf8" />
+                      <stop offset="100%" stop-color="#0284c7" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="64" height="64" fill="url(#av-bg)" />
+                  <path d="M12 64 C14 48 22 44 32 44 C42 44 50 48 52 64 Z" fill="#8b5cf6" />
+                  <path d="M17 31 C15 17 22 10 32 10 C42 10 49 17 47 31 C49 38 45 43 41 44 L23 44 C19 43 15 38 17 31 Z" fill="#ec4899" />
+                  <ellipse cx="32" cy="31" rx="12" ry="13" fill="#fed7aa" />
+                  <path d="M19 25 C24 18 40 18 45 25 C43 15 21 15 19 25 Z" fill="#f43f5e" />
+                  <!-- Fun heart-tinted wizard glasses -->
+                  <path d="M20 27 L30 27 C30 33 27 36 25 36 C22 36 20 33 20 27 Z" fill="#581c87" stroke="#c084fc" stroke-width="2" />
+                  <path d="M34 27 L44 27 C44 33 42 36 39 36 C37 36 34 33 34 27 Z" fill="#581c87" stroke="#c084fc" stroke-width="2" />
+                  <line x1="30" y1="29" x2="34" y2="29" stroke="#c084fc" stroke-width="2" />
+                  <path d="M28 38 Q32 42 36 38" stroke="#be123c" stroke-width="2" stroke-linecap="round" fill="none" />
                 </svg>
-                <span>Daily Challenge</span>
-              </span>
-              <span id="home-daily-sub" class="home-card-sub">Today&apos;s seeded puzzle</span>
-            </button>
+              </button>
 
-            <button id="home-rewards-btn" class="home-card-btn home-card-btn--reward" type="button">
-              <span class="home-card-top">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="20 12 20 22 4 22 4 12" />
-                  <rect x="2" y="7" width="20" height="5" />
-                  <line x1="12" y1="22" x2="12" y2="7" />
-                  <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
-                  <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+              <div class="home-hud-pills">
+                <button id="home-stars-pill" class="hud-cream-pill hud-cream-pill--stars" type="button" title="Stars earned — tap for Daily Rewards">
+                  <span class="hud-pill-icon" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <linearGradient id="hud-star-g" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#fef08a" />
+                          <stop offset="55%" stop-color="#f59e0b" />
+                          <stop offset="100%" stop-color="#b45309" />
+                        </linearGradient>
+                      </defs>
+                      <circle cx="20" cy="20" r="17" fill="url(#hud-star-g)" stroke="#ffffff" stroke-width="2.5" />
+                      <polygon points="20,9 23.2,15.6 30.5,16.6 25.2,21.7 26.5,29 20,25.5 13.5,29 14.8,21.7 9.5,16.6 16.8,15.6" fill="#fef9c3" stroke="#92400e" stroke-width="1.2" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <span id="home-stars-value">0</span>
+                  <span class="hud-pill-plus" aria-hidden="true">+</span>
+                </button>
+
+                <div class="hud-cream-pill" title="Daily login streak">
+                  <span class="hud-pill-icon" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <linearGradient id="hud-heart-g" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#fb7185" />
+                          <stop offset="55%" stop-color="#ef4444" />
+                          <stop offset="100%" stop-color="#991b1b" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M20 35 C20 35 5 25 5 14.5 C5 9.2 9.2 5.5 14 5.5 C16.9 5.5 19 7.1 20 8.8 C21 7.1 23.1 5.5 26 5.5 C30.8 5.5 35 9.2 35 14.5 C35 25 20 35 20 35 Z" fill="url(#hud-heart-g)" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round" />
+                      <ellipse cx="13.5" cy="12.5" rx="3.4" ry="2" transform="rotate(-28 13.5 12.5)" fill="#ffffff" fill-opacity="0.65" />
+                    </svg>
+                  </span>
+                  <span id="home-streak-value">1 Day</span>
+                </div>
+              </div>
+
+              <button id="home-settings-btn" class="home-gear-btn" type="button" aria-label="Settings and Menu" title="Settings &amp; Menu">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="2.2" />
+                  <path d="M19.4 13a7.9 7.9 0 0 0 0-2l2-1.5a.5.5 0 0 0 .1-.6l-1.9-3.3a.5.5 0 0 0-.6-.2l-2.4 1a7.4 7.4 0 0 0-1.7-1l-.4-2.5a.5.5 0 0 0-.5-.4h-3.8a.5.5 0 0 0-.5.4l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1a.5.5 0 0 0-.6.2L2.5 8.9a.5.5 0 0 0 .1.6l2 1.5a7.9 7.9 0 0 0 0 2l-2 1.5a.5.5 0 0 0-.1.6l1.9 3.3c.1.2.4.3.6.2l2.4-1c.5.4 1.1.7 1.7 1l.4 2.5c0 .2.2.4.5.4h3.8c.3 0 .5-.2.5-.4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1c.2.1.5 0 .6-.2l1.9-3.3a.5.5 0 0 0-.1-.6l-2-1.5Z" />
                 </svg>
-                <span>Daily Rewards</span>
-              </span>
-              <span id="home-rewards-sub" class="home-card-sub">Tap to claim today&apos;s bonus</span>
-            </button>
+              </button>
+            </header>
 
-            <button id="home-endless-btn" class="home-card-btn" type="button">
-              <span class="home-card-top">Endless / Random</span>
-              <span id="home-endless-sub" class="home-card-sub">Infinite solvable levels</span>
-            </button>
+            <!-- Compact translucent status strip in upper sky -->
+            <div class="home-mini-meta" aria-label="Progress summary">
+              <span id="home-theme-value">Classic Dark</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>Best <strong id="home-highest-value">Level 1</strong></span>
+              <span aria-hidden="true">&middot;</span>
+              <span id="home-completed-value">0 Solved</span>
+            </div>
 
-            <button id="home-levels-btn" class="home-card-btn" type="button">
-              <span class="home-card-top">Level Select</span>
-              <span class="home-card-sub">Browse unlimited Easy to Expert stages</span>
-            </button>
+            <!-- Hero Emerald/Gold 3D Play Button -->
+            <div class="home-cta-zone">
+              <button id="home-play-btn" class="home-play-btn" type="button">
+                <span class="home-play-text">
+                  <span id="home-play-label" class="home-play-title">Level 1</span>
+                </span>
+              </button>
+              <span id="home-play-sub" class="home-play-sub">Easy &middot; 2 Colors &middot; Water Sort</span>
+            </div>
 
-            <button id="home-achievements-btn" class="home-card-btn home-card-btn--achievements" type="button">
-              <span class="home-card-top">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
-                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
-                  <path d="M4 22h16" />
-                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
-                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
-                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
-                </svg>
-                <span>Achievements</span>
-              </span>
-              <span id="home-achievements-sub" class="home-card-sub">0 / 12 Unlocked</span>
-            </button>
+            <!-- Backdrop for Home Popover Sheets -->
+            <div id="home-sheet-backdrop" class="home-sheet-backdrop is-hidden" aria-hidden="true"></div>
 
-            <button id="home-settings-btn" class="home-card-btn" type="button">
-              <span class="home-card-top">Settings &amp; Menu</span>
-              <span class="home-card-sub">Navigation, modes, themes, sound &amp; progress</span>
-            </button>
+            <!-- Slide-up Sheet 1: Modes, Endless, Preview & Themes (opened from Shop/Modes tab) -->
+            <div id="home-modes-sheet" class="home-sheet is-hidden" role="dialog" aria-label="Game modes and themes">
+              <div class="home-sheet-head">
+                <h2 class="home-sheet-title">Challenge &amp; Relax Modes</h2>
+                <button id="home-modes-close" class="home-sheet-close" type="button" aria-label="Close modes menu">&times;</button>
+              </div>
+              <div class="home-sheet-tubes-wrap">
+                <div id="home-tubes-preview" class="home-tubes-preview" aria-hidden="true"></div>
+                <div class="home-sheet-stats">
+                  <strong>Pick your next puzzle vibe</strong>
+                  <span>Beat clocks, cap your moves, or relax endlessly with adaptive difficulty.</span>
+                </div>
+                <button id="home-themes-btn" class="action-btn" type="button">Themes</button>
+              </div>
+              <div class="home-secondary-grid">
+                <button id="home-time-attack-btn" class="challenge-mode-btn challenge-mode-btn--time" type="button">
+                  <span class="challenge-mode-head">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="13" r="8" />
+                      <path d="M12 9v4l2.5 2.5" />
+                      <path d="M5 3 2 6" />
+                      <path d="m22 6-3-3" />
+                      <path d="M12 5V2" />
+                    </svg>
+                    <span>Time Attack</span>
+                  </span>
+                  <span id="home-time-attack-sub" class="challenge-mode-sub">Beat the clock &middot; Faster = 3★</span>
+                </button>
+
+                <button id="home-limited-moves-btn" class="challenge-mode-btn challenge-mode-btn--moves" type="button">
+                  <span class="challenge-mode-head">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" />
+                      <circle cx="12" cy="12" r="6" />
+                      <circle cx="12" cy="12" r="2" />
+                    </svg>
+                    <span>Limited Moves</span>
+                  </span>
+                  <span id="home-limited-moves-sub" class="challenge-mode-sub">Strict move cap &middot; Zero waste</span>
+                </button>
+
+                <button id="home-zen-btn" class="challenge-mode-btn challenge-mode-btn--zen" type="button">
+                  <span class="challenge-mode-head">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 22c4-3 7-7 7-11a7 7 0 0 0-14 0c0 4 3 8 7 11Z" />
+                      <path d="M12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
+                    </svg>
+                    <span>Zen Mode</span>
+                  </span>
+                  <span id="home-zen-sub" class="challenge-mode-sub">No stars, no rush &middot; Infinite undos</span>
+                </button>
+
+                <button id="home-endless-btn" class="home-card-btn" type="button">
+                  <span class="home-card-top">Endless / Random</span>
+                  <span id="home-endless-sub" class="home-card-sub">Infinite solvable levels</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Slide-up Sheet 2: Daily Hub (Challenge + Login Rewards, opened from Calendar tab) -->
+            <div id="home-daily-sheet" class="home-sheet is-hidden" role="dialog" aria-label="Daily challenge and rewards">
+              <div class="home-sheet-head">
+                <h2 class="home-sheet-title">Daily Hub</h2>
+                <button id="home-daily-close" class="home-sheet-close" type="button" aria-label="Close daily menu">&times;</button>
+              </div>
+              <div class="home-secondary-grid">
+                <button id="home-daily-btn" class="home-card-btn home-card-btn--daily" type="button">
+                  <span class="home-card-top">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg>
+                    <span>Daily Challenge</span>
+                  </span>
+                  <span id="home-daily-sub" class="home-card-sub">Today&apos;s seeded puzzle</span>
+                </button>
+
+                <button id="home-rewards-btn" class="home-card-btn home-card-btn--reward" type="button">
+                  <span class="home-card-top">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 12 20 22 4 22 4 12" />
+                      <rect x="2" y="7" width="20" height="5" />
+                      <line x1="12" y1="22" x2="12" y2="7" />
+                      <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+                      <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+                    </svg>
+                    <span>Daily Rewards</span>
+                  </span>
+                  <span id="home-rewards-sub" class="home-card-sub">Tap to claim today&apos;s bonus</span>
+                </button>
+              </div>
+              <span id="home-achievements-sub" style="display:none;">0 / 12 Unlocked</span>
+            </div>
+
+            <!-- Royal-Blue Glossy 5-Tab Bottom Navigation Dock -->
+            <nav class="home-bottom-dock" aria-label="Home navigation">
+              <button id="dock-modes-btn" class="dock-tab" type="button" aria-expanded="false" aria-controls="home-modes-sheet">
+                <span class="dock-tab-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="10" y="21" width="28" height="20" rx="3" fill="#7c3aed" stroke="#4c1d95" stroke-width="2" />
+                    <rect x="15" y="26" width="18" height="15" rx="2" fill="#2e1065" />
+                    <path d="M6 19 L11 8 H37 L42 19 Z" fill="#a855f7" stroke="#581c87" stroke-width="2" stroke-linejoin="round" />
+                    <path d="M14 8 L11 19 H18 L20 8 Z" fill="#f5f3ff" />
+                    <path d="M28 8 L30 19 H37 L34 8 Z" fill="#f5f3ff" />
+                    <path d="M6 19 Q10.5 25 15 19 Q19.5 25 24 19 Q28.5 25 33 19 Q37.5 25 42 19 Z" fill="#e9d5ff" stroke="#581c87" stroke-width="1.5" />
+                    <rect x="18" y="30" width="12" height="5" rx="2" fill="#fbbf24" />
+                  </svg>
+                </span>
+                <span class="dock-tab-label">Modes</span>
+              </button>
+
+              <button id="home-achievements-btn" class="dock-tab" type="button" title="Achievements">
+                <span class="dock-tab-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="dk-trophy" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#fef08a" />
+                        <stop offset="55%" stop-color="#fbbf24" />
+                        <stop offset="100%" stop-color="#b45309" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M13 11 H8 C8 20 12 24 16 24" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+                    <path d="M35 11 H40 C40 20 36 24 32 24" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+                    <path d="M13 7 H35 V21 C35 28 30 32 24 32 C18 32 13 28 13 21 Z" fill="url(#dk-trophy)" stroke="#92400e" stroke-width="2.2" />
+                    <rect x="20" y="31" width="8" height="7" fill="#d97706" />
+                    <rect x="14" y="37" width="20" height="6" rx="2.5" fill="url(#dk-trophy)" stroke="#92400e" stroke-width="2" />
+                    <ellipse cx="19" cy="15" rx="2.5" ry="5" fill="#ffffff" fill-opacity="0.52" />
+                  </svg>
+                </span>
+                <span class="dock-tab-label">Trophies</span>
+              </button>
+
+              <button id="dock-home-btn" class="dock-tab dock-tab--home is-active" type="button" aria-current="page">
+                <span class="dock-tab-icon" aria-hidden="true">
+                  <svg viewBox="0 0 60 68" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="dk-pot-liq" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#d946ef" />
+                        <stop offset="50%" stop-color="#9333ea" />
+                        <stop offset="100%" stop-color="#581c87" />
+                      </linearGradient>
+                      <linearGradient id="dk-pot-cork" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#fde047" />
+                        <stop offset="55%" stop-color="#f59e0b" />
+                        <stop offset="100%" stop-color="#b45309" />
+                      </linearGradient>
+                    </defs>
+                    <ellipse cx="30" cy="60" rx="20" ry="6" fill="rgba(22,8,54,0.45)" />
+                    <rect x="19" y="5" width="22" height="12" rx="4" fill="url(#dk-pot-cork)" stroke="#92400e" stroke-width="2.2" />
+                    <rect x="15" y="15" width="30" height="7" rx="3.5" fill="#fde68a" stroke="#92400e" stroke-width="1.8" />
+                    <circle cx="30" cy="40" r="22" fill="rgba(243,232,255,0.42)" stroke="#ffffff" stroke-width="3" />
+                    <path d="M11 36 C17 31 24 39 30 35 C37 30 43 38 49 36 A20 20 0 1 1 11 36 Z" fill="url(#dk-pot-liq)" />
+                    <ellipse cx="30" cy="36" rx="18" ry="4.5" fill="#f0abfc" fill-opacity="0.72" />
+                    <path d="M16 32 C16 25 22 21 26 21" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" fill="none" opacity="0.82" />
+                    <circle cx="40" cy="27" r="3" fill="#ffffff" fill-opacity="0.78" />
+                  </svg>
+                </span>
+                <span class="dock-tab-label">Home</span>
+              </button>
+
+              <button id="home-levels-btn" class="dock-tab" type="button" title="Level Select">
+                <span class="dock-tab-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 8 H38 V28 L24 41 L10 28 Z" fill="#8b5cf6" stroke="#fbbf24" stroke-width="3.2" stroke-linejoin="round" />
+                    <path d="M15 13 H33 V25 L24 34 L15 25 Z" fill="#6d28d9" />
+                    <polygon points="24,15 26.8,20.5 32.8,21.3 28.4,25.5 29.5,31.4 24,28.5 18.5,31.4 19.6,25.5 15.2,21.3 21.2,20.5" fill="#fde047" stroke="#92400e" stroke-width="1" />
+                  </svg>
+                </span>
+                <span class="dock-tab-label">Levels</span>
+              </button>
+
+              <button id="dock-daily-btn" class="dock-tab" type="button" aria-expanded="false" aria-controls="home-daily-sheet">
+                <span class="dock-tab-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="10" width="32" height="30" rx="5" fill="#fffbeb" stroke="#7c3aed" stroke-width="3" />
+                    <path d="M8 15 C8 12.2 10.2 10 13 10 H35 C37.8 10 40 12.2 40 15 V20 H8 Z" fill="#9333ea" />
+                    <rect x="15" y="6" width="4" height="8" rx="2" fill="#fbbf24" stroke="#78350f" stroke-width="1.2" />
+                    <rect x="29" y="6" width="4" height="8" rx="2" fill="#fbbf24" stroke="#78350f" stroke-width="1.2" />
+                    <rect x="14" y="25" width="5" height="5" rx="1.2" fill="#a855f7" />
+                    <rect x="21.5" y="25" width="5" height="5" rx="1.2" fill="#fbbf24" />
+                    <rect x="29" y="25" width="5" height="5" rx="1.2" fill="#a855f7" />
+                    <rect x="14" y="32" width="5" height="5" rx="1.2" fill="#a855f7" />
+                    <rect x="21.5" y="32" width="5" height="5" rx="1.2" fill="#a855f7" />
+                    <rect x="29" y="32" width="5" height="5" rx="1.2" fill="#4ade80" />
+                  </svg>
+                  <span id="dock-daily-dot" class="dock-notif-dot is-hidden" aria-hidden="true"></span>
+                </span>
+                <span class="dock-tab-label">Daily</span>
+              </button>
+            </nav>
           </div>
         </div>
       </section>
@@ -3618,7 +4071,11 @@ const state = {
   achievementsBackView: "HOME",
   settingsBackView: "HOME",
   levelsBackView: "HOME",
+  splashPhase: "STUDIO", // "STUDIO" | "LOADING" | "DONE"
   splashDismissed: false,
+  openHomeSheet: null,   // "modes" | "daily" | null
+  splashTimerId: null,
+  loadingRafId: null,
   levelIndex: _initialLevelIndex,
   levelSelectPage: Math.floor(_initialLevelIndex / 10),
   campaignInitialTubes: [],
@@ -3680,12 +4137,27 @@ const state = {
 };
 const dom = {
   splashScreen: document.getElementById("splash-screen"),
-  splashLayer1: document.getElementById("splash-layer-1"),
-  splashLayer2: document.getElementById("splash-layer-2"),
-  splashLayer3: document.getElementById("splash-layer-3"),
+  loadingScreen: document.getElementById("loading-screen"),
+  loadingPct: document.getElementById("loading-pct"),
+  loadingBarFill: document.getElementById("loading-bar-fill"),
+  loadPotionFill1: document.getElementById("load-potion-fill-1"),
+  loadPotionFill2: document.getElementById("load-potion-fill-2"),
+  loadPotionFill3: document.getElementById("load-potion-fill-3"),
   hudFooter: document.getElementById("hud-footer"),
   homeNavBtn: document.getElementById("home-nav-btn"),
   homeScreen: document.getElementById("home-screen"),
+  homeAvatarBtn: document.getElementById("home-avatar-btn"),
+  homeStarsPill: document.getElementById("home-stars-pill"),
+  homeThemesBtn: document.getElementById("home-themes-btn"),
+  homeSheetBackdrop: document.getElementById("home-sheet-backdrop"),
+  homeModesSheet: document.getElementById("home-modes-sheet"),
+  homeModesClose: document.getElementById("home-modes-close"),
+  homeDailySheet: document.getElementById("home-daily-sheet"),
+  homeDailyClose: document.getElementById("home-daily-close"),
+  dockModesBtn: document.getElementById("dock-modes-btn"),
+  dockHomeBtn: document.getElementById("dock-home-btn"),
+  dockDailyBtn: document.getElementById("dock-daily-btn"),
+  dockDailyDot: document.getElementById("dock-daily-dot"),
   homeTubesPreview: document.getElementById("home-tubes-preview"),
   homeThemeValue: document.getElementById("home-theme-value"),
   homeStreakValue: document.getElementById("home-streak-value"),
@@ -4026,29 +4498,134 @@ function getTiltForUnits(units) {
    10. SPLASH SEQUENCE & MULTI-SCREEN VIEW SWITCHING
    ======================================================================= */
 function paintSplashLogo() {
-  const palette = getActivePalette();
-  dom.splashLayer1.style.background = palette.blue.gradient;
-  dom.splashLayer2.style.background = palette.yellow.gradient;
-  dom.splashLayer3.style.background = palette.red.gradient;
+  // Studio intro uses the brand golden-noodle & slate-blue fork palette.
 }
-function dismissSplashScreen() {
-  if (state.splashDismissed) return;
+function clearIntroHandles() {
+  if (state.splashTimerId !== null) {
+    window.clearTimeout(state.splashTimerId);
+    state.splashTimerId = null;
+  }
+  if (state.loadingRafId !== null) {
+    window.cancelAnimationFrame(state.loadingRafId);
+    state.loadingRafId = null;
+  }
+}
+function setLoadingVisualProgress(pctRaw) {
+  const pct = Math.max(0, Math.min(100, pctRaw));
+  if (dom.loadingPct) dom.loadingPct.textContent = `${Math.round(pct)}%`;
+  if (dom.loadingBarFill) dom.loadingBarFill.style.width = `${pct.toFixed(1)}%`;
+  // Sequential staggered fill across the 3 glossy potion bottles
+  const f1 = Math.max(0.10, Math.min(0.95, 0.10 + (pct / 42) * 0.85));
+  const f2 = Math.max(0.08, Math.min(0.95, 0.08 + (Math.max(0, pct - 24) / 48) * 0.87));
+  const f3 = Math.max(0.06, Math.min(0.95, 0.06 + (Math.max(0, pct - 50) / 50) * 0.89));
+  if (dom.loadPotionFill1) dom.loadPotionFill1.style.transform = `scaleY(${f1.toFixed(3)})`;
+  if (dom.loadPotionFill2) dom.loadPotionFill2.style.transform = `scaleY(${f2.toFixed(3)})`;
+  if (dom.loadPotionFill3) dom.loadPotionFill3.style.transform = `scaleY(${f3.toFixed(3)})`;
+}
+function finishLoadingSequence() {
+  if (state.splashPhase === "DONE") return;
+  clearIntroHandles();
+  state.splashPhase = "DONE";
   state.splashDismissed = true;
+  setLoadingVisualProgress(100);
+  document.body.classList.remove("is-splash-active");
   setView("HOME");
-  if (ParticlesFX.prefersReducedMotion()) {
+  if (dom.splashScreen) {
     dom.splashScreen.classList.add("is-hidden");
+    dom.splashScreen.classList.remove("is-leaving");
+  }
+  if (!dom.loadingScreen) return;
+  if (ParticlesFX.prefersReducedMotion()) {
+    dom.loadingScreen.classList.add("is-hidden");
     return;
   }
-  dom.splashScreen.classList.add("is-leaving");
-  scheduleTimer(() => {
-    dom.splashScreen.classList.add("is-hidden");
-  }, 310);
+  dom.loadingScreen.classList.add("is-leaving");
+  window.setTimeout(() => {
+    dom.loadingScreen.classList.add("is-hidden");
+    dom.loadingScreen.classList.remove("is-leaving");
+  }, 420);
+}
+function startLoadingSequence() {
+  if (state.splashPhase !== "STUDIO") return;
+  clearIntroHandles();
+  state.splashPhase = "LOADING";
+  setLoadingVisualProgress(0);
+  if (dom.loadingScreen) {
+    dom.loadingScreen.classList.remove("is-hidden", "is-leaving");
+  }
+  if (dom.splashScreen) {
+    if (ParticlesFX.prefersReducedMotion()) {
+      dom.splashScreen.classList.add("is-hidden");
+    } else {
+      dom.splashScreen.classList.add("is-leaving");
+      window.setTimeout(() => {
+        if (dom.splashScreen) dom.splashScreen.classList.add("is-hidden");
+      }, 390);
+    }
+  }
+  if (ParticlesFX.prefersReducedMotion()) {
+    setLoadingVisualProgress(100);
+    state.splashTimerId = window.setTimeout(() => finishLoadingSequence(), 360);
+    return;
+  }
+  const durationMs = 2150;
+  const startAt = performance.now();
+  const tick = (now) => {
+    if (state.splashPhase !== "LOADING") return;
+    const elapsed = Math.max(0, now - startAt);
+    const t = Math.min(1, elapsed / durationMs);
+    // Smooth playful ease with tiny natural pause near 50% and crisp finish to 100%
+    const eased = t < 0.5
+      ? 2 * t * t * 0.92 + t * 0.08
+      : 1 - Math.pow(1 - t, 2.3) * 0.96;
+    setLoadingVisualProgress(Math.min(100, eased * 100));
+    if (t < 1) {
+      state.loadingRafId = window.requestAnimationFrame(tick);
+    } else {
+      state.loadingRafId = null;
+      state.splashTimerId = window.setTimeout(() => finishLoadingSequence(), 220);
+    }
+  };
+  state.loadingRafId = window.requestAnimationFrame(tick);
+}
+function dismissSplashScreen() {
+  if (state.splashPhase === "STUDIO") {
+    startLoadingSequence();
+  } else if (state.splashPhase === "LOADING") {
+    finishLoadingSequence();
+  }
 }
 function startSplashSequence() {
-  paintSplashLogo();
-  scheduleTimer(() => {
-    dismissSplashScreen();
-  }, SPLASH_DURATION_MS);
+  clearIntroHandles();
+  state.splashPhase = "STUDIO";
+  state.splashDismissed = false;
+  document.body.classList.add("is-splash-active");
+  if (dom.splashScreen) dom.splashScreen.classList.remove("is-hidden", "is-leaving");
+  if (dom.loadingScreen) dom.loadingScreen.classList.add("is-hidden", "is-leaving");
+  const studioMs = ParticlesFX.prefersReducedMotion() ? 650 : 1850;
+  state.splashTimerId = window.setTimeout(() => {
+    startLoadingSequence();
+  }, studioMs);
+}
+function setHomeSheet(sheetName) {
+  const next = sheetName === "modes" || sheetName === "daily" ? sheetName : null;
+  state.openHomeSheet = next;
+  const showModes = next === "modes";
+  const showDaily = next === "daily";
+  if (dom.homeModesSheet) dom.homeModesSheet.classList.toggle("is-hidden", !showModes);
+  if (dom.homeDailySheet) dom.homeDailySheet.classList.toggle("is-hidden", !showDaily);
+  if (dom.homeSheetBackdrop) dom.homeSheetBackdrop.classList.toggle("is-hidden", !next);
+  if (dom.dockModesBtn) {
+    dom.dockModesBtn.classList.toggle("is-open", showModes);
+    dom.dockModesBtn.setAttribute("aria-expanded", showModes ? "true" : "false");
+  }
+  if (dom.dockDailyBtn) {
+    dom.dockDailyBtn.classList.toggle("is-open", showDaily);
+    dom.dockDailyBtn.setAttribute("aria-expanded", showDaily ? "true" : "false");
+  }
+  if (dom.dockHomeBtn) {
+    dom.dockHomeBtn.classList.toggle("is-active", !next);
+  }
 }
 function renderHomePreviewTubes() {
   const palette = getActivePalette();
@@ -4457,12 +5034,9 @@ function renderHomeScreen() {
   dom.homeStreakValue.textContent = loginStreak === 1 ? "1 Day" : `${loginStreak} Days`;
   dom.homeHighestValue.textContent = `Level ${highestDisplay}`;
   dom.homeCompletedValue.textContent = `${completedCount} Solved`;
-  dom.homeStarsValue.textContent = `${totalStars} ★`;
-  const hasStarted = completedCount > 0 || resumeIndex > 0;
-  dom.homePlayLabel.textContent = hasStarted
-    ? `Continue Level ${resumeIndex + 1}`
-    : `Play Level ${resumeIndex + 1}`;
-  dom.homePlaySub.textContent = `Unlimited Campaign · ${resumeName} (${resumeSpec.difficulty} · ${resumeSpec.numColors} Colors)`;
+  dom.homeStarsValue.textContent = String(totalStars);
+  dom.homePlayLabel.textContent = `Level ${resumeIndex + 1}`;
+  dom.homePlaySub.textContent = `${resumeSpec.difficulty} · ${resumeSpec.numColors} Colors · ${resumeName}`;
   const timeSolved = progress.timeAttackSolved || 0;
   dom.homeTimeAttackSub.textContent = timeSolved > 0
     ? `Beat the clock · ${timeSolved} cleared`
@@ -4482,7 +5056,10 @@ function renderHomeScreen() {
   dom.homeRewardsBtn.classList.toggle("is-claimable", canClaim);
   dom.homeRewardsSub.textContent = canClaim
     ? `Day ${nextRewardSlot + 1}: ${nextRewardSpec.title} — Tap to claim!`
-    : `Claimed today · ${retention.bonusHints || 0} Bonus Hints · ${retention.bonusUndos || 0} Undos`;
+    : `Claimed today · ${retention.bonusHints || 0} Hints · ${retention.bonusUndos || 0} Undos`;
+  if (dom.dockDailyDot) {
+    dom.dockDailyDot.classList.toggle("is-hidden", !(canClaim || !dailyDone));
+  }
   dom.homeAchievementsSub.textContent = `${unlockedAch} / ${ACHIEVEMENT_DEFS.length} Trophies Unlocked`;
   const endlessSolved = progress.endlessSolved || 0;
   const skillLabel = AdaptiveEngine.getSkillLabel();
@@ -4571,6 +5148,7 @@ function setView(viewName) {
   closeFailModal();
   closeThemeModal();
   closeDailyRewardsModal();
+  setHomeSheet(null);
   if (prevView === "PLAY" && viewName !== "PLAY") {
     clearActiveTimers();
     ParticlesFX.clearAll();
@@ -4590,6 +5168,7 @@ function setView(viewName) {
   dom.settingsScreen.classList.toggle("is-hidden", !isSettings);
   dom.achievementsScreen.classList.toggle("is-hidden", !isAchievements);
   document.body.classList.toggle("is-non-play", !isPlay);
+  document.body.classList.toggle("is-home", isHome);
   if (isPlay && state.mode === "TIME_ATTACK" && !state.isWon && !state.isFailed) {
     state.timeAttackLastTickAt = performance.now();
   }
@@ -6468,6 +7047,73 @@ dom.settingsThemeGrid.addEventListener("click", (event) => handleThemeGridClick(
 dom.splashScreen.addEventListener("click", () => {
   dismissSplashScreen();
 });
+if (dom.loadingScreen) {
+  dom.loadingScreen.addEventListener("click", () => {
+    dismissSplashScreen();
+  });
+}
+if (dom.homeAvatarBtn) {
+  dom.homeAvatarBtn.addEventListener("click", () => {
+    if (state.isBusy) return;
+    SoundFX.click();
+    openSettingsScreen("HOME");
+  });
+}
+if (dom.homeStarsPill) {
+  dom.homeStarsPill.addEventListener("click", () => {
+    if (state.isBusy) return;
+    SoundFX.click();
+    setHomeSheet(null);
+    openDailyRewardsModal();
+  });
+}
+if (dom.homeThemesBtn) {
+  dom.homeThemesBtn.addEventListener("click", () => {
+    if (state.isBusy) return;
+    SoundFX.click();
+    setHomeSheet(null);
+    openThemeModal();
+  });
+}
+if (dom.dockModesBtn) {
+  dom.dockModesBtn.addEventListener("click", () => {
+    if (state.isBusy) return;
+    SoundFX.click();
+    setHomeSheet(state.openHomeSheet === "modes" ? null : "modes");
+  });
+}
+if (dom.dockDailyBtn) {
+  dom.dockDailyBtn.addEventListener("click", () => {
+    if (state.isBusy) return;
+    SoundFX.click();
+    setHomeSheet(state.openHomeSheet === "daily" ? null : "daily");
+  });
+}
+if (dom.dockHomeBtn) {
+  dom.dockHomeBtn.addEventListener("click", () => {
+    if (state.isBusy) return;
+    SoundFX.click();
+    setHomeSheet(null);
+  });
+}
+if (dom.homeModesClose) {
+  dom.homeModesClose.addEventListener("click", () => {
+    SoundFX.click();
+    setHomeSheet(null);
+  });
+}
+if (dom.homeDailyClose) {
+  dom.homeDailyClose.addEventListener("click", () => {
+    SoundFX.click();
+    setHomeSheet(null);
+  });
+}
+if (dom.homeSheetBackdrop) {
+  dom.homeSheetBackdrop.addEventListener("click", () => {
+    SoundFX.click();
+    setHomeSheet(null);
+  });
+}
 dom.boardSettingsBtn.addEventListener("click", () => {
   if (state.isBusy) return;
   SoundFX.click();
@@ -6521,6 +7167,7 @@ dom.homeDailyBtn.addEventListener("click", () => {
 dom.homeRewardsBtn.addEventListener("click", () => {
   if (state.isBusy) return;
   SoundFX.click();
+  setHomeSheet(null);
   openDailyRewardsModal();
 });
 dom.homeEndlessBtn.addEventListener("click", () => {
@@ -6842,6 +7489,10 @@ window.addEventListener("keydown", (event) => {
     }
     if (dom.failModal.classList.contains("is-open")) {
       closeFailModal();
+      return;
+    }
+    if (state.view === "HOME" && state.openHomeSheet) {
+      setHomeSheet(null);
       return;
     }
     if (state.view === "ACHIEVEMENTS") {
