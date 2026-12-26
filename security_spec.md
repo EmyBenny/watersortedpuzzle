@@ -1,4 +1,4 @@
-# Security Spec — Noodle Games: Water Sort Puzzle
+# Security Spec — ZUPLI: Water Sort Puzzle (BDA GAMES)
 
 ## Collections & Access Matrix
 1. `/users/{userId}` — **Private player save & profile** (owner-only read/write, no public access, no PII emails stored in Firestore).

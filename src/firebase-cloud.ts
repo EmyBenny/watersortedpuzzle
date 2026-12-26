@@ -11,9 +11,8 @@ import {
   collection,
   doc,
   getDoc,
-  getDocFromServer,
   getDocs,
-  getFirestore,
+  initializeFirestore,
   limit,
   orderBy,
   query,
@@ -105,8 +104,15 @@ export interface CloudAuthState {
 }
 
 const app = initializeApp(firebaseConfig);
-// CRITICAL: Pass firestoreDatabaseId explicitly so Enterprise DB connects properly
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+// Use auto-detect long polling so Firestore works reliably in sandboxed iframes/proxies
+export const db = initializeFirestore(
+  app,
+  {
+    experimentalAutoDetectLongPolling: true,
+    ignoreUndefinedProperties: true,
+  },
+  firebaseConfig.firestoreDatabaseId,
+);
 export const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
@@ -137,16 +143,15 @@ function handleFirestoreError(
   throw new Error(JSON.stringify(errInfo));
 }
 
-async function testConnection(): Promise<void> {
-  try {
-    await getDocFromServer(doc(db, 'test', 'connection'));
-  } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration.');
-    }
-  }
+const hasValidFirebaseConfig = Boolean(
+  firebaseConfig.projectId &&
+    firebaseConfig.apiKey &&
+    firebaseConfig.authDomain &&
+    firebaseConfig.firestoreDatabaseId,
+);
+if (!hasValidFirebaseConfig) {
+  console.warn('Cloud sync unavailable: incomplete Firebase configuration.');
 }
-void testConnection();
 
 // -----------------------------------------------------------------
 // Strict Sanitization Helpers (Matches firebase-blueprint.json)
